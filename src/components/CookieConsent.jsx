@@ -54,11 +54,10 @@ export default function CookieConsent() {
           <FaXmark size={22} />
         </button>
 
-        <h2 id="mm-cookie-title" className="mm-cookie-title">Cookies &amp; Similar Technologies</h2>
+        <h2 id="mm-cookie-title" className="mm-cookie-title">Cookie Preferences</h2>
 
         <p id="mm-cookie-text" className="mm-cookie-text">
-          We use cookies and similar technologies to understand how you use this site,
-          keep it secure and working smoothly, and remember things like your cart.{' '}
+          <span className="mm-cookie-lead">We use cookies on this site. </span>
           <button
             type="button"
             className="mm-cookie-more"
@@ -72,6 +71,10 @@ export default function CookieConsent() {
 
         <div id="mm-cookie-details" className={`mm-cookie-details ${expanded ? 'is-open' : ''}`}>
           <div>
+            <p>
+              We use cookies and similar technologies to understand how you use this site,
+              keep it secure and working smoothly, and remember things like your cart.
+            </p>
             <ul>
               <li><strong>Essential</strong>: needed for the site to work, such as your cart and checkout. Always on.</li>
               <li><strong>Analytics</strong>: anonymous stats that help us see which poems and books readers enjoy. Only with your consent.</li>

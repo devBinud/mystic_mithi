@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CartContext } from './cartContext';
-import { getBooks } from '../admin/adminStore';
+import { getBooks, getBookPrice } from '../admin/adminStore';
 
 const CART_STORAGE_KEY = 'mystic_cart';
 const MAX_QTY = 20;
@@ -16,7 +16,7 @@ function loadCart() {
       .filter((item) => books.has(item.id))
       .map((item) => {
         const book = books.get(item.id);
-        return { ...item, title: book.title, image: book.image, price: Number(book.price) || 0 };
+        return { ...item, title: book.title, image: book.image, price: getBookPrice(book, item.format) };
       });
   } catch {
     return [];
@@ -46,7 +46,7 @@ export default function CartProvider({ children }) {
       }
       return [
         ...prev,
-        { key, id: book.id, title: book.title, image: book.image, price: Number(book.price) || 0, format, qty }
+        { key, id: book.id, title: book.title, image: book.image, price: getBookPrice(book, format), format, qty }
       ];
     });
     if (openDrawer) setDrawerOpen(true);

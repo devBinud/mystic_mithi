@@ -11821,3 +11821,119 @@ main,
     padding-top: 3rem;
   }
 }
+
+/* Hero actions: "Read a Poem" leads, "Order Your Copy" sits beside it in plum */
+.mm-btn-plum {
+  background-color: var(--plum);
+}
+
+.mm-btn-plum:hover {
+  background-color: var(--plum-dark);
+  box-shadow: 0 8px 20px -8px rgba(30, 18, 36, 0.55);
+}
+
+.mm-hero-actions {
+  gap: 1rem 1.25rem;
+}
+
+.mm-hero-actions .btn-insp-primary {
+  padding-left: 1.4rem;
+  padding-right: 1.4rem;
+}
+
+.mm-hero-quick {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .mm-hero-wide-only {
+    display: none;
+  }
+
+  .mm-hero-name {
+    padding: 1rem 1rem 1.1rem;
+  }
+
+  .mm-hero-name h2 {
+    margin-bottom: 0.4rem;
+  }
+
+  .mm-hero-quick {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 0.8rem;
+  }
+
+  .mm-hero-quick .btn-insp-primary {
+    min-height: 44px;
+    padding: 0.2rem 0.95rem 0.1rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  .mm-hero-copy {
+    padding: 0.85rem 1.5rem 1.5rem;
+  }
+
+  .mm-hero-title {
+    margin-bottom: 0.4rem;
+    line-height: 1.2;
+  }
+}
+
+/* Poem excerpts keep the poet's own line breaks */
+.insp-excerpt blockquote {
+  white-space: pre-line;
+}
+
+.mm-book-stores p {
+  margin: 0.75rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Cookie notice: compact on phones so the hero stays readable behind it */
+@media (max-width: 560px) {
+  .mm-cookie-inner {
+    padding: 0.8rem 16px 0.85rem;
+  }
+
+  /* Heading and "Read more" share one line */
+  .mm-cookie-title,
+  .mm-cookie-text {
+    display: inline-block;
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .mm-cookie-title {
+    font-size: 1.05rem !important;
+    padding-right: 0.75rem;
+  }
+
+  .mm-cookie-text {
+    font-size: 0.85rem;
+  }
+
+  .mm-cookie-lead {
+    display: none;
+  }
+
+  .mm-cookie-close {
+    top: 0.35rem;
+  }
+
+  .mm-cookie-actions {
+    flex-wrap: nowrap;
+    margin-top: 0.6rem;
+  }
+
+  .mm-cookie-btn {
+    min-height: 40px;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.88rem;
+  }
+}

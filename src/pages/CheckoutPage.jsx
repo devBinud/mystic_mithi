@@ -3,14 +3,14 @@ import { Link } from 'react-router-dom';
 import { FaArrowLeft, FaCheck, FaMinus, FaPlus, FaTrashCan, FaLock } from 'react-icons/fa6';
 import { createOrder } from '../admin/adminStore';
 import { useCart } from '../cart/useCart';
-import { SHIPPING_FEE } from '../cart/cartContext';
+import { getShippingFee } from '../cart/cartContext';
 import { startOnlinePayment, ONLINE_PAYMENTS_ENABLED } from '../cart/payment';
 
 const PAYMENT_OPTIONS = [
   {
     value: 'Online Payment',
     label: 'Pay Online',
-    hint: ONLINE_PAYMENTS_ENABLED ? 'UPI, cards & netbanking' : 'UPI, cards & netbanking — coming soon',
+    hint: ONLINE_PAYMENTS_ENABLED ? 'UPI, cards & netbanking' : 'UPI, cards & netbanking (coming soon)',
     disabled: !ONLINE_PAYMENTS_ENABLED
   },
   { value: 'Cash on Delivery (COD)', label: 'Cash on Delivery', hint: 'Pay when your books arrive' }
@@ -28,13 +28,13 @@ const EMPTY_FORM = {
 };
 
 export default function CheckoutPage() {
-  const { items, subtotal, setQty, removeItem, clearCart } = useCart();
+  const { items, count, subtotal, setQty, removeItem, clearCart } = useCart();
   const [form, setForm] = useState(EMPTY_FORM);
   const [placing, setPlacing] = useState(false);
   const [error, setError] = useState('');
   const [placedOrder, setPlacedOrder] = useState(null);
 
-  const shipping = items.length ? SHIPPING_FEE : 0;
+  const shipping = getShippingFee(count);
   const total = subtotal + shipping;
   const update = (field) => (e) => setForm({ ...form, [field]: e.target.value });
 
@@ -50,7 +50,7 @@ export default function CheckoutPage() {
       bookId: items.map((i) => i.id).join(','),
       bookTitle: items.map((i) => `${i.title} (${i.format}) ×${i.qty}`).join(', '),
       bookPrice: subtotal,
-      quantity: items.reduce((n, i) => n + i.qty, 0),
+      quantity: count,
       shipping,
       totalAmount: total
     });
@@ -217,7 +217,7 @@ export default function CheckoutPage() {
 
             <div className="mm-summary-totals">
               <div><span>Subtotal</span><span>₹{subtotal}</span></div>
-              {SHIPPING_FEE > 0 && <div><span>Shipping</span><span>₹{shipping}</span></div>}
+              <div><span>Courier charges</span><span>₹{shipping}</span></div>
               <div className="mm-summary-total"><span>Total</span><strong>₹{total}</strong></div>
             </div>
           </aside>

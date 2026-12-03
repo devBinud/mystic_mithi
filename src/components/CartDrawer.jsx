@@ -80,7 +80,7 @@ export default function CartDrawer() {
                 <span>Subtotal</span>
                 <strong>₹{subtotal}</strong>
               </div>
-              <p>Shipping is calculated at checkout.</p>
+              <p>Courier charges are added at checkout.</p>
               <button type="button" className="btn-insp-primary mm-cart-checkout" onClick={goToCheckout}>
                 Proceed to Checkout
               </button>

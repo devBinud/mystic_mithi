@@ -5,11 +5,13 @@ import caravanImg from '../assets/books/caravan_of_the_cosmos.jpeg';
 const BOOKS_STORAGE_KEY = 'mystic_author_books';
 const BOOKS_VERSION_KEY = 'mystic_author_books_version';
 // Bump this whenever INITIAL_BOOKS changes so browsers drop their cached copy.
-const BOOKS_VERSION = '3';
+const BOOKS_VERSION = '5';
 const ORDERS_STORAGE_KEY = 'mystic_author_orders';
 const AUTH_STORAGE_KEY = 'mystic_author_auth';
 
-// Publisher, date and ISBN from the author's portfolio (authors_bio/). TODO: confirm price and page count.
+export const SIGNED_FORMAT = 'Signed Copy';
+
+// Publisher, date and ISBN from the author's portfolio (authors_bio/). TODO: confirm page count.
 export const INITIAL_BOOKS = [
   {
     id: 'when-the-mystic-meets-a-starfish',
@@ -18,24 +20,25 @@ export const INITIAL_BOOKS = [
     genre: 'Poetry',
     author: '_Inkling Ink',
     price: 299,
+    signedPrice: 400,
     originalPrice: null,
     rating: null,
     reviewsCount: 0,
     image: starfishImg,
-    description: `I have always been fascinated with words and the depth of life. I believe words can solve the puzzle of restless hearts, and magically enlighten our hearts with a new light that can take us all to a different universe — to feel and live soulfully.
+    description: `I have always been fascinated with words and the depth of life. I believe words can solve the puzzle of restless hearts, and magically enlighten our hearts with a new light that can take us all to a different universe - to feel and live soulfully.
 
 My inspiration is Jalāl ad-Dīn Muhammad Rūmī. The grace and magic of Rumi's poems inspired me to write about mystical love, life and inspiration. As a poetic soul who has carried an immense love for poetry all along, I began to pen poetry with the fragrance of words.
 
-"When the Mystic Meets a Starfish" is a collection of stirring and enchanting poems. In a world where we have lost the feeling of the magic of true love, these poems aim to be a panacea for all the aching hearts who have lost their hope in divinity — to inspire readers to traverse the infinite darkness and feel the mystical light till eternity.
+"When the Mystic Meets a Starfish" is a collection of stirring and enchanting poems. In a world where we have lost the feeling of the magic of true love, these poems aim to be a panacea for all the aching hearts who have lost their hope in divinity - to inspire readers to traverse the infinite darkness and feel the mystical light till eternity.
 
-I only wanted to convey and share "The Deepness" with readers. I encourage everyone to know the deepness as a way of life — for getting a pearl, you have to dive into the deep ocean.`,
+I only wanted to convey and share "The Deepness" with readers. I encourage everyone to know the deepness as a way of life - for getting a pearl, you have to dive into the deep ocean.`,
     pages: null,
     publisher: 'Delhi Poetry Slam',
     publishedYear: '25 July 2020',
     isbn: '9788194478515',
     language: 'English',
     format: 'Paperback',
-    formats: ['Paperback'],
+    formats: ['Paperback', SIGNED_FORMAT],
     inStock: true,
     featured: true
   },
@@ -45,7 +48,8 @@ I only wanted to convey and share "The Deepness" with readers. I encourage every
     subtitle: 'Melodic poems on the philosophy and harmony of the cosmos',
     genre: 'Poetry',
     author: 'Madhushree Das',
-    price: 349,
+    price: 399,
+    signedPrice: 499,
     originalPrice: null,
     rating: null,
     reviewsCount: 0,
@@ -61,7 +65,7 @@ The stems of the literary compositions in this collection are resplendently engr
     isbn: '9789355651594',
     language: 'English',
     format: 'Paperback',
-    formats: ['Paperback'],
+    formats: ['Paperback', SIGNED_FORMAT],
     inStock: true,
     featured: true
   }
@@ -99,6 +103,12 @@ export function saveBooks(books) {
 export function getBookById(id) {
   const books = getBooks();
   return books.find((b) => String(b.id) === String(id)) || null;
+}
+
+// Signed copies have their own price; every other format uses the standard price.
+export function getBookPrice(book, format) {
+  const price = format === SIGNED_FORMAT && book.signedPrice ? book.signedPrice : book.price;
+  return Number(price) || 0;
 }
 
 export function addBook(newBookData) {

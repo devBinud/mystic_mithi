@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   FaCheck,
   FaArrowRight,
+  FaArrowUpRightFromSquare,
   FaPaperPlane,
   FaEnvelope,
   FaInstagram
@@ -50,6 +51,12 @@ const excerpts = [
     piece: 'about the book'
   }
 ];
+
+// Once a published poem has an approved excerpt (data/portfolio.js), it leads "From Her Pages".
+const featuredPoem = publishedPoems.find((poem) => poem.excerpt);
+const pageExcerpts = featuredPoem
+  ? [{ text: featuredPoem.excerpt, book: featuredPoem.title, piece: featuredPoem.publication }, ...excerpts.slice(0, 5)]
+  : excerpts;
 
 function usePerView() {
   const get = () => {
@@ -180,6 +187,15 @@ export default function HomePage() {
           <div className="mm-hero-name">
             <h2>Madhushree Das</h2>
             <p>Poet <span aria-hidden="true">|</span> Author <span aria-hidden="true">|</span> Literary Creator</p>
+            {/* Phones and tablets: main actions sit beside the name, on the first screen */}
+            <div className="mm-hero-quick">
+              <Link to="/poems" className="btn-insp-primary">
+                Read a Poem <FaArrowUpRightFromSquare size={11} />
+              </Link>
+              <Link to="/books" className="btn-insp-primary mm-btn-plum">
+                Order Your Copy
+              </Link>
+            </div>
           </div>
         </div>
         <div className="mm-hero-copy">
@@ -193,7 +209,10 @@ export default function HomePage() {
             alone in them.
           </h1>
           <div className="mm-hero-actions">
-            <Link to="/books" className="btn-insp-primary">
+            <Link to="/poems" className="btn-insp-primary mm-hero-wide-only">
+              Read a Poem
+            </Link>
+            <Link to="/books" className="btn-insp-primary mm-btn-plum mm-hero-wide-only">
               Order Your Copy
             </Link>
             <Link to="/about" className="btn-insp-secondary">
@@ -207,13 +226,13 @@ export default function HomePage() {
       <section className="mm-hello">
         <div className="mm-hello-body">
           <p>
-            I&rsquo;m <strong>Madhushree Das</strong> &mdash; <strong>Mystic Mithi</strong> to my readers &mdash; an Indian poet writing under the pen name <strong>_Inkling Ink</strong>. An engineer by
-            degree, I found my true voice in poetry &mdash; in <em>When the Mystic Meets a Starfish</em> and
-            <em> Caravan to the Cosmos</em>, now held in libraries across {libraryFootprint.length} countries.
+            I&rsquo;m <strong>Madhushree Das</strong>, known to my readers as <strong>Mystic Mithi</strong>, an Indian poet writing under the pen name <strong>_Inkling Ink</strong>. An engineer by
+            degree, I found my true voice in poetry. My books, <em>When the Mystic Meets a Starfish</em> and
+            <em> Caravan to the Cosmos</em>, are now held in libraries across {libraryFootprint.length} countries.
           </p>
           <p className="mm-hello-statement">
             &ldquo;Poetry allows us to witness both the silence within and the vastness beyond. I hope that my words become
-            companions to readers &mdash; offering comfort during uncertainty, courage during transformation, and wonder
+            companions to readers - offering comfort during uncertainty, courage during transformation, and wonder
             throughout life&rsquo;s journey.&rdquo;
           </p>
           <Link to="/about" className="mm-hello-link">
@@ -258,7 +277,7 @@ export default function HomePage() {
                 <span className="mm-script">Cosmos</span>
               </h3>
               <p className="insp-section-subtitle">
-                A mélange of melodic poems rendering the philosophy of the cosmos and its harmony &mdash; a stroll that
+                A mélange of melodic poems rendering the philosophy of the cosmos and its harmony, a stroll that
                 feels like travelling through the ocean crust and out into space.
               </p>
 
@@ -319,7 +338,7 @@ export default function HomePage() {
                 <span className="mm-script">Meets a Starfish</span>
               </h3>
               <p className="insp-section-subtitle">
-                A collection of stirring, enchanting poems of mystical love, life and inspiration &mdash; written under
+                A collection of stirring, enchanting poems of mystical love, life and inspiration, written under
                 the pen name _Inkling Ink as a panacea for every aching heart that has lost its hope in divinity.
               </p>
 
@@ -336,7 +355,7 @@ export default function HomePage() {
                   <FaCheck className="insp-check-icon" size={16} />
                   <div>
                     <strong style={{ color: 'var(--text-heading)' }}>The Deepness:</strong> An invitation to dive deep
-                    &mdash; for getting a pearl, you have to dive into the deep ocean.
+                    - for getting a pearl, you have to dive into the deep ocean.
                   </div>
                 </li>
 
@@ -385,7 +404,7 @@ export default function HomePage() {
             <div className="insp-excerpts-col">
               <h2 className="insp-excerpts-title">From Her Pages</h2>
               <span className="insp-excerpts-rule" />
-              {excerpts.slice(0, 3).map((ex) => (
+              {pageExcerpts.slice(0, 3).map((ex) => (
                 <figure key={ex.text} className="insp-excerpt">
                   <blockquote>‘{ex.text}’</blockquote>
                   <figcaption>
@@ -395,7 +414,7 @@ export default function HomePage() {
               ))}
             </div>
             <div className="insp-excerpts-col">
-              {excerpts.slice(3).map((ex) => (
+              {pageExcerpts.slice(3).map((ex) => (
                 <figure key={ex.text} className="insp-excerpt">
                   <blockquote>‘{ex.text}’</blockquote>
                   <figcaption>
@@ -449,8 +468,8 @@ export default function HomePage() {
             <span className="insp-eyebrow">GLOBAL LITERARY FOOTPRINT</span>
             <h2 className="mm-script">Words travel farther than oceans.</h2>
             <p>
-              Her poetry now rests on the shelves of {libraryCount} libraries in {libraryFootprint.length} countries
-              &mdash; from Harvard and Oxford&rsquo;s Bodleian to the Bibliotheca Alexandrina, Singapore and Taiwan.
+              Her poetry now rests on the shelves of {libraryCount} libraries in {libraryFootprint.length} countries,
+              from Harvard and Oxford&rsquo;s Bodleian to the Bibliotheca Alexandrina, Singapore and Taiwan.
             </p>
             <Link to="/global-footprint" className="btn-insp-primary">
               Explore the Global Journey <FaArrowRight size={12} />

@@ -14,7 +14,7 @@ export default function PublicationsPage() {
         <ol className="mm-pub-list">
           {literaryPublications.map((pub) => (
             <li key={pub.id} className="mm-pub">
-              <span className="mm-pub-year">{pub.year || '—'}</span>
+              <span className="mm-pub-year">{pub.year || '-'}</span>
               <div className="mm-pub-body">
                 <span className="mm-pub-kind">{pub.kind}</span>
                 <h2>

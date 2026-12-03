@@ -20,7 +20,7 @@ export const ABOUT_PARAGRAPHS = [
 export const SIGNATURE_QUOTE = 'Words possess the quiet power to reshape both hopeful and hopeless hearts.';
 
 export const PHILOSOPHY = [
-  'For Madhushree Das, poetry is more than artistic expression — it is a bridge between the human soul and the infinite universe. Every poem is an invitation to contemplate life’s mysteries while embracing the beauty of vulnerability, compassion and inner transformation.',
+  'For Madhushree Das, poetry is more than artistic expression - it is a bridge between the human soul and the infinite universe. Every poem is an invitation to contemplate life’s mysteries while embracing the beauty of vulnerability, compassion and inner transformation.',
   'Her work explores the harmony between personal experience and universal consciousness.'
 ];
 

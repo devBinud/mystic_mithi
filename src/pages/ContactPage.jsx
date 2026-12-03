@@ -96,7 +96,7 @@ export default function ContactPage() {
             <div className="mm-contact-wa">
               <FaWhatsapp size={30} />
               <h3>Prefer to chat?</h3>
-              <p>Ask about books, orders or delivery &mdash; message directly on WhatsApp.</p>
+              <p>Ask about books, orders or delivery. Message directly on WhatsApp.</p>
               <a
                 href="https://wa.me/917002974378?text=Hello%20Mystic%20Mithi,%20I%20would%20like%20to%20inquire%20about%20your%20books!"
                 target="_blank"

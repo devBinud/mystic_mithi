@@ -107,8 +107,8 @@ export default function Navbar() {
         <div className="mm-topbar-inner">
           <div className="mm-topbar-marquee">
             <div className="mm-topbar-track">
-              <span>Signed copies now available &mdash; order directly from the author</span>
-              <span aria-hidden="true">Signed copies now available &mdash; order directly from the author</span>
+              <span>Signed copies now available - order directly from the author</span>
+              <span aria-hidden="true">Signed copies now available - order directly from the author</span>
             </div>
           </div>
           <div className="mm-topbar-social">

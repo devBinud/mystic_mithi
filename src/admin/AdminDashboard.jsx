@@ -42,7 +42,7 @@ export default function AdminDashboard({ section = 'dashboard' }) {
     phone: '+91 70029 74378',
     whatsapp: '+91 70029 74378',
     email: 'mystic.mithi25@gmail.com',
-    dispatchCity: 'Dibrugarh, Assam, India — 786001',
+    dispatchCity: 'Dibrugarh, Assam, India - 786001',
     instagramUrl: 'https://www.instagram.com/mystic_mithi25',
     facebookUrl: 'https://www.facebook.com/mysticmithi'
   });

@@ -12,7 +12,8 @@ export default function BuyNowRedirect() {
   const navigate = useNavigate();
   const done = useRef(false);
   const book = getBookById(id);
-  const format = BOOK_FORMATS.includes(searchParams.get('format')) ? searchParams.get('format') : 'Paperback';
+  const formats = book?.formats?.length ? book.formats : BOOK_FORMATS;
+  const format = formats.includes(searchParams.get('format')) ? searchParams.get('format') : 'Paperback';
 
   useEffect(() => {
     if (!book || done.current) return;

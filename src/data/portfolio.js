@@ -30,11 +30,16 @@ export const bookLinks = {
 export const publishedPoems = [
   {
     id: 'monalisa',
-    title: 'Monalisa',
+    title: 'Mona Lisa',
     publication: 'DS Magazine',
     date: 'September 2023',
     link: 'https://dsmag.in/2023/09/24/madhushree-das-poem-monalisa/',
-    excerpt: '' // TODO: two or three lines from the poem
+    // Opening lines, with the poet's own line breaks
+    excerpt: `I am Mona Lisa;
+Da Vinci's once-lost
+Masterpiece
+And his most-found
+Mundane.`
   }
 ];
 
@@ -88,7 +93,7 @@ export const literaryPublications = [
   {
     id: 'monalisa',
     year: '2023',
-    title: 'Monalisa',
+    title: 'Mona Lisa',
     kind: 'Poem',
     detail: '',
     publisher: 'DS Magazine',
@@ -124,7 +129,7 @@ export const reviews = [
     name: 'Rahul Sen',
     city: 'Bangalore',
     book: 'Caravan to the Cosmos',
-    text: '‘Caravan to the Cosmos’ is the kind of book you read with a pencil in hand. Every few lines demand to be underlined — science, myth and philosophy woven into music.'
+    text: '‘Caravan to the Cosmos’ is the kind of book you read with a pencil in hand. Every few lines demand to be underlined - science, myth and philosophy woven into music.'
   },
   {
     name: 'Priyanka Mehta',

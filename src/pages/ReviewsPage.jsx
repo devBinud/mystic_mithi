@@ -31,7 +31,7 @@ export default function ReviewsPage() {
         </div>
 
         <div className="mm-page-cta">
-          <p>Read one of her books? She would love to hear from you.</p>
+          <p>Have you read one of her books? She would love to hear from you.</p>
           <div className="mm-page-cta-actions">
             <a href={AUTHOR_LINKS.goodreads} target="_blank" rel="noopener noreferrer" className="btn-insp-primary">
               <FaGoodreadsG size={14} /> Review on Goodreads

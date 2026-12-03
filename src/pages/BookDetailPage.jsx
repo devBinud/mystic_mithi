@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { FaStar, FaArrowLeft, FaTruck, FaShieldHalved, FaAmazon, FaGoodreadsG, FaGoogle, FaBook } from 'react-icons/fa6';
-import { getBookById } from '../admin/adminStore';
+import { getBookById, getBookPrice } from '../admin/adminStore';
 import { bookLinks } from '../data/portfolio';
 import { useCart } from '../cart/useCart';
 import { BOOK_FORMATS } from '../cart/cartContext';
@@ -29,6 +29,8 @@ export default function BookDetailPage() {
     );
   }
 
+  const price = getBookPrice(book, selectedFormat);
+
   return (
     <div className="insp-page-wrapper mm-paper" style={{ paddingTop: '2.5rem', paddingBottom: '6rem' }}>
       <div className="insp-container">
@@ -55,7 +57,7 @@ export default function BookDetailPage() {
               </div>
               <div style={{ background: '#FFFFFF', padding: '1rem', borderRadius: '6px', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
                 <FaShieldHalved size={18} color="var(--primary)" />
-                <span style={{ fontSize: '0.78rem', color: 'var(--text-body)', fontWeight: 600 }}>Author Signed Copy</span>
+                <span style={{ fontSize: '0.78rem', color: 'var(--text-body)', fontWeight: 600 }}>Signed Copy Available</span>
               </div>
             </div>
           </div>
@@ -91,15 +93,15 @@ export default function BookDetailPage() {
             {/* Pricing Section */}
             <div style={{ display: 'flex', alignItems: 'baseline', gap: '1rem', marginBottom: '2rem' }}>
               <span style={{ fontFamily: 'var(--font-numbers)', fontSize: '2.5rem', fontWeight: 800, color: 'var(--primary)', letterSpacing: '-0.02em' }}>
-                ₹{book.price}
+                ₹{price}
               </span>
-              {book.originalPrice && book.originalPrice > book.price && (
+              {book.originalPrice && book.originalPrice > price && (
                 <>
                   <span style={{ fontFamily: 'var(--font-numbers)', textDecoration: 'line-through', color: 'var(--text-muted)', fontSize: '1.25rem' }}>
                     ₹{book.originalPrice}
                   </span>
                   <span style={{ fontFamily: 'var(--font-numbers)', background: 'var(--accent-light)', color: 'var(--primary)', padding: '0.25rem 0.65rem', borderRadius: '4px', fontSize: '0.78rem', fontWeight: 800 }}>
-                    Save {Math.round(((book.originalPrice - book.price) / book.originalPrice) * 100)}%
+                    Save {Math.round(((book.originalPrice - price) / book.originalPrice) * 100)}%
                   </span>
                 </>
               )}
@@ -171,6 +173,7 @@ export default function BookDetailPage() {
                     );
                   })}
                 </div>
+                <p>Other stores set their own prices, so they may differ from the price here.</p>
               </div>
             )}
 
@@ -195,7 +198,7 @@ export default function BookDetailPage() {
                   ['Publisher', book.publisher],
                   ['Pages', book.pages ? `${book.pages} Pages` : ''],
                   ['Language', book.language],
-                  ['Format', (book.formats?.length ? book.formats : [book.format]).filter(Boolean).join(', ')],
+                  ['Format', book.format],
                   ['Published', book.publishedYear],
                   ['ISBN', book.isbn && book.isbn !== 'N/A' ? book.isbn : '']
                 ]
