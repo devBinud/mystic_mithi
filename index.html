@@ -44,114 +44,117 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(ellipse at 50% 40%, #5E4868 0%, #4E3B57 45%, #3A2B42 100%);
-      transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1), visibility 0s linear 0.8s;
     }
-    #mm-preloader.mm-preloader-done {
-      transform: translateY(-100%);
+    #mm-preloader::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(ellipse at 50% 40%, #5E4868 0%, #4E3B57 45%, #3A2B42 100%);
+    }
+    /* Exit (src/opening.js): the plum dissolves into the page while the name either glides into the hero
+       (.mm-pl-land) or, on pages without the hero, melts away (.mm-pl-dissolve) */
+    #mm-preloader.mm-preloader-done::before {
+      opacity: 0;
+      transition: opacity 1s ease-in-out 0.5s;
+    }
+    .mm-pl-land .mm-pl-name {
+      filter: blur(0) drop-shadow(0 0 0 rgba(30, 18, 36, 0));
+      transition: color 0.5s ease 0.7s, filter 0.8s ease 0.3s;
+    }
+    #mm-preloader.mm-pl-dissolve { pointer-events: none; }
+    .mm-pl-dissolve .mm-pl-name {
+      opacity: 0;
+      transform: scale(1.05);
+      filter: blur(10px) drop-shadow(0.05em 0.05em 0 rgba(30, 18, 36, 0.55));
+      transition: opacity 0.8s ease, filter 0.8s ease, transform 0.8s ease-out;
+    }
+    /* The name opens from its centre: every letter starts stacked in the middle, then glides out to its place.
+       The inline script below splits the letters, sets each one's --from offset and adds .mm-pl-play. */
+    .mm-pl-name {
+      position: relative;
+      padding-left: 0.04em; /* balances the letter-spacing after the last letter */
+      font-family: 'Playfair Display', Georgia, serif; /* same face as the hero name it lands on */
+      font-size: min(1rem + 3.3vw, 4.75rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: pre;
+      color: #FFFFFF;
+      filter: blur(0) drop-shadow(0.05em 0.05em 0 rgba(30, 18, 36, 0.55));
       visibility: hidden;
     }
-    /* Hold every animation until the signature font is ready (the inline script below adds .mm-pl-play) */
-    #mm-preloader * { animation-play-state: paused; }
-    #mm-preloader.mm-pl-play * { animation-play-state: running; }
-    .mm-pl-sign {
-      position: relative;
+    .mm-pl-play .mm-pl-name { visibility: visible; }
+    .mm-pl-name span {
       display: inline-block;
+      transform-origin: 0 50%;
+      will-change: transform, opacity;
     }
-    /* Signature reveals left to right, as if being written (padding keeps the script swashes inside the clip) */
-    .mm-pl-logo {
-      display: block;
-      padding: 0 0.2em;
-      font-family: 'Great Vibes', 'Brush Script MT', cursive;
-      font-size: clamp(2.8rem, 9vw, 5rem);
-      line-height: 1.25;
-      color: #FFFFFF;
-      white-space: nowrap;
-      clip-path: inset(-20% 100% -20% 0);
-      animation: mm-pl-write 1s cubic-bezier(0.55, 0.1, 0.35, 1) 0.15s forwards;
+    .mm-pl-play .mm-pl-name span {
+      animation:
+        mm-pl-spread var(--spread) cubic-bezier(0.333, 0, 0.667, 1) both,
+        mm-pl-fade calc(var(--spread) * 0.3) ease-in both;
     }
-    /* Glowing pen tip that travels with the writing */
-    .mm-pl-nib {
-      position: absolute;
-      top: 58%;
-      left: 0;
-      width: 8px;
-      height: 8px;
-      margin: -4px 0 0 -4px;
-      border-radius: 50%;
-      background: #FF5FA8;
-      box-shadow: 0 0 12px 4px rgba(216, 27, 120, 0.7);
-      opacity: 0;
-      animation: mm-pl-nib 1s cubic-bezier(0.55, 0.1, 0.35, 1) 0.15s forwards;
+    @keyframes mm-pl-spread {
+      from { transform: translateX(var(--from)); }
+      to { transform: none; }
     }
-    .mm-pl-rule {
-      width: 0;
-      height: 1px;
-      margin: 0.6rem auto 0.9rem;
-      background: linear-gradient(90deg, transparent, #E7C9A9, transparent);
-      animation: mm-pl-rule 0.7s ease 0.95s forwards;
-    }
-    .mm-pl-tag {
-      font-family: 'Josefin Sans', 'Lato', sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.32em;
-      text-transform: uppercase;
-      text-align: center;
-      padding: 0 16px;
-      color: rgba(255, 255, 255, 0.7);
-      opacity: 0;
-      transform: translateY(6px);
-      animation: mm-pl-tag 0.6s ease 1.05s forwards;
-    }
-    @keyframes mm-pl-write {
-      to { clip-path: inset(-20% 0 -20% 0); }
-    }
-    @keyframes mm-pl-nib {
-      0% { left: 0; opacity: 1; }
-      92% { opacity: 1; }
-      100% { left: 100%; opacity: 0; }
-    }
-    @keyframes mm-pl-rule {
-      to { width: 180px; }
-    }
-    @keyframes mm-pl-tag {
-      to { opacity: 1; transform: none; }
+    @keyframes mm-pl-fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
     @media (prefers-reduced-motion: reduce) {
-      #mm-preloader { transition: opacity 0.4s ease, visibility 0s linear 0.4s; }
-      #mm-preloader.mm-preloader-done { transform: none; opacity: 0; }
-      .mm-pl-logo, .mm-pl-rule, .mm-pl-tag { animation: none; clip-path: none; opacity: 1; transform: none; width: auto; }
-      .mm-pl-rule { width: 180px; }
-      .mm-pl-nib { display: none; }
+      #mm-preloader.mm-preloader-done::before { transition: opacity 0.4s ease; }
+      .mm-pl-dissolve .mm-pl-name { transform: none; transition: none; }
+      .mm-pl-play .mm-pl-name span { animation: mm-pl-fade 0.4s ease both; }
     }
   </style>
 </head>
 
 <body>
   <div id="mm-preloader" aria-hidden="true">
-    <div class="mm-pl-sign">
-      <span class="mm-pl-logo">Madhushree Das</span>
-      <span class="mm-pl-nib"></span>
-    </div>
-    <div class="mm-pl-rule"></div>
-    <div class="mm-pl-tag">Mystic Mithi &middot; _Inkling Ink</div>
+    <div class="mm-pl-name">Madhushree Das</div>
   </div>
   <script>
-    // Start writing the signature only once its font has loaded (capped so a slow network never stalls the page),
-    // then expose a promise that resolves after the full signature has been written and held on screen.
+    // Play the opening once its font has loaded (capped so a slow network never stalls the page), then expose a
+    // promise that resolves after the full name has been held on screen. A click or tap skips ahead.
     (function () {
       var FONT_TIMEOUT_MS = 3000;
-      var WRITE_MS = 1150; // .mm-pl-logo animation: 0.15s delay + 1s
-      var HOLD_MS = 450;
+      var HOLD_MS = 700;
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // The full opening belongs to the home page; other pages get a quick version
+      var spreadMs = reduced ? 400 : location.pathname === '/' ? 3200 : 1200;
+
       var preloader = document.getElementById('mm-preloader');
+      var name = preloader.querySelector('.mm-pl-name');
+      var letters = name.textContent.split('').map(function (char) {
+        var letter = document.createElement('span');
+        letter.textContent = char;
+        return letter;
+      });
+      name.replaceChildren.apply(name, letters);
+
+      function play() {
+        var fontSize = parseFloat(getComputedStyle(name).fontSize);
+        var centre = name.offsetWidth / 2;
+        letters.forEach(function (letter) {
+          var offset = centre - (letter.offsetLeft + letter.offsetWidth / 2);
+          letter.style.setProperty('--from', offset / fontSize + 'em');
+        });
+        preloader.style.setProperty('--spread', spreadMs + 'ms');
+        preloader.classList.add('mm-pl-play');
+        return new Promise(function (resolve) {
+          setTimeout(resolve, spreadMs + HOLD_MS);
+          preloader.addEventListener('click', resolve, { once: true });
+        });
+      }
+
       var fontReady = document.fonts && document.fonts.load
-        ? document.fonts.load('1em "Great Vibes"', 'Madhushree Das').catch(function () {})
+        ? document.fonts.load('800 1em "Playfair Display"', 'MADHUSHREE DAS').catch(function () {})
         : Promise.resolve();
       var fontTimeout = new Promise(function (resolve) { setTimeout(resolve, FONT_TIMEOUT_MS); });
-      window.mmPreloaderShown = Promise.race([fontReady, fontTimeout]).then(function () {
-        preloader.classList.add('mm-pl-play');
-        return new Promise(function (resolve) { setTimeout(resolve, WRITE_MS + HOLD_MS); });
-      });
+      window.mmPreloaderShown = Promise.race([fontReady, fontTimeout]).then(play);
     })();
   </script>
   <div id="root"></div>

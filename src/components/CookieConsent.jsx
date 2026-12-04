@@ -10,9 +10,9 @@ export default function CookieConsent() {
   useEffect(() => {
     if (getCookieConsent()) return
 
-    // Wait for the signature preloader to finish so the banner doesn't compete with it.
+    // Wait until the opening name has landed in the hero, so the banner doesn't cover it.
     let timer
-    const reveal = () => { timer = setTimeout(() => setVisible(true), 1200) }
+    const reveal = () => { timer = setTimeout(() => setVisible(true), 3000) }
 
     if (document.getElementById('mm-preloader')) {
       window.addEventListener('mm:preloader-done', reveal, { once: true })
