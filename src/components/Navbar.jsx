@@ -172,7 +172,7 @@ export default function Navbar() {
           </button>
         </div>
 
-        <div className="drawer-body">
+        <div className="drawer-body" data-lenis-prevent>
           <nav className="drawer-links-list">
             {[...NAV_LEFT, ...NAV_RIGHT].map((item) =>
               item.items ? (

@@ -1,11 +1,11 @@
 // src/admin/adminStore.js
-import starfishImg from '../assets/books/when_mystic_meets_starfish.jpeg';
-import caravanImg from '../assets/books/caravan_of_the_cosmos.jpeg';
+import starfishImg from '../assets/photos/starfish-front.webp';
+import caravanImg from '../assets/photos/caravan-front.webp';
 
 const BOOKS_STORAGE_KEY = 'mystic_author_books';
 const BOOKS_VERSION_KEY = 'mystic_author_books_version';
 // Bump this whenever INITIAL_BOOKS changes so browsers drop their cached copy.
-const BOOKS_VERSION = '5';
+const BOOKS_VERSION = '6';
 const ORDERS_STORAGE_KEY = 'mystic_author_orders';
 const AUTH_STORAGE_KEY = 'mystic_author_auth';
 

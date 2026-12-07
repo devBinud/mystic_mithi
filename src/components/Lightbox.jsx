@@ -30,12 +30,15 @@ export default function Lightbox({ photos, index, onChange }) {
   };
 
   return (
-    <div className="mm-lightbox" role="dialog" aria-modal="true" aria-label={current.alt} onClick={() => onChange(-1)}>
+    <div className="mm-lightbox" data-lenis-prevent role="dialog" aria-modal="true" aria-label={current.alt} onClick={() => onChange(-1)}>
       <button type="button" className="mm-lightbox-close" onClick={() => onChange(-1)} aria-label="Close">
         <FaXmark size={20} />
       </button>
       {count > 1 && (
         <>
+          <span className="mm-lightbox-count" aria-live="polite">
+            {index + 1} / {count}
+          </span>
           <button type="button" className="mm-lightbox-nav is-prev" onClick={step(-1)} aria-label="Previous photo">
             <FaChevronLeft size={18} />
           </button>

@@ -3,6 +3,8 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { FaStar, FaArrowLeft, FaTruck, FaShieldHalved, FaAmazon, FaGoodreadsG, FaGoogle, FaBook } from 'react-icons/fa6';
 import { getBookById, getBookPrice } from '../admin/adminStore';
 import { bookLinks } from '../data/portfolio';
+import { bookPhotos } from '../data/photos';
+import Lightbox from '../components/Lightbox';
 import { useCart } from '../cart/useCart';
 import { BOOK_FORMATS } from '../cart/cartContext';
 
@@ -12,6 +14,8 @@ export default function BookDetailPage() {
   const { id } = useParams();
   const book = useMemo(() => getBookById(id), [id]);
   const [selectedFormat, setSelectedFormat] = useState('Paperback');
+  const [view, setView] = useState(0);
+  const [zoom, setZoom] = useState(-1);
   const { addItem } = useCart();
   const navigate = useNavigate();
 
@@ -30,6 +34,12 @@ export default function BookDetailPage() {
   }
 
   const price = getBookPrice(book, selectedFormat);
+  // Front cover first (from the book record), then the back cover and photographs.
+  const views = [
+    { id: 'front', src: book.image, thumb: book.image, alt: book.title, caption: 'Front cover' },
+    ...(bookPhotos[book.id] || [])
+  ];
+  const shown = views[Math.min(view, views.length - 1)];
 
   return (
     <div className="insp-page-wrapper mm-paper" style={{ paddingTop: '2.5rem', paddingBottom: '6rem' }}>
@@ -45,9 +55,34 @@ export default function BookDetailPage() {
         <div className="mm-book-detail-grid">
           {/* Left Column: Cover & Quick Buy */}
           <div>
-            <div className="mm-detail-cover">
-              <img src={book.image} alt={book.title} className="mm-cover-img" />
+            <div className={`mm-detail-cover${shown.id === 'front' ? '' : ' is-photo'}`}>
+              <button
+                type="button"
+                className="mm-detail-zoom"
+                onClick={() => setZoom(views.indexOf(shown))}
+                aria-label={`View larger: ${shown.alt}`}
+              >
+                <img src={shown.src} alt={shown.alt} className="mm-cover-img" />
+              </button>
             </div>
+
+            {views.length > 1 && (
+              <div className="mm-detail-thumbs" role="group" aria-label="More views of this book">
+                {views.map((v, i) => (
+                  <button
+                    key={v.id}
+                    type="button"
+                    className={v === shown ? 'is-active' : ''}
+                    aria-pressed={v === shown}
+                    aria-label={v.caption || v.alt}
+                    title={v.caption || v.alt}
+                    onClick={() => setView(i)}
+                  >
+                    <img src={v.thumb} alt="" loading="lazy" decoding="async" />
+                  </button>
+                ))}
+              </div>
+            )}
 
             {/* Guarantees Box */}
             <div className="mm-book-guarantees">
@@ -215,6 +250,7 @@ export default function BookDetailPage() {
         </div>
       </div>
 
+      <Lightbox photos={views} index={zoom} onChange={setZoom} />
     </div>
   );
 }

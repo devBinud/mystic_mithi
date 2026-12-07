@@ -5,6 +5,7 @@ import { createOrder } from '../admin/adminStore';
 import { useCart } from '../cart/useCart';
 import { getShippingFee } from '../cart/cartContext';
 import { startOnlinePayment, ONLINE_PAYMENTS_ENABLED } from '../cart/payment';
+import { scrollToTop } from '../smoothScroll';
 
 const PAYMENT_OPTIONS = [
   {
@@ -61,7 +62,7 @@ export default function CheckoutPage() {
       }
       clearCart();
       setPlacedOrder(order);
-      window.scrollTo(0, 0);
+      scrollToTop({ immediate: true });
     } catch {
       setError('Payment could not be completed. Please try again.');
     } finally {

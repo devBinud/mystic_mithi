@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { FaArrowUp } from 'react-icons/fa6'
+import { scrollToTop as glideToTop } from '../smoothScroll'
 
 export default function FloatingWidgets() {
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -22,7 +23,7 @@ export default function FloatingWidgets() {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    glideToTop();
   };
 
   // SVG progress circle calculations

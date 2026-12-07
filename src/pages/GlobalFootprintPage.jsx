@@ -66,7 +66,7 @@ export default function GlobalFootprintPage() {
                       <FaLocationDot size={11} /> {country.country}
                     </span>
                     {country.libraries.length > 0 ? (
-                      <ul className="mm-footprint-libraries">
+                      <ul className="mm-footprint-libraries" data-lenis-prevent>
                         {country.libraries.map((lib, i) => (
                           <li key={lib.name} style={{ '--i': i }}>
                             <FaBuildingColumns size={14} />

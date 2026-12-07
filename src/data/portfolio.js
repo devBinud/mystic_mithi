@@ -1,7 +1,7 @@
 // Content for the portfolio sections (poems, interviews, publications, awards, reviews, gallery).
 // Fields left empty are hidden on the site, so an entry can go live before every detail is known.
-import starfishImg from '../assets/books/when_mystic_meets_starfish.jpeg';
-import caravanImg from '../assets/books/caravan_of_the_cosmos.jpeg';
+import starfishImg from '../assets/photos/starfish-front.webp';
+import caravanImg from '../assets/photos/caravan-front.webp';
 import poetryContestCertificate from '../assets/international_poem_certificate.jpeg';
 
 export const AUTHOR_LINKS = {

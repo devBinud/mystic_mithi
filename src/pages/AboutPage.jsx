@@ -18,6 +18,7 @@ import {
   LCCNS
 } from '../data/author';
 import { libraryFootprint, libraryCount } from '../data/portfolio';
+import { aboutPhotos } from '../data/photos';
 
 const PROFILE = [
   ['Name', AUTHOR.name],
@@ -102,6 +103,24 @@ export default function AboutPage() {
             </div>
           ))}
         </dl>
+
+        {/* Photo trio */}
+        <div className="mm-about-photos">
+          {aboutPhotos.map((photo) => (
+            <figure key={photo.id}>
+              <img
+                src={photo.thumb}
+                alt={photo.alt}
+                loading="lazy"
+                decoding="async"
+                style={photo.position ? { objectPosition: photo.position } : undefined}
+              />
+            </figure>
+          ))}
+          <Link to="/gallery" className="mm-text-link">
+            More photographs in the gallery <FaArrowRight size={11} />
+          </Link>
+        </div>
       </div>
 
       {/* Literary philosophy */}

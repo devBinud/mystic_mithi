@@ -3777,7 +3777,6 @@ body.drawer-open .floating-widgets-stack {
 
 .btn-insp-primary:hover {
   background-color: var(--primary-dark);
-  transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(216, 27, 120, 0.38);
 }
 
@@ -4107,7 +4106,6 @@ body.drawer-open .floating-widgets-stack {
   padding: 6rem 0;
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
 }
 
 .insp-excerpts-section::before {
@@ -4487,7 +4485,6 @@ body.drawer-open .floating-widgets-stack {
 
 .insp-rslider-dots button.is-active {
   background: var(--primary);
-  transform: scale(1.15);
 }
 
 .insp-rslider-dots button.is-active::after {
@@ -4921,7 +4918,6 @@ body.drawer-open .floating-widgets-stack {
 }
 
 .insp-letter-contacts > a:hover {
-  transform: translateX(4px);
   box-shadow: 0 8px 20px -10px rgba(24, 24, 24, 0.2);
 }
 
@@ -10975,7 +10971,7 @@ main,
 /* Profile facts row */
 .mm-about-profile {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   margin: 0 0 5.5rem;
   padding: 0.5rem;
   border-radius: 8px;
@@ -11334,7 +11330,6 @@ main,
 
 .mm-video-cover:hover .mm-video-play,
 .mm-video-cover:focus-visible .mm-video-play {
-  transform: scale(1.08);
   box-shadow: 0 0 0 16px rgba(var(--primary-rgb), 0.2);
 }
 
@@ -11536,7 +11531,7 @@ main,
 }
 
 .mm-cookie-btn:active {
-  transform: scale(0.97);
+  filter: brightness(0.92);
 }
 
 .mm-cookie-btn-ghost {
@@ -11936,4 +11931,480 @@ main,
     padding: 0.4rem 0.75rem;
     font-size: 0.88rem;
   }
+}
+
+/* =====================================================================
+   PHOTOGRAPHY - gallery tabs, poem pages, book views, home strip, about trio
+   ===================================================================== */
+
+.mm-gallery-item,
+.mm-page-photo-media,
+.mm-moments-item,
+.mm-about-photos figure {
+  box-shadow: 0 1px 3px rgba(46, 34, 53, 0.08), 0 16px 34px -22px rgba(46, 34, 53, 0.45);
+}
+
+/* Gallery filter tabs */
+.mm-gallery-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: -0.5rem 0 2.75rem;
+}
+
+.mm-gallery-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bg-secondary);
+  color: var(--text-heading);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mm-gallery-tabs button span {
+  font-size: 0.68rem;
+  opacity: 0.6;
+}
+
+.mm-gallery-tabs button:hover {
+  background: var(--bg-blush);
+}
+
+.mm-gallery-tabs button.is-active {
+  background: var(--plum);
+  color: #FFFFFF;
+}
+
+.mm-gallery-tabs button.is-active span {
+  opacity: 0.8;
+}
+
+@media (max-width: 560px) {
+  .mm-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .mm-gallery-caption {
+    padding: 2rem 0.75rem 0.7rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+  }
+}
+
+/* Poems page: photographed pages */
+.mm-pages-section {
+  margin-top: 5rem;
+}
+
+.mm-pages-intro {
+  max-width: 560px;
+  margin: -0.5rem auto 2.5rem;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+.mm-pages-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.25rem 1.5rem;
+}
+
+.mm-page-photo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.mm-page-photo-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--bg-secondary);
+}
+
+.mm-page-photo-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.mm-page-photo:hover .mm-page-photo-media img {
+  transform: scale(1.04);
+}
+
+.mm-page-photo-title {
+  font-size: 1.7rem;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--plum);
+}
+
+@media (max-width: 900px) {
+  .mm-pages-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1rem;
+  }
+
+  .mm-page-photo-title {
+    font-size: 1.45rem;
+  }
+}
+
+/* Book detail: cover viewer and thumbnails */
+.mm-detail-zoom {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.mm-detail-zoom .mm-cover-img {
+  max-width: 100%;
+}
+
+.mm-detail-cover.is-photo .mm-detail-zoom {
+  max-width: 380px;
+}
+
+.mm-detail-cover.is-photo .mm-cover-img {
+  max-width: 100%;
+  max-height: 480px;
+  width: auto;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+
+.mm-detail-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: -1.25rem;
+}
+
+.mm-detail-thumbs button {
+  position: relative;
+  width: 52px;
+  height: 66px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mm-detail-thumbs button:hover {
+  opacity: 0.9;
+}
+
+.mm-detail-thumbs button.is-active {
+  opacity: 1;
+  box-shadow: 0 10px 18px -10px rgba(46, 34, 53, 0.6);
+}
+
+.mm-detail-thumbs button.is-active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.mm-detail-thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Home: moments strip */
+.mm-moments {
+  padding: 1.5rem 0 5rem;
+}
+
+.mm-moments-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.mm-moments-item {
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--bg-secondary);
+}
+
+.mm-moments-item:nth-child(even) {
+  margin-top: 2rem;
+}
+
+.mm-moments-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.mm-moments-item:hover img {
+  transform: scale(1.05);
+}
+
+.mm-moments-link {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .mm-moments-strip {
+    display: flex;
+    gap: 0.75rem;
+    margin: 0 -1.25rem;
+    padding: 0 1.25rem 0.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .mm-moments-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mm-moments-item {
+    flex: 0 0 62%;
+    scroll-snap-align: center;
+  }
+
+  .mm-moments-item:nth-child(even) {
+    margin-top: 0;
+  }
+}
+
+/* About: photo trio */
+.mm-about-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: -2.5rem 0 5.5rem;
+}
+
+.mm-about-photos figure {
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--bg-secondary);
+}
+
+.mm-about-photos figure:nth-child(2) {
+  transform: translateY(1.75rem);
+}
+
+.mm-about-photos img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mm-about-photos .mm-text-link {
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 640px) {
+  .mm-about-photos {
+    gap: 0.6rem;
+    margin-top: -2rem;
+  }
+
+  .mm-about-photos figure:nth-child(2) {
+    transform: translateY(1rem);
+  }
+}
+
+/* Gallery: staggered masonry, photos uncropped, no captions on the tiles */
+.mm-masonry {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  gap: 1.1rem;
+  align-items: start;
+  animation: mm-masonry-in 0.5s ease both;
+}
+
+.mm-masonry-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  min-width: 0;
+}
+
+/* Every other column starts lower, for an editorial rhythm */
+.mm-masonry-col:nth-child(even) {
+  padding-top: 3.25rem;
+}
+
+.mm-masonry-item {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  cursor: zoom-in;
+  box-shadow: 0 1px 2px rgba(46, 34, 53, 0.06), 0 14px 30px -20px rgba(46, 34, 53, 0.45);
+  transition: box-shadow 0.45s ease;
+}
+
+.mm-masonry-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.mm-masonry-item.is-loaded img {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Soft plum veil and an expand button on hover */
+.mm-masonry-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(46, 34, 53, 0) 55%, rgba(46, 34, 53, 0.35));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.mm-masonry-zoom {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--plum);
+  opacity: 0;
+  transform: translateY(6px) scale(0.9);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+@media (hover: hover) {
+  .mm-masonry-item:hover {
+    box-shadow: 0 2px 4px rgba(46, 34, 53, 0.06), 0 26px 44px -24px rgba(46, 34, 53, 0.6);
+  }
+
+  .mm-masonry-item.is-loaded:hover img {
+    transform: scale(1.05);
+  }
+
+  .mm-masonry-item:hover::after,
+  .mm-masonry-item:hover .mm-masonry-zoom {
+    opacity: 1;
+  }
+
+  .mm-masonry-item:hover .mm-masonry-zoom {
+    transform: none;
+  }
+}
+
+.mm-masonry-item:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+@keyframes mm-masonry-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .mm-masonry,
+  .mm-masonry-col {
+    gap: 0.6rem;
+  }
+
+  .mm-masonry-col:nth-child(even) {
+    padding-top: 1.75rem;
+  }
+
+  .mm-masonry-item {
+    border-radius: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-masonry,
+  .mm-masonry-item,
+  .mm-masonry-item img {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Lightbox photo counter */
+.mm-lightbox-count {
+  position: absolute;
+  top: 1.6rem;
+  left: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Home "My Latest" / "My Debut": styled book photographs instead of a second copy of the cover */
+.insp-book-mockup-img.mm-feature-photo {
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(46, 34, 53, 0.08), 0 28px 50px -26px rgba(46, 34, 53, 0.55);
 }

@@ -80,8 +80,9 @@ body {
   width: 100%;
 }
 
+/* Smooth scrolling comes from Lenis (src/smoothScroll.js); native smooth scroll would fight it */
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {

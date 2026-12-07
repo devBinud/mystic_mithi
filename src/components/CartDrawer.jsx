@@ -26,7 +26,7 @@ export default function CartDrawer() {
   return (
     <>
       <div className={`mm-cart-overlay ${drawerOpen ? 'open' : ''}`} onClick={closeDrawer} aria-hidden="true" />
-      <aside className={`mm-cart ${drawerOpen ? 'open' : ''}`} aria-label="Shopping cart" aria-hidden={!drawerOpen}>
+      <aside className={`mm-cart ${drawerOpen ? 'open' : ''}`} data-lenis-prevent aria-label="Shopping cart" aria-hidden={!drawerOpen}>
         <header className="mm-cart-head">
           <h2>
             Your Cart <span>({count})</span>

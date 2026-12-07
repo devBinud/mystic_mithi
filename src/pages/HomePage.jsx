@@ -10,13 +10,12 @@ import {
 } from 'react-icons/fa6';
 
 import authorImg from '../assets/updated-author.jpg';
-import caravanImg from '../assets/books/caravan_of_the_cosmos.jpeg';
-import starfishImg from '../assets/books/when_mystic_meets_starfish.jpeg';
 import { getBooks } from '../admin/adminStore';
 import BookCard from '../components/BookCard';
 import { reviews, interviews, publishedPoems, awards, libraryFootprint, libraryCount, footprintMarkers } from '../data/portfolio';
 import FootprintGlobe from '../components/FootprintGlobe';
 import VideoTestimonial from '../components/VideoTestimonial';
+import { homeMoments, homeFeatures, pagesBackdrop } from '../data/photos';
 
 // Lines taken from the author's own notes on her books.
 const excerpts = [
@@ -263,9 +262,15 @@ export default function HomePage() {
               <div className="insp-book-mockup-wrapper">
                 <Link to="/books/caravan-to-the-cosmos">
                   <img
-                    src={caravanImg}
-                    alt="Caravan to the Cosmos"
-                    className="insp-book-mockup-img"
+                    src={homeFeatures.caravan.thumb}
+                    srcSet={`${homeFeatures.caravan.thumb} 542w, ${homeFeatures.caravan.src} 1205w`}
+                    sizes="(max-width: 992px) 280px, 340px"
+                    width={homeFeatures.caravan.width}
+                    height={homeFeatures.caravan.height}
+                    alt={homeFeatures.caravan.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="insp-book-mockup-img mm-feature-photo"
                   />
                 </Link>
               </div>
@@ -324,9 +329,15 @@ export default function HomePage() {
               <div className="insp-book-mockup-wrapper">
                 <Link to="/books/when-the-mystic-meets-a-starfish">
                   <img
-                    src={starfishImg}
-                    alt="When the Mystic Meets a Starfish"
-                    className="insp-book-mockup-img"
+                    src={homeFeatures.starfish.thumb}
+                    srcSet={`${homeFeatures.starfish.thumb} 542w, ${homeFeatures.starfish.src} 1205w`}
+                    sizes="(max-width: 992px) 280px, 340px"
+                    width={homeFeatures.starfish.width}
+                    height={homeFeatures.starfish.height}
+                    alt={homeFeatures.starfish.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="insp-book-mockup-img mm-feature-photo"
                   />
                 </Link>
               </div>
@@ -376,6 +387,31 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* MOMENTS: photo strip leading to the gallery */}
+      <section className="mm-moments mm-paper">
+        <div className="insp-container">
+          <div className="mm-divider"><span>Moments with the books</span></div>
+          <div className="mm-moments-strip">
+            {homeMoments.map((photo) => (
+              <Link key={photo.id} to="/gallery" className="mm-moments-item" aria-label={`${photo.alt}. Open the gallery`}>
+                <img
+                  src={photo.thumb}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  style={photo.position ? { objectPosition: photo.position } : undefined}
+                />
+              </Link>
+            ))}
+          </div>
+          <div className="mm-moments-link">
+            <Link to="/gallery" className="mm-text-link">
+              See the full gallery <FaArrowRight size={11} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* 3. STATS BAR */}
       <section className="mm-stats">
         <div className="insp-container">
@@ -398,7 +434,7 @@ export default function HomePage() {
       </section>
 
       {/* 7. FROM HER PAGES (EXCERPTS) */}
-      <section className="insp-excerpts-section" style={{ backgroundImage: `url(${caravanImg})` }}>
+      <section className="insp-excerpts-section" style={{ backgroundImage: `url(${pagesBackdrop})` }}>
         <div className="insp-container">
           <div className="insp-excerpts-panel">
             <div className="insp-excerpts-col">

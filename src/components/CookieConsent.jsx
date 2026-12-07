@@ -44,7 +44,7 @@ export default function CookieConsent() {
       aria-hidden={!visible}
       inert={!visible}
     >
-      <div className="mm-cookie-inner">
+      <div className="mm-cookie-inner" data-lenis-prevent>
         <button
           type="button"
           className="mm-cookie-close"

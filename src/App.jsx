@@ -23,14 +23,21 @@ import CookieConsent from './components/CookieConsent'
 import ScrollReveal from './components/ScrollReveal'
 import AdminDashboard from './admin/AdminDashboard'
 import AdminLogin from './admin/AdminLogin'
+import { startSmoothScroll, scrollToTop } from './smoothScroll'
 import './App.css'
 
 // Scroll to top helper on route change
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
+    scrollToTop({ immediate: true });
   }, [pathname]);
+  return null;
+}
+
+// Eased wheel scrolling on the public pages only
+function SmoothScroll() {
+  useEffect(() => startSmoothScroll(), []);
   return null;
 }
 
@@ -59,6 +66,7 @@ function App() {
 
   return (
     <div className="mystic-container">
+      <SmoothScroll />
       <ScrollToTop />
       <Navbar />
 
