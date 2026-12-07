@@ -11944,51 +11944,6 @@ main,
   box-shadow: 0 1px 3px rgba(46, 34, 53, 0.08), 0 16px 34px -22px rgba(46, 34, 53, 0.45);
 }
 
-/* Gallery filter tabs */
-.mm-gallery-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.6rem;
-  margin: -0.5rem 0 2.75rem;
-}
-
-.mm-gallery-tabs button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 1.2rem;
-  border: 0;
-  border-radius: 999px;
-  background: var(--bg-secondary);
-  color: var(--text-heading);
-  font-family: var(--font-display);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.mm-gallery-tabs button span {
-  font-size: 0.68rem;
-  opacity: 0.6;
-}
-
-.mm-gallery-tabs button:hover {
-  background: var(--bg-blush);
-}
-
-.mm-gallery-tabs button.is-active {
-  background: var(--plum);
-  color: #FFFFFF;
-}
-
-.mm-gallery-tabs button.is-active span {
-  opacity: 0.8;
-}
-
 @media (max-width: 560px) {
   .mm-gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -12407,4 +12362,45 @@ main,
   height: auto;
   border-radius: 12px;
   box-shadow: 0 2px 6px rgba(46, 34, 53, 0.08), 0 28px 50px -26px rgba(46, 34, 53, 0.55);
+}
+
+/* =====================================================================
+   NAVIGATION & TEXT LINKS IN NORMAL CASE
+   Labels read as written ("Interviews & Features"), not in capitals, with the
+   wide capital letter-spacing pulled back so mixed-case words sit naturally.
+   ===================================================================== */
+.mm-navbar .nav-link {
+  font-size: 0.98rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.mm-nav-menu-link {
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.mobile-nav-drawer .drawer-link {
+  font-size: 1.1rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.mobile-nav-drawer .mm-drawer-group .drawer-link {
+  font-size: 1rem;
+}
+
+.mm-footer-links a {
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.mm-text-link,
+.mm-hello-link,
+.insp-text-link {
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }

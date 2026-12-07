@@ -5,8 +5,9 @@ import PageHeader, { EmptyNote } from '../components/PageHeader';
 import Lightbox from '../components/Lightbox';
 import { galleryGroups } from '../data/photos';
 
-const ALL = 'all';
-const allPhotos = galleryGroups.flatMap((g) => g.photos);
+const photos = galleryGroups.flatMap((g) => g.photos);
+// The gallery shows photos only, so the full-size view carries no caption either.
+const viewerPhotos = photos.map((p) => ({ ...p, caption: undefined }));
 
 function columnsFor(width) {
   if (width >= 1100) return 4;
@@ -63,54 +64,20 @@ function Tile({ photo, onOpen }) {
 }
 
 export default function GalleryPage() {
-  const [filter, setFilter] = useState(ALL);
   const [open, setOpen] = useState(-1);
   const columnCount = useColumnCount();
-
-  const photos = useMemo(
-    () => (filter === ALL ? allPhotos : galleryGroups.find((g) => g.id === filter).photos),
-    [filter]
-  );
-  const columns = useMemo(() => toColumns(photos, columnCount), [photos, columnCount]);
-  // The gallery shows photos only, so the full-size view carries no caption either.
-  const viewerPhotos = useMemo(() => photos.map((p) => ({ ...p, caption: undefined })), [photos]);
-
-  const tabs = [
-    { id: ALL, label: 'All', count: allPhotos.length },
-    ...galleryGroups.map((g) => ({ id: g.id, label: g.label, count: g.photos.length }))
-  ];
-
-  const choose = (id) => {
-    setFilter(id);
-    setOpen(-1);
-  };
+  const columns = useMemo(() => toColumns(photos, columnCount), [columnCount]);
 
   return (
     <div className="insp-page-wrapper mm-section-page">
       <div className="insp-container">
-        <PageHeader eyebrow="MOMENTS" title="Gallery.">
-          The poet, her two collections, and the poems inside them, photographed among flowers, music and old walls.
-        </PageHeader>
+        <PageHeader eyebrow="MOMENTS" title="Gallery." />
 
-        {allPhotos.length === 0 ? (
+        {photos.length === 0 ? (
           <EmptyNote>Photos will be added here soon.</EmptyNote>
         ) : (
           <>
-            <div className="mm-gallery-tabs" role="group" aria-label="Filter photos">
-              {tabs.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  className={filter === t.id ? 'is-active' : ''}
-                  aria-pressed={filter === t.id}
-                  onClick={() => choose(t.id)}
-                >
-                  {t.label} <span>{t.count}</span>
-                </button>
-              ))}
-            </div>
-
-            <div className="mm-masonry" key={filter} style={{ '--cols': columnCount }}>
+            <div className="mm-masonry" style={{ '--cols': columnCount }}>
               {columns.map((items, c) => (
                 <div key={c} className="mm-masonry-col">
                   {items.map(({ photo, index }) => (
