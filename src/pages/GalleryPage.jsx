@@ -71,7 +71,9 @@ export default function GalleryPage() {
   return (
     <div className="insp-page-wrapper mm-section-page">
       <div className="insp-container">
-        <PageHeader eyebrow="MOMENTS" title="Gallery." />
+        <PageHeader eyebrow="THROUGH THE LENS" title="Gallery.">
+          A glimpse into my journey with words.
+        </PageHeader>
 
         {photos.length === 0 ? (
           <EmptyNote>Photos will be added here soon.</EmptyNote>
