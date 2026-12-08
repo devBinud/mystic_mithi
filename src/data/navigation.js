@@ -24,5 +24,6 @@ export const NAV_RIGHT = [
     ]
   },
   { to: '/gallery', label: 'Gallery' },
-  { to: '/contact', label: 'Contact' }
+  { to: '/contact', label: 'Contact' },
+  { to: '/support', label: 'Support', cta: true }
 ];

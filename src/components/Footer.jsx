@@ -21,6 +21,7 @@ export default function Footer() {
             <li><Link to="/gallery">Gallery</Link></li>
             <li><Link to="/faq">FAQ</Link></li>
             <li><Link to="/contact">Contact</Link></li>
+            <li><Link to="/support">Support the Author</Link></li>
           </ul>
 
           <div className="mm-footer-social">

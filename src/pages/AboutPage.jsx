@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import SupportBand from '../components/SupportBand';
 import { FaArrowRight, FaInstagram, FaWhatsapp, FaFacebookF, FaCheck, FaEarthAmericas } from 'react-icons/fa6';
 import authorImg from '../assets/updated-author.jpg';
 import { getBooks } from '../admin/adminStore';
@@ -187,14 +188,11 @@ export default function AboutPage() {
         {/* Influences */}
         <section className="mm-about-influences">
           <div className="mm-divider"><span>Influences</span></div>
-          <p>
-            {INFLUENCES.map((name, i) => (
-              <span key={name}>
-                {name}
-                {i < INFLUENCES.length - 1 && <i aria-hidden="true">✦</i>}
-              </span>
+          <ul className="mm-influence-list">
+            {INFLUENCES.map((name) => (
+              <li key={name}>{name}</li>
             ))}
-          </p>
+          </ul>
         </section>
 
         {/* Global recognition */}
@@ -255,6 +253,8 @@ export default function AboutPage() {
           <span className="mm-about-statement-name">{AUTHOR.name}</span>
         </div>
       </section>
+
+      <SupportBand lead="If my journey or my poems have meant something to you, here are three gentle ways to walk with me." />
     </div>
   );
 }

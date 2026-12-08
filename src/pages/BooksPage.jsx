@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { getBooks } from '../admin/adminStore';
 import BookCard from '../components/BookCard';
+import SupportBand from '../components/SupportBand';
 
 export default function BooksPage() {
   const [books] = useState(getBooks);
@@ -13,8 +14,8 @@ export default function BooksPage() {
     : books.filter((b) => b.genre === selectedGenre);
 
   return (
-    <div className="insp-page-wrapper mm-paper" style={{ paddingTop: '2.5rem', paddingBottom: '6rem' }}>
-      <div className="insp-container">
+    <div className="insp-page-wrapper mm-paper" style={{ paddingTop: '2.5rem' }}>
+      <div className="insp-container" style={{ paddingBottom: '6rem' }}>
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
           <span className="insp-eyebrow">PUBLISHED WORKS & MASTERPIECES</span>
@@ -61,6 +62,7 @@ export default function BooksPage() {
         </div>
       </div>
 
+      <SupportBand lead="Want to support the poetry beyond buying a book? Contribute once, subscribe to my letters, or become a monthly patron." />
     </div>
   );
 }

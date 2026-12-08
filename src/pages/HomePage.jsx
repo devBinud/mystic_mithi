@@ -15,6 +15,7 @@ import BookCard from '../components/BookCard';
 import { reviews, interviews, publishedPoems, awards, libraryFootprint, libraryCount, footprintMarkers } from '../data/portfolio';
 import FootprintGlobe from '../components/FootprintGlobe';
 import VideoTestimonial from '../components/VideoTestimonial';
+import SupportBand from '../components/SupportBand';
 import { homeMoments, homeFeatures, pagesBackdrop } from '../data/photos';
 
 // Lines taken from the author's own notes on her books.
@@ -537,6 +538,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* SUPPORT MY LITERARY JOURNEY */}
+      <SupportBand />
 
       {/* 13. AUTHOR INQUIRY / CONTACT */}
       <section className="insp-letter-section">

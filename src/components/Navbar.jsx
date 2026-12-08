@@ -53,7 +53,7 @@ function DesktopNav({ items, className }) {
           <NavGroup key={item.label} group={item} />
         ) : (
           <li key={item.to}>
-            <NavLink to={item.to} className={linkClass('nav-link')} end={item.end}>
+            <NavLink to={item.to} className={linkClass(item.cta ? 'nav-link mm-nav-support' : 'nav-link')} end={item.end}>
               {item.label}
             </NavLink>
           </li>

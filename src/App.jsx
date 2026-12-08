@@ -18,6 +18,7 @@ import AwardsPage from './pages/AwardsPage'
 import ReviewsPage from './pages/ReviewsPage'
 import GalleryPage from './pages/GalleryPage'
 import GlobalFootprintPage from './pages/GlobalFootprintPage'
+import SupportPage from './pages/SupportPage'
 import CartDrawer from './components/CartDrawer'
 import CookieConsent from './components/CookieConsent'
 import ScrollReveal from './components/ScrollReveal'
@@ -87,6 +88,7 @@ function App() {
           <Route path="/global-footprint" element={<GlobalFootprintPage />} />
           <Route path="/faq" element={<FaqPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/support" element={<SupportPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

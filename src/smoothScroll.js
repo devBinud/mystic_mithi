@@ -34,6 +34,17 @@ export function startSmoothScroll() {
   };
 }
 
+// Glide to an element, leaving room for the sticky header.
+export function scrollToElement(el, { offset = -110, immediate = false } = {}) {
+  if (!el) return;
+  if (lenis) {
+    lenis.scrollTo(el, { offset, immediate, force: true });
+  } else {
+    const top = el.getBoundingClientRect().top + window.scrollY + offset;
+    window.scrollTo({ top, behavior: immediate ? 'auto' : 'smooth' });
+  }
+}
+
 // Scroll to the top of the page: instantly (route changes) or with a glide (back-to-top button).
 export function scrollToTop({ immediate = false } = {}) {
   if (lenis) {
