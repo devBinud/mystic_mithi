@@ -100,10 +100,10 @@ export default function BookDetailPage() {
           {/* Right Column: Book Details */}
           <div>
             <span className="insp-eyebrow">{book.genre}</span>
-            <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(2.2rem, 3.8vw, 3.2rem)', fontWeight: 800, color: 'var(--text-heading)', margin: '0 0 0.5rem 0', textTransform: 'uppercase', lineHeight: 1.15 }}>
+            <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(2.2rem, 3.8vw, 3.2rem)', fontWeight: 800, color: 'var(--primary)', margin: '0 0 0.5rem 0', textTransform: 'uppercase', lineHeight: 1.15 }}>
               {book.title}
             </h1>
-            <p style={{ fontSize: '1.1rem', color: 'var(--text-muted)', fontStyle: 'italic', margin: '0 0 1.25rem 0' }}>
+            <p style={{ fontSize: '1.1rem', color: 'var(--text-heading)', fontStyle: 'italic', margin: '0 0 1.25rem 0' }}>
               {book.subtitle}
             </p>
 
@@ -214,7 +214,7 @@ export default function BookDetailPage() {
 
             {/* Synopsis */}
             <div style={{ marginBottom: '2.5rem' }}>
-              <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.4rem', color: 'var(--text-heading)', marginBottom: '0.85rem', textTransform: 'uppercase' }}>
+              <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.4rem', color: 'var(--primary)', marginBottom: '0.85rem', textTransform: 'uppercase' }}>
                 Book Synopsis
               </h3>
               <p style={{ fontSize: '0.985rem', lineHeight: '1.8', color: 'var(--text-body)', whiteSpace: 'pre-line' }}>
@@ -224,7 +224,7 @@ export default function BookDetailPage() {
 
             {/* Book Specifications */}
             <div style={{ background: '#FFFFFF', padding: '1.75rem', borderRadius: '8px', marginBottom: '2.5rem' }}>
-              <h4 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.15rem', color: 'var(--text-heading)', margin: '0 0 1rem 0', textTransform: 'uppercase' }}>
+              <h4 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.15rem', color: 'var(--primary)', margin: '0 0 1rem 0', textTransform: 'uppercase' }}>
                 Publication Details
               </h4>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem', fontSize: '0.88rem' }}>

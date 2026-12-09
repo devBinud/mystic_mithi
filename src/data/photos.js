@@ -9,6 +9,7 @@ const file = (name) => files[`../assets/photos/${name}.webp`];
 const SIZES = {
   'books-together-piano': [542, 720],
   'caravan-allium': [542, 720],
+  'caravan-autumn': [540, 720],
   'caravan-forget-me-nots': [542, 720],
   'caravan-piano': [542, 720],
   'caravan-rose': [460, 720],
@@ -40,6 +41,7 @@ const SIZES = {
   'starfish-rose': [405, 720],
   'starfish-tulips': [542, 720],
   'starfish-wrap': [720, 519],
+  'starfish-autumn': [554, 720],
   'starfish-yellow-tulips': [540, 720]
 };
 
@@ -96,6 +98,8 @@ const P = {
   starfishRailing: photo('starfish-railing', `${STARFISH} propped on a blue railing by the water`, STARFISH),
   starfishWrap: photo('starfish-wrap', `Full wraparound cover of ${STARFISH}`, 'Front and back cover'),
   caravanWrap: photo('caravan-wrap', `Full wraparound cover of ${CARAVAN}`, 'Front and back cover'),
+  caravanAutumn: photo('caravan-autumn', `${CARAVAN} on dark wood among autumn leaves, a snail shell and white butterflies`, CARAVAN),
+  starfishAutumn: photo('starfish-autumn', `${STARFISH} on dark wood among autumn leaves, a snail shell and white butterflies`, STARFISH),
 
   // Inside the pages
   februaryLove: photo('page-february-love', 'The poem February Love, printed on a book page beside a columbine flower', 'February Love', '50% 20%'),
@@ -182,8 +186,8 @@ export const homeMoments = [P.redWall, P.together, P.lastKiss, P.caravanForgetMe
 // Home "My Latest" / "My Debut" sections: styled photos, so the covers shown in
 // "Explore the Books" just above aren't repeated.
 export const homeFeatures = {
-  caravan: P.caravanAllium,
-  starfish: P.starfishTulips
+  caravan: P.caravanAutumn,
+  starfish: P.starfishAutumn
 };
 
 // About page photo trio.

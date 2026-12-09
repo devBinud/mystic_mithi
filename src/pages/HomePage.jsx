@@ -248,7 +248,7 @@ export default function HomePage() {
                 <Link to="/books/caravan-to-the-cosmos">
                   <img
                     src={homeFeatures.caravan.thumb}
-                    srcSet={`${homeFeatures.caravan.thumb} 542w, ${homeFeatures.caravan.src} 1205w`}
+                    srcSet={`${homeFeatures.caravan.thumb} ${homeFeatures.caravan.width}w, ${homeFeatures.caravan.src} ${Math.round(homeFeatures.caravan.width * 1600 / 720)}w`}
                     sizes="(max-width: 992px) 280px, 340px"
                     width={homeFeatures.caravan.width}
                     height={homeFeatures.caravan.height}
@@ -315,7 +315,7 @@ export default function HomePage() {
                 <Link to="/books/when-the-mystic-meets-a-starfish">
                   <img
                     src={homeFeatures.starfish.thumb}
-                    srcSet={`${homeFeatures.starfish.thumb} 542w, ${homeFeatures.starfish.src} 1205w`}
+                    srcSet={`${homeFeatures.starfish.thumb} ${homeFeatures.starfish.width}w, ${homeFeatures.starfish.src} ${Math.round(homeFeatures.starfish.width * 1600 / 720)}w`}
                     sizes="(max-width: 992px) 280px, 340px"
                     width={homeFeatures.starfish.width}
                     height={homeFeatures.starfish.height}

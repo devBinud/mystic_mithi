@@ -5350,7 +5350,7 @@ body.drawer-open .floating-widgets-stack {
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 .insp-eyebrow {
@@ -5373,7 +5373,7 @@ body.drawer-open .floating-widgets-stack {
 .btn-insp-secondary {
   font-family: var(--font-display);
   letter-spacing: 0.14em;
-  color: var(--plum) !important;
+  color: var(--text-heading) !important;
 }
 
 /* Gold divider heading:  ——— EXPLORE THE BOOKS ——— */
@@ -5398,7 +5398,7 @@ body.drawer-open .floating-widgets-stack {
   font-weight: 600;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--plum);
+  color: var(--text-heading);
   white-space: nowrap;
 }
 
@@ -5410,7 +5410,7 @@ body.drawer-open .floating-widgets-stack {
   display: block;
   text-align: center;
   font-size: clamp(2.6rem, 5vw, 3.6rem);
-  color: var(--plum);
+  color: var(--text-heading);
   margin: 0 0 2.5rem;
   line-height: 1.1;
 }
@@ -5491,7 +5491,7 @@ main {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 .mm-navbar .nav-link:hover,
@@ -5516,7 +5516,7 @@ main {
 .mm-logo-script {
   font-family: var(--font-script);
   font-size: 2.35rem;
-  color: var(--plum);
+  color: var(--text-heading);
   line-height: 1;
 }
 
@@ -5560,7 +5560,7 @@ main {
 
   .mobile-hamburger-btn {
     display: inline-flex !important;
-    color: var(--plum);
+    color: var(--text-heading);
   }
 
   .mm-logo {
@@ -5620,7 +5620,7 @@ main {
   line-height: 1.3;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--plum);
+  color: var(--text-heading);
   margin: 0 0 2.25rem;
 }
 
@@ -5679,7 +5679,7 @@ main {
 
 .mm-hello-title {
   font-size: clamp(3rem, 6vw, 4.25rem);
-  color: var(--plum);
+  color: var(--text-heading);
   margin: 0 0 0.35rem;
   line-height: 1.1;
 }
@@ -5764,7 +5764,7 @@ main {
 
 .insp-product-btn-ghost {
   background: transparent;
-  color: var(--plum);
+  color: var(--text-heading);
   box-shadow: inset 0 0 0 1px var(--plum);
 }
 
@@ -5806,7 +5806,7 @@ main {
 
 .mm-book-title .mm-script {
   display: block;
-  color: var(--plum);
+  color: var(--text-heading);
   font-size: 1.6em;
   line-height: 1.05;
 }
@@ -5869,7 +5869,7 @@ main {
   font-weight: 400;
   text-transform: none;
   font-size: clamp(2.6rem, 5vw, 3.4rem);
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 .insp-excerpts-rule {
@@ -5910,7 +5910,7 @@ main {
   font-family: var(--font-display);
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 .insp-letter-contacts > a,
@@ -6047,7 +6047,7 @@ main {
   font-family: var(--font-display);
   font-size: 0.72rem;
   letter-spacing: 0.1em;
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 .mm-footer-bottom a {
@@ -6092,7 +6092,7 @@ main {
 }
 
 .mm-footer-bottom a:hover {
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 /* Book cards: no whole-card hover effect */
@@ -6134,7 +6134,7 @@ main {
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--plum);
+  color: var(--text-heading);
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
 }
@@ -6180,7 +6180,7 @@ main {
   border-radius: 2px;
   background: transparent;
   box-shadow: inset 0 0 0 1.5px var(--plum);
-  color: var(--plum);
+  color: var(--text-heading);
   font-family: var(--font-display);
   font-size: 0.85rem;
   font-weight: 700;
@@ -6217,7 +6217,7 @@ button.insp-product-btn {
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--plum);
+  color: var(--text-heading);
   cursor: pointer;
 }
 
@@ -6432,7 +6432,7 @@ button.insp-product-btn {
   font-size: 0.75rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--plum);
+  color: var(--text-heading);
   cursor: pointer;
 }
 
@@ -6454,7 +6454,7 @@ button.insp-product-btn {
   font-size: 0.75rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--plum);
+  color: var(--text-heading);
   margin-bottom: 1rem;
 }
 
@@ -6474,7 +6474,7 @@ button.insp-product-btn {
   font-size: 0.95rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--plum);
+  color: var(--text-heading);
   margin: 0 0 1.25rem;
 }
 
@@ -6680,7 +6680,7 @@ button.insp-product-btn {
 
 .mm-checkout-done h1 {
   font-size: 3rem;
-  color: var(--plum);
+  color: var(--text-heading);
   margin: 0.5rem 0;
 }
 
@@ -7465,7 +7465,7 @@ main,
   letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--plum);
+  color: var(--text-heading);
   text-decoration: none;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -7490,7 +7490,7 @@ main,
 
   .mobile-hamburger-btn {
     display: inline-flex !important;
-    color: var(--plum);
+    color: var(--text-heading);
   }
 
   .mm-logo {
@@ -7599,7 +7599,7 @@ main,
 }
 
 .mm-text-link:hover {
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 .mm-page-cta {
@@ -7669,7 +7669,7 @@ main,
   margin: 0.4rem 0 1rem;
   font-size: clamp(3rem, 6vw, 4.2rem);
   line-height: 1.25;
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 .mm-poem-excerpt {
@@ -7762,7 +7762,7 @@ main,
   font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 .mm-feature-topics {
@@ -7805,7 +7805,7 @@ main,
   font-style: italic;
   font-size: 1.05rem;
   line-height: 1.6;
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 .mm-feature-body .btn-insp-primary {
@@ -7895,7 +7895,7 @@ main,
   border-radius: 999px;
   background: var(--bg-secondary);
   font-weight: 700;
-  color: var(--plum);
+  color: var(--text-heading);
   text-decoration: none;
 }
 
@@ -8001,7 +8001,7 @@ main,
 
 .mm-award .mm-award-presenter {
   font-weight: 700;
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 .mm-award .mm-award-citation {
@@ -8053,7 +8053,7 @@ main,
   background: var(--bg-secondary);
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--plum);
+  color: var(--text-heading);
   text-decoration: none;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -8091,7 +8091,7 @@ main,
   font-family: var(--font-display);
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 .insp-letter-contacts > a,
@@ -8228,7 +8228,7 @@ main,
   font-family: var(--font-display);
   font-size: 0.72rem;
   letter-spacing: 0.1em;
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 .mm-footer-bottom a {
@@ -8273,7 +8273,7 @@ main {
 }
 
 .mm-footer-bottom a:hover {
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 /* Book cards: no whole-card hover effect */
@@ -8315,7 +8315,7 @@ main {
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--plum);
+  color: var(--text-heading);
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
 }
@@ -8361,7 +8361,7 @@ main {
   border-radius: 2px;
   background: transparent;
   box-shadow: inset 0 0 0 1.5px var(--plum);
-  color: var(--plum);
+  color: var(--text-heading);
   font-family: var(--font-display);
   font-size: 0.85rem;
   font-weight: 700;
@@ -8398,7 +8398,7 @@ button.insp-product-btn {
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--plum);
+  color: var(--text-heading);
   cursor: pointer;
 }
 
@@ -8613,7 +8613,7 @@ button.insp-product-btn {
   font-size: 0.75rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--plum);
+  color: var(--text-heading);
   cursor: pointer;
 }
 
@@ -8635,7 +8635,7 @@ button.insp-product-btn {
   font-size: 0.75rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--plum);
+  color: var(--text-heading);
   margin-bottom: 1rem;
 }
 
@@ -8655,7 +8655,7 @@ button.insp-product-btn {
   font-size: 0.95rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--plum);
+  color: var(--text-heading);
   margin: 0 0 1.25rem;
 }
 
@@ -8861,7 +8861,7 @@ button.insp-product-btn {
 
 .mm-checkout-done h1 {
   font-size: 3rem;
-  color: var(--plum);
+  color: var(--text-heading);
   margin: 0.5rem 0;
 }
 
@@ -9646,7 +9646,7 @@ main,
   letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--plum);
+  color: var(--text-heading);
   text-decoration: none;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -9671,7 +9671,7 @@ main,
 
   .mobile-hamburger-btn {
     display: inline-flex !important;
-    color: var(--plum);
+    color: var(--text-heading);
   }
 
   .mm-logo {
@@ -9780,7 +9780,7 @@ main,
 }
 
 .mm-text-link:hover {
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 .mm-page-cta {
@@ -9850,7 +9850,7 @@ main,
   margin: 0.4rem 0 1rem;
   font-size: clamp(3rem, 6vw, 4.2rem);
   line-height: 1.25;
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 .mm-poem-excerpt {
@@ -9943,7 +9943,7 @@ main,
   font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 .mm-feature-topics {
@@ -9986,7 +9986,7 @@ main,
   font-style: italic;
   font-size: 1.05rem;
   line-height: 1.6;
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 .mm-feature-body .btn-insp-primary {
@@ -10076,7 +10076,7 @@ main,
   border-radius: 999px;
   background: var(--bg-secondary);
   font-weight: 700;
-  color: var(--plum);
+  color: var(--text-heading);
   text-decoration: none;
 }
 
@@ -10131,7 +10131,7 @@ main,
 
 .mm-award .mm-award-presenter {
   font-weight: 700;
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 /* ---------- Reviews ---------- */
@@ -10334,7 +10334,7 @@ main,
   font-size: 2.3rem;
   font-weight: 400;
   line-height: 1.1;
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 .mm-press-item:hover strong {
@@ -10757,7 +10757,7 @@ main,
   font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 .mm-journey-text {
@@ -10919,7 +10919,7 @@ main,
   height: 38px;
   border-radius: 50%;
   background: var(--bg-secondary);
-  color: var(--plum);
+  color: var(--text-heading);
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -10953,7 +10953,7 @@ main,
   font-style: italic;
   font-size: 1.3rem;
   line-height: 1.5;
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 .mm-about-actions {
@@ -11020,7 +11020,7 @@ main,
   margin-top: 0.5rem;
   font-size: clamp(2.6rem, 4.6vw, 3.6rem);
   line-height: 1.15;
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 .mm-about-section {
@@ -11050,7 +11050,7 @@ main,
   background: #FFFFFF;
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 .mm-chip-list.is-light li {
@@ -11100,7 +11100,7 @@ main,
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.1rem;
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 /* Influences */
@@ -11268,7 +11268,7 @@ main,
   font-style: italic;
   font-size: clamp(1.2rem, 2.1vw, 1.55rem);
   line-height: 1.6;
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 .mm-influence-list li {
@@ -12027,7 +12027,7 @@ main,
   font-size: 1.7rem;
   line-height: 1.2;
   text-align: center;
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 @media (max-width: 900px) {
@@ -12345,7 +12345,7 @@ main,
   height: 38px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.92);
-  color: var(--plum);
+  color: var(--text-heading);
   opacity: 0;
   transition: opacity 0.35s ease;
 }
@@ -12606,7 +12606,7 @@ main,
   font-size: clamp(1.9rem, 3.2vw, 2.6rem);
   font-weight: 700;
   line-height: 1.1;
-  color: var(--plum);
+  color: var(--text-heading);
   margin: 0 0 1rem;
 }
 
@@ -12642,7 +12642,7 @@ main,
   font-size: clamp(2.2rem, 4vw, 3.2rem);
   font-weight: 700;
   line-height: 1.05;
-  color: var(--plum);
+  color: var(--text-heading);
   margin: 0 0 1.1rem;
 }
 
@@ -12690,7 +12690,7 @@ main,
   font-size: 1.05rem;
   line-height: 1.6;
   text-align: center;
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 /* ---------- Blocks ---------- */
@@ -12751,7 +12751,7 @@ main,
   font-family: var(--font-display);
   font-size: clamp(2rem, 3.2vw, 2.6rem);
   font-weight: 700;
-  color: var(--plum);
+  color: var(--text-heading);
   margin: 0 0 1rem;
 }
 
@@ -12806,7 +12806,7 @@ main,
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--plum);
+  color: var(--text-heading);
   margin: 0;
 }
 
@@ -12821,7 +12821,7 @@ main,
   border: none;
   border-radius: 10px;
   background: var(--bg-secondary);
-  color: var(--plum);
+  color: var(--text-heading);
   font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 700;
@@ -12939,7 +12939,7 @@ main,
 .mm-support-done h3 {
   font-size: 2.8rem;
   line-height: 1.1;
-  color: var(--plum);
+  color: var(--text-heading);
   margin: 0.25rem 0 0;
 }
 
@@ -13041,7 +13041,7 @@ button.mm-text-link {
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--plum);
+  color: var(--text-heading);
   margin: 0 0 0.9rem;
 }
 
@@ -13057,7 +13057,7 @@ button.mm-text-link {
   font-size: 2.7rem;
   font-weight: 700;
   line-height: 1;
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 .mm-tier-price span {
@@ -13140,7 +13140,7 @@ button.mm-text-link {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.15rem;
-  color: var(--plum);
+  color: var(--text-heading);
 }
 
 /* ---------- Responsive ---------- */
@@ -13267,7 +13267,7 @@ button.mm-text-link {
   border: none;
   border-radius: 50%;
   background: var(--bg-secondary);
-  color: var(--plum);
+  color: var(--text-heading);
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
@@ -13293,7 +13293,7 @@ button.mm-text-link {
   font-size: 1.6rem !important;
   font-weight: 700;
   line-height: 1.15;
-  color: var(--plum);
+  color: var(--text-heading);
   margin: 0 0 0.6rem;
 }
 
@@ -13344,7 +13344,7 @@ button.mm-text-link {
   border: none;
   border-radius: 2px;
   background: #F8D7E7;
-  color: var(--plum) !important;
+  color: var(--text-heading) !important;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -13400,7 +13400,7 @@ button.mm-text-link {
    greys and near-black, so everything reads clearly on phones.
    ===================================================================== */
 :root {
-  --text-heading: #5A1F5C;   /* berry purple instead of near-black */
+  --text-heading: #7B1E6B;   /* vivid berry instead of near-black or grey-purple */
   --text-body: #362B3E;
   --text-secondary: #4A3F53;
   --text-muted: #65596E;
@@ -13520,4 +13520,60 @@ button.mm-text-link {
 
 .mm-page-head .insp-section-subtitle {
   text-wrap: balance;
+}
+
+/* =====================================================================
+   Colour for every title: the navbar name in magenta, a touch bolder
+   (the script face has one weight, so a hairline stroke thickens it),
+   and book titles in magenta wherever a book card appears.
+   ===================================================================== */
+.mm-navbar .mm-logo-script {
+  color: var(--primary);
+  -webkit-text-stroke: 0.6px currentColor;
+}
+
+.insp-product-title,
+.insp-product-title a {
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+.insp-product-title a:hover {
+  color: var(--primary);
+}
+
+/* =====================================================================
+   Bold, deep body text everywhere (the client found regular-weight grey
+   text too faint on phones). Paragraphs, lists and quotes use bold Lato
+   in a deep plum; muted helper text is no longer pale.
+   ===================================================================== */
+:root {
+  --text-body: #26162E;
+  --text-secondary: #33223D;
+  --text-muted: #45344F;
+}
+
+p,
+li,
+dd,
+dt,
+blockquote,
+figcaption,
+label,
+small {
+  font-weight: 700;
+}
+
+/* Script lettering has a single weight: never fake-bold it */
+.mm-script,
+.mm-logo-script,
+.mm-section-script {
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+/* Book subtitles ("Poems of mystical love, life and inspiration") in colour, bold */
+.insp-product-subtitle {
+  color: var(--text-heading);
+  font-weight: 700;
 }
