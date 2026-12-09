@@ -1,51 +1,34 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FaArrowRight, FaExpand } from 'react-icons/fa6';
 import PageHeader, { EmptyNote } from '../components/PageHeader';
 import Lightbox from '../components/Lightbox';
 import { galleryGroups } from '../data/photos';
 
-const photos = galleryGroups.flatMap((g) => g.photos);
+// Each section remembers where its photos start in the flat list the lightbox steps through.
+let offset = 0;
+const sections = galleryGroups
+  .filter((g) => g.photos.length > 0)
+  .map((g) => {
+    const section = { ...g, start: offset };
+    offset += g.photos.length;
+    return section;
+  });
+
+const photos = sections.flatMap((s) => s.photos);
 // The gallery shows photos only, so the full-size view carries no caption either.
 const viewerPhotos = photos.map((p) => ({ ...p, caption: undefined }));
 
-function columnsFor(width) {
-  if (width >= 1100) return 4;
-  if (width >= 760) return 3;
-  return 2;
-}
-
-function useColumnCount() {
-  const [count, setCount] = useState(() => (typeof window === 'undefined' ? 4 : columnsFor(window.innerWidth)));
-  useEffect(() => {
-    const onResize = () => setCount(columnsFor(window.innerWidth));
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
-  return count;
-}
-
-// Masonry: each photo goes to the currently shortest column, so columns stay even
-// and the order still reads roughly left to right (which keeps the lightbox in step).
-function toColumns(photos, count) {
-  const columns = Array.from({ length: count }, () => ({ height: 0, items: [] }));
-  photos.forEach((photo, index) => {
-    const shortest = columns.reduce((a, b) => (b.height < a.height ? b : a));
-    shortest.items.push({ photo, index });
-    shortest.height += photo.height / photo.width;
-  });
-  return columns.map((c) => c.items);
-}
-
-function Tile({ photo, onOpen }) {
+function Tile({ photo, uncropped, onOpen }) {
   const [loaded, setLoaded] = useState(false);
+  const ratio = photo.width / photo.height;
   return (
     <button
       type="button"
-      className={`mm-masonry-item${loaded ? ' is-loaded' : ''}`}
+      className={`mm-gal-tile${loaded ? ' is-loaded' : ''}`}
       onClick={onOpen}
       aria-label={`View larger: ${photo.alt}`}
-      style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
+      style={uncropped ? { '--ar': ratio, aspectRatio: `${photo.width} / ${photo.height}` } : undefined}
     >
       <img
         src={photo.thumb}
@@ -55,8 +38,9 @@ function Tile({ photo, onOpen }) {
         loading="lazy"
         decoding="async"
         onLoad={() => setLoaded(true)}
+        style={!uncropped && photo.position ? { objectPosition: photo.position } : undefined}
       />
-      <span className="mm-masonry-zoom" aria-hidden="true">
+      <span className="mm-gal-zoom" aria-hidden="true">
         <FaExpand size={13} />
       </span>
     </button>
@@ -65,8 +49,6 @@ function Tile({ photo, onOpen }) {
 
 export default function GalleryPage() {
   const [open, setOpen] = useState(-1);
-  const columnCount = useColumnCount();
-  const columns = useMemo(() => toColumns(photos, columnCount), [columnCount]);
 
   return (
     <div className="insp-page-wrapper mm-section-page">
@@ -78,17 +60,23 @@ export default function GalleryPage() {
         {photos.length === 0 ? (
           <EmptyNote>Photos will be added here soon.</EmptyNote>
         ) : (
-          <>
-            <div className="mm-masonry" style={{ '--cols': columnCount }}>
-              {columns.map((items, c) => (
-                <div key={c} className="mm-masonry-col">
-                  {items.map(({ photo, index }) => (
-                    <Tile key={photo.id} photo={photo} onOpen={() => setOpen(index)} />
-                  ))}
-                </div>
-              ))}
-            </div>
-          </>
+          sections.map((section) => (
+            <section key={section.id} className="mm-gal-section" aria-labelledby={`mm-gal-${section.id}`}>
+              <div className="mm-divider">
+                <span id={`mm-gal-${section.id}`}>{section.label}</span>
+              </div>
+              <div className={section.uncropped ? 'mm-gal-row' : `mm-gal-set${section.threeAcross ? ' is-three' : ''}`}>
+                {section.photos.map((photo, i) => (
+                  <Tile
+                    key={photo.id}
+                    photo={photo}
+                    uncropped={section.uncropped}
+                    onOpen={() => setOpen(section.start + i)}
+                  />
+                ))}
+              </div>
+            </section>
+          ))
         )}
 
         <div className="mm-page-cta">

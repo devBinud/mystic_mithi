@@ -9,7 +9,7 @@ import {
   FaInstagram
 } from 'react-icons/fa6';
 
-import authorImg from '../assets/updated-author.jpg';
+import heroPoster from '../assets/hero-poster.webp';
 import { getBooks } from '../admin/adminStore';
 import BookCard from '../components/BookCard';
 import { reviews, interviews, publishedPoems, awards, libraryFootprint, libraryCount, footprintMarkers } from '../data/portfolio';
@@ -179,46 +179,21 @@ export default function HomePage() {
   return (
     <div className="insp-page-wrapper">
       {/* 1. HERO SECTION */}
-      <section className="mm-hero">
-        <div className="mm-hero-left">
-          <div className="mm-hero-media">
-            <img src={authorImg} alt="Author Madhushree Das (Mystic Mithi)" />
-          </div>
-          <div className="mm-hero-name">
-            <h2>Madhushree Das</h2>
-            <p>Poet <span aria-hidden="true">|</span> Author <span aria-hidden="true">|</span> Literary Creator</p>
-            {/* Phones and tablets: main actions sit beside the name, on the first screen */}
-            <div className="mm-hero-quick">
-              <Link to="/poems" className="btn-insp-primary">
-                Read a Poem <FaArrowUpRightFromSquare size={11} />
-              </Link>
-              <Link to="/books" className="btn-insp-primary mm-btn-plum">
-                Order Your Copy
-              </Link>
-            </div>
-          </div>
+      {/* Poster-style hero: framed photo, then the name and roles beneath it. No text over or beside it. */}
+      <section className="mm-hero-poster">
+        <div className="mm-hero-poster-media">
+          <img
+            src={heroPoster}
+            alt="Madhushree Das holding When the Mystic Meets a Starfish, framed by paper flowers"
+            width={1132}
+            height={1180}
+            fetchpriority="high"
+          />
         </div>
-        <div className="mm-hero-copy">
-          <h1 className="mm-hero-title">
-            My words are here
-            <br />
-            to hold the quiet,
-            <span className="mm-script mm-hero-script">unspoken parts of you</span>
-            so you never feel
-            <br />
-            alone in them.
-          </h1>
-          <div className="mm-hero-actions">
-            <Link to="/poems" className="btn-insp-primary mm-hero-wide-only">
-              Read a Poem
-            </Link>
-            <Link to="/books" className="btn-insp-primary mm-btn-plum mm-hero-wide-only">
-              Order Your Copy
-            </Link>
-            <Link to="/about" className="btn-insp-secondary">
-              Meet the Author
-            </Link>
-          </div>
+        <div className="mm-hero-name">
+          {/* The opening name animation (src/opening.js) lands on this heading */}
+          <h1>Madhushree Das</h1>
+          <p>Poet <span aria-hidden="true">|</span> Author <span aria-hidden="true">|</span> Literary Creator</p>
         </div>
       </section>
 
@@ -250,6 +225,15 @@ export default function HomePage() {
             {featuredBooks.map((book) => (
               <BookCard key={book.id} book={book} />
             ))}
+          </div>
+
+          <div className="mm-books-actions">
+            <Link to="/poems" className="btn-insp-primary">
+              Read a Poem <FaArrowUpRightFromSquare size={11} />
+            </Link>
+            <Link to="/books" className="btn-insp-primary mm-btn-plum">
+              Order Your Copy
+            </Link>
           </div>
         </div>
       </section>

@@ -14,8 +14,7 @@ export const AUTHOR_LINKS = {
 export const bookLinks = {
   'when-the-mystic-meets-a-starfish': [
     { store: 'Amazon', url: 'https://www.amazon.in/dp/8194478510' },
-    // TODO: this is the author's Goodreads profile, not the book's own Goodreads page
-    { store: 'Goodreads', url: 'https://www.goodreads.com/user/show/119793453-mystic-mithi' },
+    { store: 'Goodreads', url: 'https://www.goodreads.com/book/show/54913853' },
     { store: 'Google', url: 'https://g.co/kgs/wF3upq' },
     { store: 'AbeBooks', url: 'https://www.abebooks.com/servlet/BookDetailsPL?bi=32024234818' }
   ],

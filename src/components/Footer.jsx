@@ -7,7 +7,6 @@ export default function Footer() {
       <div className="insp-container">
         <div className="mm-footer-main">
           <span className="mm-logo-script mm-footer-logo">Madhushree Das</span>
-          <p className="mm-footer-tagline">Poetry and prose for the quiet, unspoken parts of you.</p>
 
           <ul className="mm-footer-links">
             <li><Link to="/about">About</Link></li>
@@ -25,16 +24,16 @@ export default function Footer() {
           </ul>
 
           <div className="mm-footer-social">
-            <a href="https://wa.me/917002974378" target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp">
+            <a href="https://wa.me/917002974378" target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp" className="is-whatsapp">
               <FaWhatsapp size={16} />
             </a>
-            <a href="https://www.instagram.com/mystic_mithi25" target="_blank" rel="noopener noreferrer" title="Instagram">
+            <a href="https://www.instagram.com/mystic_mithi25" target="_blank" rel="noopener noreferrer" title="Instagram" className="is-instagram">
               <FaInstagram size={16} />
             </a>
-            <a href="https://www.facebook.com/mysticmithi" target="_blank" rel="noopener noreferrer" title="Facebook">
+            <a href="https://www.facebook.com/mysticmithi" target="_blank" rel="noopener noreferrer" title="Facebook" className="is-facebook">
               <FaFacebookF size={15} />
             </a>
-            <a href="mailto:mystic.mithi25@gmail.com" title="Email the Author">
+            <a href="mailto:mystic.mithi25@gmail.com" title="Email the Author" className="is-email">
               <FaEnvelope size={15} />
             </a>
           </div>

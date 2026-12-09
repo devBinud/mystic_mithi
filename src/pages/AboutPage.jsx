@@ -20,6 +20,31 @@ import {
 } from '../data/author';
 import { libraryFootprint, libraryCount } from '../data/portfolio';
 import { aboutPhotos } from '../data/photos';
+import cardProfile from '../assets/visiting_card/card-profile.webp';
+import cardMysticMithi from '../assets/visiting_card/card-mystic-mithi.webp';
+import cardLiterary from '../assets/visiting_card/card-literary-creation.webp';
+
+// Optimized copies of the originals in src/assets/visiting_card/ (the .jpg files are not served).
+const VISITING_CARDS = [
+  {
+    src: cardProfile,
+    width: 900,
+    height: 600,
+    alt: 'Visiting card of Madhushree Das: enchanter, poet, author and empath, pen name _Inkling Ink, poetic name Mystic Mithi, with her email, Instagram and telephone'
+  },
+  {
+    src: cardMysticMithi,
+    width: 1200,
+    height: 800,
+    alt: 'Visiting card of Mystic Mithi, poet, author, alchemist and wordsmith, with her two books, QR codes to buy them, her quote and contact details'
+  },
+  {
+    src: cardLiterary,
+    width: 900,
+    height: 604,
+    alt: 'Card listing her literary creations, When the Mystic Meets a Starfish and Caravan to the Cosmos, both available on Amazon'
+  }
+];
 
 const PROFILE = [
   ['Name', AUTHOR.name],
@@ -122,6 +147,26 @@ export default function AboutPage() {
             More photographs in the gallery <FaArrowRight size={11} />
           </Link>
         </div>
+
+        {/* Visiting cards: shown as-is, not clickable or zoomable */}
+        <section className="mm-about-cards" aria-labelledby="mm-about-cards-title">
+          <div className="mm-divider"><span id="mm-about-cards-title">Visiting Cards</span></div>
+          <div className="mm-about-cards-grid">
+            {VISITING_CARDS.map((card) => (
+              <img
+                key={card.src}
+                src={card.src}
+                alt={card.alt}
+                width={card.width}
+                height={card.height}
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+                onContextMenu={(e) => e.preventDefault()}
+              />
+            ))}
+          </div>
+        </section>
       </div>
 
       {/* Literary philosophy */}

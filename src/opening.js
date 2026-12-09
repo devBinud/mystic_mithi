@@ -5,7 +5,7 @@ const DISSOLVE_MS = 1600; // a little longer than the exit transitions in index.
 
 // The hero name, if the opening name can land on it right now
 function findLandingSpot(letters) {
-  const heroName = document.querySelector('.mm-hero-name h2');
+  const heroName = document.querySelector('.mm-hero-name h1');
   if (!heroName || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
   if (heroName.textContent !== letters.map((letter) => letter.textContent).join('')) return null;
   const { top, bottom } = heroName.getBoundingClientRect();

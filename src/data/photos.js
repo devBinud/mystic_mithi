@@ -108,37 +108,73 @@ const P = {
   lost: photo('page-lost', 'The poem Lost, on a page held among bluebells and magnolia petals', 'Lost')
 };
 
-// Gallery page, grouped by the filter tabs.
+// Flyers: poem collages and book promotions. Files live in src/assets/flyers/ as
+// "flyer-<n>.webp" (1600px) and "flyer-<n>-sm.webp" (720px); the .jpg/.png originals are not served.
+const flyerFiles = import.meta.glob('../assets/flyers/*.webp', { eager: true, import: 'default' });
+const flyer = (n, [width, height], alt) => ({
+  id: `flyer-${n}`,
+  src: flyerFiles[`../assets/flyers/flyer-${n}.webp`],
+  thumb: flyerFiles[`../assets/flyers/flyer-${n}-sm.webp`],
+  width,
+  height,
+  alt
+});
+
+const FLYERS = [
+  // Book flyers first: on phones the flyers sit two to a row, and these two share a shape.
+  flyer(4, [509, 720], `Book flyer for ${STARFISH} and ${CARAVAN}, with the covers, buy-now QR codes and contact details for Mystic Mithi`),
+  flyer(5, [509, 720], `Book flyer with Madhushree Das holding ${STARFISH}, both book covers and her quote: Poetry is the entropy of the Universe, ecstatic!`),
+  flyer(1, [480, 720], 'Poem flyer: Sunshine in a Rainbow, Sinned with Words and Light in the Darkness, set beside illustrations of a rainbow, two lovers and a rose'),
+  flyer(2, [480, 720], `Poem flyer: lines from ${CARAVAN} and Trail of Thames, with the book cover, a red rose and a water lily`),
+  flyer(3, [480, 720], 'Poem flyer: Story, Incarnation and Riviera to the Rhine, with bluebells, a cross against the sun and the Rhine')
+];
+
+// Gallery tiles are all cropped to 3:4; these photos need a different crop there than elsewhere.
+const galleryCrop = (p, position) => ({ ...p, position });
+
+// Gallery page, one section per group. Photos sections use even 3:4 tiles, so rows line up;
+// `uncropped` sections (the flyers, which carry text and QR codes) keep each image whole.
 export const galleryGroups = [
   {
     id: 'poet',
     label: 'The Poet',
+    // Five photos: three across, then two centred, reads better than four and one.
+    threeAcross: true,
     photos: [
-      P.redWall, P.portraitFlower, P.vinesBook, P.brickArch, P.terraceBook, P.portraitGarden,
-      P.goldenFrame, P.stripedWall, P.vinesFull, P.blackJacket, P.terraceGarden
+      P.redWall, P.vinesBook, P.stripedWall,
+      P.vinesFull, P.terraceGarden
     ]
   },
   {
     id: 'books',
     label: 'The Books',
     photos: [
-      P.together, P.starfishTulips, P.caravanAllium, P.starfishPiano, P.caravanTulips, P.starfishRailing,
-      P.caravanForgetMeNots, P.starfishYellow, P.caravanPiano, P.starfishRose, P.caravanRose, P.starfishLake,
-      P.starfishKeys
+      P.together, P.starfishTulips, P.caravanTulips, P.starfishYellow,
+      P.caravanAllium, P.caravanForgetMeNots, P.starfishPiano, P.caravanPiano,
+      P.starfishRose, P.caravanRose, P.starfishRailing, P.starfishLake
     ]
   },
   {
     id: 'pages',
     label: 'Inside the Pages',
     photos: [
-      P.findMeAName, P.februaryLove, P.lastKiss, P.outOfMany, P.perennialFlowers, P.lightInDarkness,
-      P.afterlife, P.lost
+      P.februaryLove, P.lastKiss, P.outOfMany, P.perennialFlowers,
+      P.lightInDarkness, P.lost, galleryCrop(P.findMeAName, '0% 50%'), galleryCrop(P.afterlife, '0% 50%')
     ]
+  },
+  {
+    id: 'flyers',
+    label: 'Flyers',
+    uncropped: true,
+    photos: FLYERS
   }
 ];
 
 // Poems page: photographed pages from her collections.
-export const pagePhotos = galleryGroups.find((g) => g.id === 'pages').photos;
+export const pagePhotos = [
+  P.findMeAName, P.februaryLove, P.lastKiss, P.outOfMany, P.perennialFlowers, P.lightInDarkness,
+  P.afterlife, P.lost
+];
 
 // Home page photo strip (kept clear of the photos used in the book features above it).
 export const homeMoments = [P.redWall, P.together, P.lastKiss, P.caravanForgetMeNots, P.vinesBook];

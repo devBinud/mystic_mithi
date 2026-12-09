@@ -12224,31 +12224,80 @@ main,
   }
 }
 
-/* Gallery: staggered masonry, photos uncropped, no captions on the tiles */
-.mm-masonry {
-  display: grid;
-  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
-  gap: 1.1rem;
-  align-items: start;
-  animation: mm-masonry-in 0.5s ease both;
+/* About: visiting cards, three across; full width one by one on phones. Not interactive. */
+.mm-about-cards {
+  margin: 0 0 5.5rem;
 }
 
-.mm-masonry-col {
+.mm-about-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.mm-about-cards-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(46, 34, 53, 0.08), 0 16px 34px -22px rgba(46, 34, 53, 0.45);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media (max-width: 760px) {
+  .mm-about-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+/* Gallery: one section per group. Photos sit in even 3:4 tiles so every row lines up;
+   an unfinished last row is centred. Flyers keep their own shape in a row of equal height. */
+.mm-gal-section {
+  margin-bottom: 4.5rem;
+  animation: mm-gal-in 0.5s ease both;
+}
+
+.mm-gal-set {
+  --cols: 4;
+  --gap: 1.25rem;
   display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+}
+
+.mm-gal-set.is-three {
+  --cols: 3;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.mm-gal-set .mm-gal-tile {
+  width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  aspect-ratio: 3 / 4;
+}
+
+/* Flyers: each takes width in proportion to its shape, so all share one height */
+.mm-gal-row {
+  --gap: 1.25rem;
+  display: flex;
+  justify-content: center;
+  gap: var(--gap);
+}
+
+.mm-gal-row .mm-gal-tile {
+  flex: var(--ar) 1 0;
   min-width: 0;
 }
 
-/* Every other column starts lower, for an editorial rhythm */
-.mm-masonry-col:nth-child(even) {
-  padding-top: 3.25rem;
-}
-
-.mm-masonry-item {
+.mm-gal-tile {
   position: relative;
   display: block;
-  width: 100%;
   padding: 0;
   border: 0;
   border-radius: 14px;
@@ -12259,7 +12308,7 @@ main,
   transition: box-shadow 0.45s ease;
 }
 
-.mm-masonry-item img {
+.mm-gal-tile img {
   display: block;
   width: 100%;
   height: 100%;
@@ -12269,13 +12318,13 @@ main,
   transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.mm-masonry-item.is-loaded img {
+.mm-gal-tile.is-loaded img {
   opacity: 1;
   transform: scale(1);
 }
 
 /* Soft plum veil and an expand button on hover */
-.mm-masonry-item::after {
+.mm-gal-tile::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -12284,7 +12333,7 @@ main,
   transition: opacity 0.4s ease;
 }
 
-.mm-masonry-zoom {
+.mm-gal-zoom {
   position: absolute;
   right: 0.85rem;
   bottom: 0.85rem;
@@ -12298,35 +12347,30 @@ main,
   background: rgba(255, 255, 255, 0.92);
   color: var(--plum);
   opacity: 0;
-  transform: translateY(6px) scale(0.9);
-  transition: opacity 0.35s ease, transform 0.35s ease;
+  transition: opacity 0.35s ease;
 }
 
 @media (hover: hover) {
-  .mm-masonry-item:hover {
+  .mm-gal-tile:hover {
     box-shadow: 0 2px 4px rgba(46, 34, 53, 0.06), 0 26px 44px -24px rgba(46, 34, 53, 0.6);
   }
 
-  .mm-masonry-item.is-loaded:hover img {
+  .mm-gal-tile.is-loaded:hover img {
     transform: scale(1.05);
   }
 
-  .mm-masonry-item:hover::after,
-  .mm-masonry-item:hover .mm-masonry-zoom {
+  .mm-gal-tile:hover::after,
+  .mm-gal-tile:hover .mm-gal-zoom {
     opacity: 1;
-  }
-
-  .mm-masonry-item:hover .mm-masonry-zoom {
-    transform: none;
   }
 }
 
-.mm-masonry-item:focus-visible {
+.mm-gal-tile:focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: 3px;
 }
 
-@keyframes mm-masonry-in {
+@keyframes mm-gal-in {
   from {
     opacity: 0;
     transform: translateY(12px);
@@ -12337,25 +12381,43 @@ main,
   }
 }
 
+@media (max-width: 1100px) {
+  .mm-gal-set {
+    --cols: 3;
+  }
+}
+
 @media (max-width: 760px) {
-  .mm-masonry,
-  .mm-masonry-col {
-    gap: 0.6rem;
+  .mm-gal-section {
+    margin-bottom: 3rem;
   }
 
-  .mm-masonry-col:nth-child(even) {
-    padding-top: 1.75rem;
+  .mm-gal-set,
+  .mm-gal-set.is-three,
+  .mm-gal-row {
+    --cols: 2;
+    --gap: 0.75rem;
   }
 
-  .mm-masonry-item {
+  /* Flyers two to a row; pairs share a shape, so each row is still one height */
+  .mm-gal-row {
+    flex-wrap: wrap;
+  }
+
+  .mm-gal-row .mm-gal-tile {
+    flex: none;
+    width: calc((100% - var(--gap)) / 2);
+  }
+
+  .mm-gal-tile {
     border-radius: 10px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mm-masonry,
-  .mm-masonry-item,
-  .mm-masonry-item img {
+  .mm-gal-section,
+  .mm-gal-tile,
+  .mm-gal-tile img {
     animation: none;
     transition: none;
   }
@@ -13268,4 +13330,194 @@ button.mm-text-link {
   .mm-soon {
     padding: 2.25rem 1.4rem 1.6rem;
   }
+}
+
+/* =====================================================================
+   Secondary actions on inner pages ("Send a Note", "Get in Touch",
+   "Explore the Books"): a filled rose box so they read as buttons.
+   Colour-only hover, no movement.
+   ===================================================================== */
+.mm-page-cta .btn-insp-secondary,
+.mm-about-actions .btn-insp-secondary {
+  justify-content: center;
+  padding: 0.95rem 2rem 0.85rem;
+  border: none;
+  border-radius: 2px;
+  background: #F8D7E7;
+  color: var(--plum) !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mm-page-cta .btn-insp-secondary:hover,
+.mm-about-actions .btn-insp-secondary:hover {
+  background: #F2BFD8;
+  color: var(--primary-dark) !important;
+  border: none;
+}
+
+/* =====================================================================
+   Footer in colour: plum to magenta, the name in a warm gradient,
+   blush links and brand-coloured social buttons.
+   ===================================================================== */
+.mm-footer {
+  background: linear-gradient(135deg, #4E3B57 0%, #6E2C68 50%, #9C1F6E 100%);
+}
+
+.mm-footer-logo {
+  display: inline-block;
+  margin-bottom: 1.75rem;
+  padding: 0 0.25em;
+  background: linear-gradient(90deg, #FFB3D6 0%, #FFD58F 50%, #B9E8FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mm-footer-links a {
+  color: #FAD4E6;
+}
+
+.mm-footer-links a:hover {
+  color: #FFD58F;
+}
+
+.mm-footer-social a {
+  color: #FFFFFF;
+  transition: filter 0.2s ease;
+}
+
+.mm-footer-social a.is-whatsapp { background: #25D366; }
+.mm-footer-social a.is-instagram { background: linear-gradient(45deg, #F9A825, #E1306C 50%, #833AB4); }
+.mm-footer-social a.is-facebook { background: #1877F2; }
+.mm-footer-social a.is-email { background: #F0A030; }
+
+.mm-footer-social a:hover {
+  filter: brightness(1.12);
+}
+
+/* =====================================================================
+   Readability and colour pass: deeper, coloured text instead of faded
+   greys and near-black, so everything reads clearly on phones.
+   ===================================================================== */
+:root {
+  --text-heading: #5A1F5C;   /* berry purple instead of near-black */
+  --text-body: #362B3E;
+  --text-secondary: #4A3F53;
+  --text-muted: #65596E;
+}
+
+/* Inner page titles in a plum-to-magenta gradient (light backgrounds only) */
+.mm-page-head .insp-section-title {
+  display: inline-block;
+  background: linear-gradient(90deg, #6E2C68 0%, #B3125F 60%, #D81B78 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Page subtitles: bold and coloured */
+.mm-page-head .insp-section-subtitle {
+  font-weight: 700;
+  color: #6E2C68;
+}
+
+/* Dates and small labels: a deep amber instead of pale gold */
+.mm-award-year,
+.mm-poem-meta,
+.mm-pub-year,
+.mm-drawer-group-label {
+  color: #A3520C;
+}
+
+.mm-award-year,
+.mm-poem-meta {
+  font-size: 0.82rem;
+}
+
+/* Card headings and text a touch heavier */
+.mm-award h2 {
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.mm-award p {
+  color: var(--text-body);
+}
+
+/* =====================================================================
+   HOME HERO - poster style: the framed photo on its own, then the
+   name in magenta and the roles in bronze beneath it. The background
+   matches the poster's paper so the photo's edges melt into the page.
+   ===================================================================== */
+.mm-hero-poster {
+  background: #FCF6F1;
+  padding: 0 0 2.5rem;
+  text-align: center;
+}
+
+.mm-hero-poster-media {
+  width: min(100%, 580px, 68vh);
+  margin: 0 auto;
+}
+
+.mm-hero-poster-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 88%, transparent),
+    linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, #000 88%, transparent),
+    linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  mask-composite: intersect;
+}
+
+.mm-hero-poster .mm-hero-name {
+  margin-top: -0.75rem;
+  padding: 0 1rem;
+  background: none;
+}
+
+.mm-hero-poster .mm-hero-name h1 {
+  margin: 0 0 0.6rem;
+  font-family: 'Playfair Display', var(--font-serif); /* same face as the opening name */
+  font-size: clamp(1.8rem, 8vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #E0128A; /* solid: the opening name takes this colour as it lands */
+}
+
+/* Roles a little bigger than before, in the poster's bronze */
+.mm-hero-poster .mm-hero-name p {
+  font-size: clamp(0.8rem, 3.6vw, 1.35rem);
+  font-weight: 800;
+}
+
+/* "Read a Poem" and "Order Your Copy" now sit under the books on the home page */
+.mm-books-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem 1.1rem;
+  margin-top: 2.75rem;
+}
+
+.mm-books-actions .btn-insp-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+/* Page headers: the small label always sits on its own line above the (inline-block, gradient) title,
+   and the subtitle wraps evenly instead of leaving one word alone */
+.mm-page-head .insp-eyebrow {
+  display: block;
+}
+
+.mm-page-head .insp-section-subtitle {
+  text-wrap: balance;
 }
