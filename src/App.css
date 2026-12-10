@@ -13668,3 +13668,359 @@ small {
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+
+/* =====================================================================
+   About: Portfolio & Print Designs. Visiting cards (the client's files,
+   as supplied) then the flyers in one row, each as wide as its shape
+   needs so all share one height. Flyers open full size on click; there
+   is no colour veil or badge over any image.
+   ===================================================================== */
+.mm-about-cards .mm-section-script {
+  margin-bottom: 2.25rem;
+}
+
+.mm-print-sub {
+  margin-top: 3.5rem;
+}
+
+.mm-print-flyers {
+  --gap: 1.25rem;
+  display: flex;
+  justify-content: center;
+  gap: var(--gap);
+}
+
+.mm-print-flyer {
+  flex: var(--ar) 1 0;
+  min-width: 0;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: none;
+  cursor: zoom-in;
+  box-shadow: 0 1px 3px rgba(46, 34, 53, 0.08), 0 16px 34px -22px rgba(46, 34, 53, 0.45);
+}
+
+.mm-print-flyer img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mm-print-flyer:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* Phones: two to a row (the first two share a shape, so rows stay even) */
+@media (max-width: 760px) {
+  .mm-print-flyers {
+    --gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .mm-print-flyer {
+    flex: none;
+    width: calc((100% - var(--gap)) / 2);
+  }
+
+  .mm-print-sub {
+    margin-top: 2.5rem;
+  }
+}
+
+/* =====================================================================
+   Books page: the two cover paintings below the book cards, shown
+   whole and side by side, with the artist's credit beneath them.
+   ===================================================================== */
+.mm-gal-art {
+  max-width: 660px;
+  margin: 0 auto 3rem;
+}
+
+.mm-gal-art figcaption {
+  margin-top: 1.1rem;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+@media (max-width: 760px) {
+  .mm-gal-art {
+    margin-bottom: 2.25rem;
+  }
+
+  .mm-gal-art figcaption {
+    font-size: 1rem !important;
+  }
+}
+
+/* Books page: the cover art below the book cards */
+.mm-books-photos {
+  margin-top: 5rem;
+}
+
+.mm-books-photos .mm-gal-section:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 760px) {
+  .mm-books-photos {
+    margin-top: 3.5rem;
+  }
+}
+
+/* =====================================================================
+   CLIENT PALETTE (Dec 2026). Inspired by sudhamurty.in: colour comes from
+   soft watercolour washes behind sections and a few bold colour blocks,
+   not from heavy dark bands. Brand pink (name, logo, main buttons) and
+   the deep plum body text stay as they are.
+   Her palette: lavender, lilac, light violet, magenta, fuchsia, coral,
+   orchid purple, dusty rose, sky blue, turquoise, butter and golden
+   yellow (the client asked for no dot sparkles). Text uses deeper shades of the
+   same hues so it stays readable.
+   ===================================================================== */
+:root {
+  --pal-lavender: #C4A0DC;
+  --pal-lilac: #D0ACDF;
+  --pal-violet: #B88BD4;
+  --pal-magenta: #C64AAE;
+  --pal-fuchsia: #DA39B5;
+  --pal-coral: #EF806F;
+  --pal-orchid: #A45CA9;
+  --pal-dusty-rose: #D8A7B1;
+  --pal-sky: #9FD8F2;
+  --pal-turquoise: #3EC1D3;
+  --pal-butter: #FFF1B5;
+  --pal-golden: #F5C242;
+
+  /* Readable text shades of the palette */
+  --text-heading: #82408C;      /* deep orchid */
+  --deep-coral: #C4483D;
+  --accent-teal: #0B7D8C;       /* deep turquoise */
+  --rose-gold: #E5B53A;         /* divider lines in golden yellow */
+  --bg-main: #FDFAFE;
+}
+
+/* ---------- Header ---------- */
+.mm-topbar {
+  background: linear-gradient(90deg, #C9475E 0%, #B83A9E 50%, #7F47A8 100%);
+}
+
+/* ---------- Small labels and dividers ---------- */
+.insp-eyebrow,
+.mm-divider span {
+  color: var(--deep-coral);
+}
+
+.mm-section-script {
+  color: #9A4CA0;
+}
+
+.mm-page-head .insp-section-title {
+  background: linear-gradient(90deg, #6E3790 0%, #A45CA9 50%, #C8379F 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* ---------- Inner pages: a sky and lilac wash behind the page title ---------- */
+.insp-page-wrapper,
+.insp-page-wrapper.mm-paper {
+  background:
+    radial-gradient(ellipse 55% 460px at 12% 0, rgba(159, 216, 242, 0.38), transparent 70%),
+    radial-gradient(ellipse 55% 460px at 88% 0, rgba(208, 172, 223, 0.45), transparent 70%),
+    var(--bg-main);
+}
+
+/* ---------- Home ---------- */
+.mm-hero-poster {
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(159, 216, 242, 0.5), transparent 55%),
+    radial-gradient(ellipse at 88% 25%, rgba(208, 172, 223, 0.5), transparent 55%),
+    radial-gradient(ellipse at 50% 100%, rgba(255, 241, 181, 0.6), transparent 60%),
+    #FDFBFE;
+}
+
+/* Intro: orchid colour block */
+.mm-hello,
+.mm-hero-name + .mm-hello {
+  background:
+    linear-gradient(135deg, #7A3D9E 0%, #A45CA9 48%, #C64AAE 100%);
+}
+
+@media (max-width: 900px) {
+  .mm-hello {
+    background:
+        linear-gradient(135deg, #7A3D9E 0%, #A45CA9 48%, #C64AAE 100%);
+  }
+}
+
+.mm-hello-body p {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.mm-hello-body .mm-hello-statement {
+  color: var(--pal-butter);
+}
+
+.mm-hello-link {
+  color: var(--pal-butter);
+}
+
+/* Books: lilac wash */
+.mm-books.mm-paper {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(208, 172, 223, 0.5), transparent 55%),
+    radial-gradient(ellipse at 92% 100%, rgba(159, 216, 242, 0.35), transparent 55%),
+    #FBF7FD;
+}
+
+/* Latest (Caravan to the Cosmos): butter and gold, a touch of lavender */
+.insp-walkaway-section.mm-paper:not(.mm-debut-section) {
+  background:
+    radial-gradient(ellipse at 88% 15%, rgba(255, 241, 181, 0.85), transparent 55%),
+    radial-gradient(ellipse at 8% 90%, rgba(196, 160, 220, 0.35), transparent 55%),
+    #FFFCF4;
+}
+
+/* Debut (When the Mystic Meets a Starfish): sky and turquoise, like the sea on its cover */
+.insp-walkaway-section.mm-paper.mm-debut-section {
+  background:
+    radial-gradient(ellipse at 12% 15%, rgba(159, 216, 242, 0.55), transparent 55%),
+    radial-gradient(ellipse at 90% 85%, rgba(62, 193, 211, 0.2), transparent 55%),
+    #F5FBFE;
+}
+
+/* Moments: coral and dusty rose */
+.mm-moments.mm-paper {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(239, 128, 111, 0.16), transparent 60%),
+    radial-gradient(ellipse at 0% 100%, rgba(216, 167, 177, 0.35), transparent 55%),
+    #FFF8F7;
+}
+
+/* In numbers: fuchsia to coral */
+.mm-stats {
+  background: linear-gradient(120deg, #A6409E 0%, #C8379F 50%, #D9566A 100%);
+}
+
+.mm-stats .mm-divider span {
+  color: #FFFFFF;
+}
+
+.mm-stats-grid span {
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* From Her Pages: a violet to magenta veil over the photo */
+.insp-excerpts-section::before {
+  background: linear-gradient(135deg, rgba(110, 55, 144, 0.88) 0%, rgba(164, 92, 169, 0.84) 50%, rgba(198, 74, 174, 0.84) 100%);
+}
+
+/* Press: magenta to coral */
+.mm-press-feature {
+  background: linear-gradient(135deg, #A6409E 0%, #C8379F 55%, #DC5A6A 100%);
+}
+
+.mm-press-feature .mm-press-kind {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.mm-press-feature .mm-text-link {
+  color: var(--pal-butter);
+}
+
+/* Global footprint: a violet night sky, so the globe still glows */
+.mm-footprint-band {
+  background:
+    radial-gradient(ellipse at 70% 40%, #4B2A6E 0%, #24163D 72%);
+}
+
+.mm-footprint-hero .insp-eyebrow,
+.mm-footprint-band .insp-eyebrow {
+  color: var(--pal-golden);
+}
+
+/* Support band: dusty rose, lilac and butter */
+.mm-support-hero,
+.mm-support-band {
+  background:
+    radial-gradient(ellipse at 8% 10%, rgba(216, 167, 177, 0.4), transparent 50%),
+    radial-gradient(ellipse at 95% 90%, rgba(208, 172, 223, 0.45), transparent 50%),
+    radial-gradient(ellipse at 60% 0%, rgba(255, 241, 181, 0.5), transparent 50%),
+    #FDF6FA;
+}
+
+/* Contact form: orchid colour block */
+.insp-letter-form-wrap {
+  background: linear-gradient(150deg, #6E3790 0%, #A45CA9 100%);
+}
+
+/* ---------- Footer, drawer, cookie notice ---------- */
+.mm-footer {
+  background:
+    linear-gradient(135deg, #3F2266 0%, #7A3D9E 45%, #B23A98 100%);
+}
+
+.mobile-nav-drawer {
+  background: linear-gradient(170deg, #3F2266 0%, #6E3790 100%);
+}
+
+.mm-cookie {
+  background: #3F2266;
+}
+
+.mm-cart-head {
+  background: linear-gradient(135deg, #6E3790 0%, #A45CA9 100%);
+}
+
+/* ---------- About ---------- */
+.mm-about-statement {
+  background:
+    linear-gradient(135deg, #6E3790 0%, #A45CA9 50%, #C64AAE 100%);
+}
+
+/* ---------- Secondary buttons: orchid on hover instead of plum ---------- */
+.insp-product-btn-ghost:hover,
+.insp-product-btn:hover,
+.mm-btn-outline:hover {
+  background: #82408C;
+}
+
+/* Support buttons: fuchsia, orchid and violet from the palette (colour-only hover) */
+.mm-support-path.is-support-me { background: linear-gradient(120deg, #C8379F 0%, #DC5A6A 100%); }
+.mm-support-path.is-support-me:hover { background: linear-gradient(120deg, #B32E8D 0%, #C94C5C 100%); }
+.mm-support-path.is-subscribe { background: linear-gradient(120deg, #A45CA9 0%, #C64AAE 100%); }
+.mm-support-path.is-subscribe:hover { background: linear-gradient(120deg, #924F97 0%, #B13F9B 100%); }
+.mm-support-path.is-patron { background: linear-gradient(120deg, #6E3790 0%, #8E58B8 100%); }
+.mm-support-path.is-patron:hover { background: linear-gradient(120deg, #5E2E7C 0%, #7C4AA3 100%); }
+
+/* Reviewer initials */
+.insp-rslider-avatar {
+  background: linear-gradient(135deg, #A45CA9 0%, #C64AAE 100%);
+}
+
+/* Global footprint page: the same violet night sky as the home band */
+.mm-footprint-hero {
+  background:
+    radial-gradient(ellipse at 70% 40%, #4B2A6E 0%, #24163D 72%);
+}
+
+/* Featured patron tier ("Muse"): orchid to violet */
+.mm-tier.is-featured {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(218, 57, 181, 0.45), transparent 60%),
+    linear-gradient(160deg, #7A3D9E 0%, #4F2A6E 100%);
+}
+
+/* Contact: "Prefer to chat?" card in orchid */
+.mm-contact-wa {
+  background: linear-gradient(150deg, #6E3790 0%, #A45CA9 100%);
+  color: rgba(255, 255, 255, 0.95);
+}

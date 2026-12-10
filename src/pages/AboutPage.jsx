@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SupportBand from '../components/SupportBand';
 import { FaArrowRight, FaInstagram, FaWhatsapp, FaFacebookF, FaCheck, FaEarthAmericas } from 'react-icons/fa6';
@@ -20,11 +21,15 @@ import {
 } from '../data/author';
 import { libraryFootprint, libraryCount } from '../data/portfolio';
 import { aboutPhotos } from '../data/photos';
-import cardProfile from '../assets/visiting_card/card-profile.webp';
-import cardMysticMithi from '../assets/visiting_card/card-mystic-mithi.webp';
-import cardLiterary from '../assets/visiting_card/card-literary-creation.webp';
+import { FLYERS } from '../data/photos';
+import Lightbox from '../components/Lightbox';
+import cardProfile from '../assets/visiting_card/vcard1.jpg';
+import cardMysticMithi from '../assets/visiting_card/vcard2.jpg';
+import cardLiterary from '../assets/visiting_card/vcard3.jpg';
 
-// Optimized copies of the originals in src/assets/visiting_card/ (the .jpg files are not served).
+// The client's own card files, served exactly as supplied: no conversion, no overlay.
+// Two of them are CMYK with an embedded profile, which browsers colour-manage correctly;
+// converting them would shift the colours.
 const VISITING_CARDS = [
   {
     src: cardProfile,
@@ -34,8 +39,8 @@ const VISITING_CARDS = [
   },
   {
     src: cardMysticMithi,
-    width: 1200,
-    height: 800,
+    width: 1280,
+    height: 853,
     alt: 'Visiting card of Mystic Mithi, poet, author, alchemist and wordsmith, with her two books, QR codes to buy them, her quote and contact details'
   },
   {
@@ -72,6 +77,7 @@ const SOCIALS = [
 
 export default function AboutPage() {
   const books = getBooks();
+  const [openFlyer, setOpenFlyer] = useState(-1);
 
   return (
     <div className="insp-page-wrapper mm-about-page">
@@ -148,9 +154,11 @@ export default function AboutPage() {
           </Link>
         </div>
 
-        {/* Visiting cards: shown as-is, not clickable or zoomable */}
-        <section className="mm-about-cards" aria-labelledby="mm-about-cards-title">
-          <div className="mm-divider"><span id="mm-about-cards-title">Visiting Cards</span></div>
+        {/* Portfolio & Print Designs: visiting cards (shown as-is, not clickable) and flyers (open full size) */}
+        <section className="mm-about-cards" aria-labelledby="mm-print-title">
+          <h2 id="mm-print-title" className="mm-script mm-section-script">Portfolio &amp; Print Designs</h2>
+
+          <div className="mm-divider"><span>Visiting Cards</span></div>
           <div className="mm-about-cards-grid">
             {VISITING_CARDS.map((card) => (
               <img
@@ -166,8 +174,33 @@ export default function AboutPage() {
               />
             ))}
           </div>
+
+          <div className="mm-divider mm-print-sub"><span>Flyers</span></div>
+          <div className="mm-print-flyers">
+            {FLYERS.map((flyer, i) => (
+              <button
+                key={flyer.id}
+                type="button"
+                className="mm-print-flyer"
+                style={{ '--ar': flyer.width / flyer.height }}
+                onClick={() => setOpenFlyer(i)}
+                aria-label={`View larger: ${flyer.alt}`}
+              >
+                <img
+                  src={flyer.thumb}
+                  alt={flyer.alt}
+                  width={flyer.width}
+                  height={flyer.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            ))}
+          </div>
         </section>
       </div>
+
+      <Lightbox photos={FLYERS} index={openFlyer} onChange={setOpenFlyer} />
 
       {/* Literary philosophy */}
       <section className="mm-about-band">

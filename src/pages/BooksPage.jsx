@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { getBooks } from '../admin/adminStore';
 import BookCard from '../components/BookCard';
 import SupportBand from '../components/SupportBand';
+import PhotoSections from '../components/PhotoSections';
+import { bookPhotoGroups } from '../data/photos';
 
 export default function BooksPage() {
   const [books] = useState(getBooks);
@@ -59,6 +61,11 @@ export default function BooksPage() {
           {filteredBooks.map((book) => (
             <BookCard key={book.id} book={book} />
           ))}
+        </div>
+
+        {/* Book Cover Art & Book Photography: the cover paintings and the artist's credit */}
+        <div className="mm-books-photos">
+          <PhotoSections groups={bookPhotoGroups} />
         </div>
       </div>
 

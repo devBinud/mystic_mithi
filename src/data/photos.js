@@ -124,7 +124,7 @@ const flyer = (n, [width, height], alt) => ({
   alt
 });
 
-const FLYERS = [
+export const FLYERS = [
   // Book flyers first: on phones the flyers sit two to a row, and these two share a shape.
   flyer(4, [509, 720], `Book flyer for ${STARFISH} and ${CARAVAN}, with the covers, buy-now QR codes and contact details for Mystic Mithi`),
   flyer(5, [509, 720], `Book flyer with Madhushree Das holding ${STARFISH}, both book covers and her quote: Poetry is the entropy of the Universe, ecstatic!`),
@@ -133,15 +133,34 @@ const FLYERS = [
   flyer(3, [480, 720], 'Poem flyer: Story, Incarnation and Riviera to the Rhine, with bluebells, a cross against the sun and the Rhine')
 ];
 
-// Gallery tiles are all cropped to 3:4; these photos need a different crop there than elsewhere.
-const galleryCrop = (p, position) => ({ ...p, position });
+// The original watercolours behind the two covers. Files live in src/assets/book_cover_art/ as
+// "cover-art-<book>.jpg" (1200px) and "cover-art-<book>-sm.jpg" (720px), JPG with the colour profile kept;
+// the numbered originals there are not served.
+const coverArtFiles = import.meta.glob('../assets/book_cover_art/cover-art-*.jpg', { eager: true, import: 'default' });
+const coverArt = (book, [width, height], alt) => ({
+  id: `cover-art-${book}`,
+  src: coverArtFiles[`../assets/book_cover_art/cover-art-${book}.jpg`],
+  thumb: coverArtFiles[`../assets/book_cover_art/cover-art-${book}-sm.jpg`],
+  width,
+  height,
+  alt
+});
 
-// Gallery page, one section per group. Photos sections use even 3:4 tiles, so rows line up;
-// `uncropped` sections (the flyers, which carry text and QR codes) keep each image whole.
+const COVER_ART = [
+  coverArt('starfish', [720, 1029], `Original watercolour for the cover of ${STARFISH}: two pale starfish on a blue and sandy shore`),
+  coverArt('caravan', [720, 982], `Original watercolour for the cover of ${CARAVAN}: a white dove in flight through gold and violet skies`)
+];
+
+// Photo tiles are all cropped to 3:4; these photos need a different crop there than elsewhere.
+const tileCrop = (p, position) => ({ ...p, position });
+
+// Gallery page: author photos, book photos (the books, then pages from inside them), then the flyers.
+// Photos sit in even 3:4 tiles so rows line up; `uncropped` sections (the flyers, which carry text
+// and QR codes) keep each image whole.
 export const galleryGroups = [
   {
-    id: 'poet',
-    label: 'The Poet',
+    id: 'author',
+    label: 'Author Photos',
     // Five photos: three across, then two centred, reads better than four and one.
     threeAcross: true,
     photos: [
@@ -151,19 +170,13 @@ export const galleryGroups = [
   },
   {
     id: 'books',
-    label: 'The Books',
+    label: 'Book Photos',
     photos: [
       P.together, P.starfishTulips, P.caravanTulips, P.starfishYellow,
       P.caravanAllium, P.caravanForgetMeNots, P.starfishPiano, P.caravanPiano,
-      P.starfishRose, P.caravanRose, P.starfishRailing, P.starfishLake
-    ]
-  },
-  {
-    id: 'pages',
-    label: 'Inside the Pages',
-    photos: [
+      P.starfishRose, P.caravanRose, P.starfishRailing, P.starfishLake,
       P.februaryLove, P.lastKiss, P.outOfMany, P.perennialFlowers,
-      P.lightInDarkness, P.lost, galleryCrop(P.findMeAName, '0% 50%'), galleryCrop(P.afterlife, '0% 50%')
+      P.lightInDarkness, P.lost, tileCrop(P.findMeAName, '0% 50%'), tileCrop(P.afterlife, '0% 50%')
     ]
   },
   {
@@ -171,6 +184,16 @@ export const galleryGroups = [
     label: 'Flyers',
     uncropped: true,
     photos: FLYERS
+  }
+];
+
+// Books page, below the book cards: the cover paintings with the artist's credit.
+export const bookPhotoGroups = [
+  {
+    id: 'cover-art',
+    label: 'Book Cover Art & Book Photography',
+    coverArt: { photos: COVER_ART, credit: 'Cover Art by Sandy Tuzinski (USA)' },
+    photos: []
   }
 ];
 
