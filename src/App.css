@@ -13497,20 +13497,6 @@ button.mm-text-link {
   font-weight: 800;
 }
 
-/* "Read a Poem" and "Order Your Copy" now sit under the books on the home page */
-.mm-books-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.9rem 1.1rem;
-  margin-top: 2.75rem;
-}
-
-.mm-books-actions .btn-insp-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-}
 
 /* Page headers: the small label always sits on its own line above the (inline-block, gradient) title,
    and the subtitle wraps evenly instead of leaving one word alone */
@@ -13576,4 +13562,109 @@ small {
 .insp-product-subtitle {
   color: var(--text-heading);
   font-weight: 700;
+}
+
+/* =====================================================================
+   Colour round 3 (client, Dec 2026): no text that reads as black, and
+   thicker script lettering.
+   - Body text in a deep plum berry instead of near-black (11:1 on paper).
+   - Script lettering (name, section and book titles) thickened with a
+     stroke in its own colour; the stroke is in em so it scales with size.
+   - The script line of each book title ("Meets a Starfish", "Cosmos") in
+     a deep sea teal that sets off the magenta first line.
+   - Navigation tabs in berry, a weight heavier.
+   Yellow was ruled out for text: it is unreadable on the cream paper.
+   ===================================================================== */
+:root {
+  --text-body: #4A1A50;
+  --text-secondary: #521D58;
+  --text-muted: #5E2A63;
+  --accent-teal: #0B6B5D;
+}
+
+.mm-script,
+.mm-section-script,
+.mm-logo-script {
+  -webkit-text-stroke: 0.022em currentColor;
+}
+
+/* The name in the navbar: magenta, clearly thicker (it stays white on the plum drawer) */
+.mm-navbar .mm-logo-script {
+  color: var(--primary);
+  -webkit-text-stroke: 0.03em currentColor;
+}
+
+/* "My Debut Poetry Publication", "My Latest Poetry Publication" and the other script section titles */
+.mm-section-script {
+  color: #8E1A6E;
+  -webkit-text-stroke: 0.025em currentColor;
+}
+
+/* Book titles: magenta first line, sea-teal script line */
+.mm-book-title .mm-script {
+  color: var(--accent-teal);
+  -webkit-text-stroke: 0.028em currentColor;
+}
+
+/* Feature lists: magenta labels, teal ticks */
+.insp-checklist-item strong {
+  color: var(--primary-dark);
+}
+
+.insp-checklist .insp-check-icon {
+  color: var(--accent-teal);
+}
+
+/* Navigation tabs: berry, bolder (the plum drawer keeps its light links, just heavier) */
+.mm-navbar .nav-link,
+.mm-nav-menu-link {
+  color: var(--text-heading);
+  font-weight: 700;
+}
+
+.mm-navbar .nav-link:hover,
+.mm-navbar .nav-link.active,
+.mm-nav-menu-link:hover,
+.mm-nav-menu-link.active {
+  color: var(--primary);
+}
+
+.mobile-nav-drawer .drawer-link {
+  font-weight: 700;
+}
+
+/* =====================================================================
+   HOME HERO, Dec 2026: the poet's photo against blue paper flowers
+   (3:4, so it is sized to the old poster's height), then a bigger name
+   in Cinzel capitals and a bigger role line, both in deeper colours.
+   The opening name (index.html) uses the same face and lands on this h1.
+   ===================================================================== */
+/* Sized so the photo, name and role line all fit on a laptop's first screen */
+.mm-hero-poster-media {
+  width: min(100%, 440px, 48vh);
+}
+
+.mm-hero-poster .mm-hero-name {
+  margin-top: 0;
+}
+
+.mm-hero-poster .mm-hero-name h1 {
+  margin: 0 0 0.6rem;
+  font-family: 'Cinzel', 'Playfair Display', var(--font-serif);
+  font-size: clamp(1.75rem, 8.2vw, 4.3rem) !important;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: 0.03em;
+  color: #C20E74; /* deeper magenta; the opening name takes this colour as it lands */
+}
+
+/* !important: an old global rule shrinks every paragraph to 0.875rem on phones */
+.mm-hero-poster .mm-hero-name p {
+  font-size: clamp(0.95rem, 4.3vw, 1.7rem) !important;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  background: linear-gradient(90deg, #7E3409 0%, #A84A0C 45%, #B8560F 60%, #8A3A0B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }

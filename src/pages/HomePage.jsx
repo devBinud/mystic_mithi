@@ -3,13 +3,13 @@ import { Link } from 'react-router-dom';
 import {
   FaCheck,
   FaArrowRight,
-  FaArrowUpRightFromSquare,
   FaPaperPlane,
   FaEnvelope,
   FaInstagram
 } from 'react-icons/fa6';
 
-import heroPoster from '../assets/hero-poster.webp';
+import heroPhoto from '../assets/mam-hero.webp';
+import heroPhotoSm from '../assets/mam-hero-sm.webp';
 import { getBooks } from '../admin/adminStore';
 import BookCard from '../components/BookCard';
 import { reviews, interviews, publishedPoems, awards, libraryFootprint, libraryCount, footprintMarkers } from '../data/portfolio';
@@ -183,10 +183,12 @@ export default function HomePage() {
       <section className="mm-hero-poster">
         <div className="mm-hero-poster-media">
           <img
-            src={heroPoster}
-            alt="Madhushree Das holding When the Mystic Meets a Starfish, framed by paper flowers"
-            width={1132}
-            height={1180}
+            src={heroPhoto}
+            srcSet={`${heroPhotoSm} 720w, ${heroPhoto} 1080w`}
+            sizes="(max-width: 600px) 100vw, 450px"
+            alt="Madhushree Das holding When the Mystic Meets a Starfish in front of a wall of blue paper flowers"
+            width={1080}
+            height={1440}
             fetchpriority="high"
           />
         </div>
@@ -225,15 +227,6 @@ export default function HomePage() {
             {featuredBooks.map((book) => (
               <BookCard key={book.id} book={book} />
             ))}
-          </div>
-
-          <div className="mm-books-actions">
-            <Link to="/poems" className="btn-insp-primary">
-              Read a Poem <FaArrowUpRightFromSquare size={11} />
-            </Link>
-            <Link to="/books" className="btn-insp-primary mm-btn-plum">
-              Order Your Copy
-            </Link>
           </div>
         </div>
       </section>
@@ -275,7 +268,7 @@ export default function HomePage() {
                 <li className="insp-checklist-item">
                   <FaCheck className="insp-check-icon" size={16} />
                   <div>
-                    <strong style={{ color: 'var(--text-heading)' }}>Cosmic philosophy:</strong> Poems on the harmony
+                    <strong>Cosmic philosophy:</strong> Poems on the harmony
                     of the universe, set against the panorama of the galaxies.
                   </div>
                 </li>
@@ -283,7 +276,7 @@ export default function HomePage() {
                 <li className="insp-checklist-item">
                   <FaCheck className="insp-check-icon" size={16} />
                   <div>
-                    <strong style={{ color: 'var(--text-heading)' }}>Many worlds in one book:</strong> Rooted in
+                    <strong>Many worlds in one book:</strong> Rooted in
                     theology, science, psychology, mythology, history, art and renaissance discovery.
                   </div>
                 </li>
@@ -291,7 +284,7 @@ export default function HomePage() {
                 <li className="insp-checklist-item">
                   <FaCheck className="insp-check-icon" size={16} />
                   <div>
-                    <strong style={{ color: 'var(--text-heading)' }}>Melodic verse:</strong> Rhapsodies written to be
+                    <strong>Melodic verse:</strong> Rhapsodies written to be
                     read slowly, and returned to again and again.
                   </div>
                 </li>
@@ -342,7 +335,7 @@ export default function HomePage() {
                 <li className="insp-checklist-item">
                   <FaCheck className="insp-check-icon" size={16} />
                   <div>
-                    <strong style={{ color: 'var(--text-heading)' }}>Inspired by Rumi:</strong> Poems carrying the
+                    <strong>Inspired by Rumi:</strong> Poems carrying the
                     grace and magic of Jalāl ad-Dīn Rūmī&rsquo;s mystical verse.
                   </div>
                 </li>
@@ -350,7 +343,7 @@ export default function HomePage() {
                 <li className="insp-checklist-item">
                   <FaCheck className="insp-check-icon" size={16} />
                   <div>
-                    <strong style={{ color: 'var(--text-heading)' }}>The Deepness:</strong> An invitation to dive deep
+                    <strong>The Deepness:</strong> An invitation to dive deep
                     - for getting a pearl, you have to dive into the deep ocean.
                   </div>
                 </li>
@@ -358,7 +351,7 @@ export default function HomePage() {
                 <li className="insp-checklist-item">
                   <FaCheck className="insp-check-icon" size={16} />
                   <div>
-                    <strong style={{ color: 'var(--text-heading)' }}>Mystical light:</strong> Verses that traverse the
+                    <strong>Mystical light:</strong> Verses that traverse the
                     infinite darkness toward a light that lasts till eternity.
                   </div>
                 </li>
