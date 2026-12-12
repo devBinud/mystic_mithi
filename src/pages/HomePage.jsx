@@ -256,8 +256,7 @@ export default function HomePage() {
 
             <div className="insp-walkaway-right">
               <h3 className="mm-book-title">
-                Caravan to the
-                <span className="mm-script">Cosmos</span>
+                Caravan to the Cosmos
               </h3>
               <p className="insp-section-subtitle">
                 A mélange of melodic poems rendering the philosophy of the cosmos and its harmony, a stroll that
@@ -323,8 +322,7 @@ export default function HomePage() {
 
             <div className="insp-walkaway-right">
               <h3 className="mm-book-title">
-                When the Mystic
-                <span className="mm-script">Meets a Starfish</span>
+                When the Mystic Meets a Starfish
               </h3>
               <p className="insp-section-subtitle">
                 A collection of stirring, enchanting poems of mystical love, life and inspiration, written under

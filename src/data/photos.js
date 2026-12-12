@@ -151,6 +151,24 @@ const COVER_ART = [
   coverArt('caravan', [720, 982], `Original watercolour for the cover of ${CARAVAN}: a white dove in flight through gold and violet skies`)
 ];
 
+// The photographer's book photographs. Files live in src/assets/book_photograph/ as
+// "book-photo-<name>.webp" (1600px long side) and "book-photo-<name>-sm.webp" (900px); the numbered
+// originals there are not served.
+const bookPhotoFiles = import.meta.glob('../assets/book_photograph/book-photo-*.webp', { eager: true, import: 'default' });
+const bookPhoto = (name, [width, height], alt) => ({
+  id: `book-photo-${name}`,
+  src: bookPhotoFiles[`../assets/book_photograph/book-photo-${name}.webp`],
+  thumb: bookPhotoFiles[`../assets/book_photograph/book-photo-${name}-sm.webp`],
+  width,
+  height,
+  alt
+});
+
+const BOOK_PHOTOS = [
+  bookPhoto('clouds', [900, 675], 'Golden clouds rising over a line of trees in morning mist, photographed by Thomas Raethel'),
+  bookPhoto('magnolia', [700, 900], 'Pink magnolia blossoms against a clear blue sky, photographed by Thomas Raethel')
+];
+
 // Photo tiles are all cropped to 3:4; these photos need a different crop there than elsewhere.
 const tileCrop = (p, position) => ({ ...p, position });
 
@@ -187,12 +205,32 @@ export const galleryGroups = [
   }
 ];
 
-// Books page, below the book cards: the cover paintings with the artist's credit.
+// Books page, below the book cards: one heading, "Book Cover Art & Book Photography", over the cover
+// paintings with the artist's credit, then the book photographs with the photographer's credit.
+// A credit is plain text, or a profile { role, name, place, handle, href } with a View Profile button.
 export const bookPhotoGroups = [
   {
     id: 'cover-art',
     label: 'Book Cover Art & Book Photography',
-    coverArt: { photos: COVER_ART, credit: 'Cover Art by Sandy Tuzinski (USA)' },
+    coverArt: {
+      photos: COVER_ART,
+      credits: ['Cover Art by Sandy Tuzinski (USA)']
+    },
+    photos: []
+  },
+  {
+    id: 'book-photographs',
+    ariaLabel: 'Book photographs',
+    coverArt: {
+      photos: BOOK_PHOTOS,
+      credits: [{
+        role: 'Book Photographs by',
+        name: 'Thomas Raethel',
+        place: 'Germany',
+        handle: '@_lenarto_',
+        href: 'https://www.instagram.com/_lenarto_/'
+      }]
+    },
     photos: []
   }
 ];

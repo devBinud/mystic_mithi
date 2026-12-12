@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Great+Vibes&family=Josefin+Sans:wght@400;600;700&family=Lato:wght@400;700&family=Lora:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marcellus&family=Josefin+Sans:wght@400;600;700&family=Lato:wght@400;700&family=Lora:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap"
     rel="stylesheet">
   <!-- Preloader (shown instantly, removed by src/main.jsx once the app is ready) -->
   <style>
@@ -74,9 +74,11 @@
     .mm-pl-name {
       position: relative;
       padding-left: 0.04em; /* balances the letter-spacing after the last letter */
-      font-family: 'Cinzel', 'Playfair Display', Georgia, serif; /* same face as the hero name it lands on */
+      font-family: 'Marcellus', 'Cinzel', Georgia, serif; /* same face as the hero name it lands on */
       font-size: min(1rem + 3.3vw, 4.75rem);
-      font-weight: 800;
+      font-weight: 400;
+      font-synthesis: none;
+      -webkit-text-stroke: 0.02em currentColor; /* Marcellus has one weight: a hairline stroke gives it body */
       line-height: 1.2;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -151,7 +153,7 @@
       }
 
       var fontReady = document.fonts && document.fonts.load
-        ? document.fonts.load('800 1em "Cinzel"', 'MADHUSHREE DAS').catch(function () {})
+        ? document.fonts.load('400 1em "Marcellus"', 'MADHUSHREE DAS').catch(function () {})
         : Promise.resolve();
       var fontTimeout = new Promise(function (resolve) { setTimeout(resolve, FONT_TIMEOUT_MS); });
       window.mmPreloaderShown = Promise.race([fontReady, fontTimeout]).then(play);

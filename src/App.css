@@ -14024,3 +14024,660 @@ small {
   background: linear-gradient(150deg, #6E3790 0%, #A45CA9 100%);
   color: rgba(255, 255, 255, 0.95);
 }
+
+/* =====================================================================
+   Client round 4 (Dec 2026)
+   - The name in the header in Marcellus inscription capitals (the hero
+     name's face) instead of the script, so it reads as a strong wordmark.
+   - Book titles ("CARAVAN TO THE COSMOS", "WHEN THE MYSTIC MEETS A
+     STARFISH") in one magenta, all capitals. The sea teal is kept for a
+     later heading.
+   - Body text a shade brighter plum berry so it reads as colour, not black,
+     on the white and pale pages too (still over 10:1 on white).
+   ===================================================================== */
+:root {
+  --text-body: #5A1F63;
+  --text-secondary: #5E2367;
+  --text-muted: #67306E;
+}
+
+.mm-logo-script,
+.mm-navbar .mm-logo-script,
+.mobile-nav-drawer .mm-logo-drawer {
+  font-family: var(--font-name);
+  font-weight: 400;
+  font-synthesis: none;
+  font-size: 1.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  -webkit-text-stroke: 0.02em currentColor;
+}
+
+.mm-navbar .mm-logo-script {
+  color: #C20E74;
+}
+
+.mobile-nav-drawer .mm-logo-drawer {
+  font-size: 1.3rem;
+}
+
+@media (max-width: 900px) {
+  .mm-navbar .mm-logo-script {
+    font-size: 1.55rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .mm-navbar .mm-logo-script {
+    font-size: 1.35rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+.mm-book-title {
+  color: var(--primary);
+}
+
+.mm-cookie-btn-solid {
+  color: #6E2C68;
+}
+
+/* =====================================================================
+   Client round 5 (Dec 2026): Marcellus, a classical inscription face with
+   gently flared serifs, for the name and the book titles in capitals
+   (the look of the reference she sent). It has one weight, so it is never
+   fake-bolded; a hairline stroke in em gives it body on phones.
+   ===================================================================== */
+.mm-hero-poster .mm-hero-name h1,
+.mm-book-title,
+.insp-author-watermark {
+  font-family: var(--font-name);
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+.mm-hero-poster .mm-hero-name h1,
+.mm-book-title {
+  -webkit-text-stroke: 0.02em currentColor;
+}
+
+.mm-book-title {
+  letter-spacing: 0.05em;
+}
+
+/* =====================================================================
+   Contact page intro with the author's portrait (Dec 2026).
+   Desktop and tablet: portrait left, the intro text beside it.
+   Phones: portrait on top, text centred below. The photo is shown whole
+   (no crop) with a soft shadow, set on an offset orchid-to-coral colour
+   block from the palette instead of a frame.
+   ===================================================================== */
+.mm-contact-head {
+  display: grid;
+  grid-template-columns: minmax(240px, 380px) minmax(0, 580px);
+  justify-content: center;
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  text-align: left;
+  margin-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.mm-contact-head .insp-eyebrow {
+  display: block;
+}
+
+.mm-contact-head .insp-section-subtitle {
+  margin: 0;
+  max-width: 34rem;
+  text-wrap: pretty;
+}
+
+.mm-contact-portrait {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  isolation: isolate;
+}
+
+/* Colour block peeking out behind the photo */
+.mm-contact-portrait::before {
+  content: '';
+  position: absolute;
+  inset: 1.5rem -1.25rem -1.25rem 1.5rem;
+  z-index: -1;
+  border-radius: 22px;
+  background: linear-gradient(140deg, #C4A0DC 0%, #DA39B5 55%, #EF806F 100%);
+  opacity: 0.55;
+}
+
+.mm-contact-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: 0 2px 6px rgba(74, 26, 80, 0.12), 0 26px 48px -24px rgba(74, 26, 80, 0.55);
+}
+
+/* Tablets: a slightly smaller portrait so the text keeps a good measure */
+@media (max-width: 900px) {
+  .mm-contact-head {
+    grid-template-columns: minmax(200px, 300px) minmax(0, 1fr);
+    gap: 2.75rem;
+  }
+}
+
+/* Phones: stack, portrait first, everything centred */
+@media (max-width: 760px) {
+  .mm-contact-head {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 2.75rem;
+    text-align: center;
+  }
+
+  .mm-contact-portrait {
+    width: min(76vw, 320px);
+  }
+
+  .mm-contact-portrait::before {
+    inset: 1rem -0.85rem -0.85rem 1rem;
+    border-radius: 18px;
+  }
+
+  .mm-contact-portrait img {
+    border-radius: 14px;
+  }
+
+  .mm-contact-head .insp-section-subtitle {
+    margin: 0 auto;
+  }
+}
+
+/* Books page: the artist's and the photographer's credits, one per line */
+.mm-gal-art figcaption > span {
+  display: block;
+  text-wrap: balance;
+}
+
+.mm-gal-art figcaption > span + span {
+  margin-top: 0.3rem;
+}
+
+/* Books page, Book Cover Art & Book Photography: one heading over the cover paintings, then the
+   book photographs, each pair with its credit. A pair keeps one height on every screen
+   (the photographs are one landscape, one portrait), and the photographer's credit is a small
+   profile: name, place, Instagram handle and a View Profile button. */
+.mm-books-photos .mm-gal-section {
+  margin-bottom: 3.5rem;
+}
+
+.mm-books-photos .mm-gal-art {
+  margin-bottom: 0;
+}
+
+.mm-books-photos .mm-section-script {
+  text-wrap: balance;
+}
+
+.mm-gal-art .mm-gal-row {
+  flex-wrap: nowrap;
+}
+
+.mm-gal-art .mm-gal-row .mm-gal-tile {
+  flex: var(--ar) 1 0;
+  width: auto;
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .mm-books-photos .mm-gal-section {
+    margin-bottom: 2.5rem;
+  }
+
+}
+
+/* The photographer's profile under the book photographs (no box: it sits on the page like a caption) */
+.mm-gal-art figcaption > .mm-gal-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1rem;
+  font-style: normal;
+}
+
+.mm-gal-profile-role {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--deep-coral);
+}
+
+/* Name and country on one line, sharing a baseline (the country drops below only on the narrowest phones) */
+.mm-gal-profile-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  column-gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.mm-gal-profile-name {
+  font-family: var(--font-name);
+  font-size: clamp(1.6rem, 3.2vw, 2.1rem);
+  font-weight: 400;
+  font-synthesis: none;
+  -webkit-text-stroke: 0.02em currentColor;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  color: var(--primary);
+}
+
+.mm-gal-profile-place {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--text-heading);
+}
+
+.mm-gal-profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.1rem;
+}
+
+.mm-gal-profile-handle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.mm-gal-profile-handle svg {
+  color: #C8379F;
+}
+
+/* Colour-only hover: buttons never move */
+.mm-gal-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.62rem 1.3rem;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #C8379F 0%, #DC5A6A 100%);
+  box-shadow: 0 10px 22px -12px rgba(200, 55, 159, 0.75);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mm-gal-profile-btn:hover,
+.mm-gal-profile-btn:focus-visible {
+  background: linear-gradient(120deg, #B32E8D 0%, #C94C5C 100%);
+  box-shadow: 0 12px 26px -12px rgba(179, 46, 141, 0.85);
+  color: #FFFFFF;
+}
+
+.mm-gal-profile-btn:focus-visible {
+  outline: 3px solid rgba(200, 55, 159, 0.35);
+  outline-offset: 3px;
+}
+
+/* Phones: an old global rule resizes small text, so sizes are pinned here */
+@media (max-width: 760px) {
+  .mm-gal-profile-role {
+    font-size: 0.72rem !important;
+  }
+
+  .mm-gal-profile-place {
+    font-size: 1rem !important;
+  }
+
+  .mm-gal-profile-handle {
+    font-size: 0.95rem !important;
+  }
+
+  .mm-gal-profile-btn {
+    font-size: 0.78rem !important;
+  }
+}
+
+/* =====================================================================
+   Social icons in their real brand colours (Dec 2026; the client asked
+   for the exact colours). The same rounded squares in the footer and,
+   smaller, at the right of the top bar, in the same order: WhatsApp,
+   Instagram, Facebook, Email. Hover only deepens the colour: buttons
+   never move.
+   ===================================================================== */
+:root {
+  --brand-whatsapp: #25D366;
+  --brand-whatsapp-dark: #1DA851;
+  --brand-instagram: radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%);
+  --brand-instagram-dark: radial-gradient(circle at 30% 107%, #F2E57A 0%, #F2E57A 5%, #E8432F 45%, #B81C88 60%, #1F4BC9 90%);
+  --brand-facebook: #1877F2;
+  --brand-facebook-dark: #0F63D1;
+  --brand-email: #F0A030;
+  --brand-email-dark: #D98A1C;
+}
+
+.mm-footer .mm-footer-social,
+.mm-topbar-social {
+  align-items: center;
+}
+
+.mm-footer .mm-footer-social a,
+.mm-topbar-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  filter: none;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.mm-footer .mm-footer-social a.is-whatsapp,
+.mm-topbar-social a.is-whatsapp { background: var(--brand-whatsapp); }
+.mm-footer .mm-footer-social a.is-instagram,
+.mm-topbar-social a.is-instagram { background: var(--brand-instagram); }
+.mm-footer .mm-footer-social a.is-facebook,
+.mm-topbar-social a.is-facebook { background: var(--brand-facebook); }
+.mm-footer .mm-footer-social a.is-email,
+.mm-topbar-social a.is-email { background: var(--brand-email); }
+
+.mm-footer .mm-footer-social a.is-whatsapp:hover,
+.mm-topbar-social a.is-whatsapp:hover { background: var(--brand-whatsapp-dark); }
+.mm-footer .mm-footer-social a.is-instagram:hover,
+.mm-topbar-social a.is-instagram:hover { background: var(--brand-instagram-dark); }
+.mm-footer .mm-footer-social a.is-facebook:hover,
+.mm-topbar-social a.is-facebook:hover { background: var(--brand-facebook-dark); }
+.mm-footer .mm-footer-social a.is-email:hover,
+.mm-topbar-social a.is-email:hover { background: var(--brand-email-dark); }
+
+.mm-footer .mm-footer-social a:hover,
+.mm-topbar-social a:hover {
+  color: #FFFFFF;
+}
+
+.mm-footer .mm-footer-social a:focus-visible,
+.mm-topbar-social a:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.9);
+  outline-offset: 2px;
+}
+
+/* Footer: large rounded squares with a soft drop shadow */
+.mm-footer .mm-footer-social {
+  gap: 0.9rem;
+}
+
+.mm-footer .mm-footer-social a {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  box-shadow: 0 10px 22px -10px rgba(25, 8, 40, 0.7);
+}
+
+.mm-footer .mm-footer-social a:hover {
+  box-shadow: 0 12px 26px -10px rgba(25, 8, 40, 0.85);
+}
+
+/* Top bar: the same squares, sized to the 34px strip */
+.mm-topbar-social {
+  gap: 0.45rem;
+}
+
+.mm-topbar-social a {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  box-shadow: 0 3px 8px -3px rgba(25, 8, 40, 0.55);
+}
+
+@media (max-width: 560px) {
+  .mm-footer .mm-footer-social a {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+  }
+}
+
+/* =====================================================================
+   Contact page: "Connect With Me" (Dec 2026). Two QR cards side by side,
+   like the author's "Order your copy" flyer: Scan to Order (WhatsApp) and
+   Scan to Connect (Instagram). White cards with a soft brand-tinted wash
+   and shadow (no borders or edge strips); the code and the button both
+   open the app, since phone visitors cannot scan their own screen.
+   ===================================================================== */
+.mm-connect {
+  margin-top: clamp(4rem, 8vw, 6rem);
+  text-align: center;
+}
+
+.mm-connect .mm-section-script {
+  margin-bottom: 0.75rem;
+}
+
+.mm-connect-lead {
+  max-width: 32rem;
+  margin: 0 auto 2.5rem;
+  text-wrap: balance;
+}
+
+.mm-connect-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 300px));
+  justify-content: center;
+  gap: clamp(1rem, 4vw, 2.5rem);
+}
+
+.mm-connect-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.75rem 1.5rem 1.6rem;
+  border-radius: 22px;
+  background: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(74, 26, 80, 0.06), 0 24px 48px -28px rgba(74, 26, 80, 0.45);
+}
+
+.mm-connect-card.is-whatsapp {
+  background: linear-gradient(180deg, rgba(37, 211, 102, 0.12) 0%, #FFFFFF 42%);
+}
+
+.mm-connect-card.is-instagram {
+  background: linear-gradient(180deg, rgba(225, 48, 108, 0.1) 0%, #FFFFFF 42%);
+}
+
+.mm-connect-title {
+  margin: 0;
+  font-family: var(--font-name);
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  font-weight: 400;
+  font-synthesis: none;
+  -webkit-text-stroke: 0.02em currentColor;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  line-height: 1.2;
+  color: var(--primary);
+}
+
+.mm-connect-service {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-heading);
+}
+
+.mm-connect-card.is-whatsapp .mm-connect-service svg { color: #25D366; }
+.mm-connect-card.is-instagram .mm-connect-service svg { color: #E1306C; }
+
+.mm-connect-code {
+  display: block;
+  width: 100%;
+  max-width: 210px;
+  margin: 1.25rem auto 1.4rem;
+  aspect-ratio: 716 / 934;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(74, 26, 80, 0.1), 0 10px 24px -14px rgba(74, 26, 80, 0.35);
+}
+
+.mm-connect-code img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Shown on the WhatsApp card until the WhatsApp QR image is added */
+.mm-connect-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 45%, #E3FAEC 0%, #F6FDF9 70%);
+  color: #25D366;
+  font-size: 5.5rem;
+}
+
+.mm-connect-code:focus-visible,
+.mm-connect-btn:focus-visible {
+  outline: 3px solid rgba(200, 55, 159, 0.4);
+  outline-offset: 3px;
+}
+
+/* Colour-only hover: buttons never move */
+.mm-connect-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mm-connect-btn:hover {
+  color: #FFFFFF;
+}
+
+.mm-connect-card.is-whatsapp .mm-connect-btn {
+  background: #128C7E;
+  box-shadow: 0 10px 22px -12px rgba(18, 140, 126, 0.8);
+}
+
+.mm-connect-card.is-whatsapp .mm-connect-btn:hover {
+  background: #075E54;
+}
+
+.mm-connect-card.is-instagram .mm-connect-btn {
+  background: linear-gradient(100deg, #833AB4 0%, #C13584 55%, #E1306C 100%);
+  box-shadow: 0 10px 22px -12px rgba(193, 53, 132, 0.8);
+}
+
+.mm-connect-card.is-instagram .mm-connect-btn:hover {
+  background: linear-gradient(100deg, #6E2F99 0%, #A52C71 55%, #C4285C 100%);
+}
+
+/* Phones: still two across, more compact (an old global rule resizes small text, so sizes are pinned) */
+@media (max-width: 560px) {
+  .mm-connect-lead {
+    margin-bottom: 1.75rem;
+  }
+
+  .mm-connect-grid {
+    gap: 0.85rem;
+  }
+
+  .mm-connect-card {
+    padding: 1.15rem 0.8rem 1.1rem;
+    border-radius: 16px;
+  }
+
+  .mm-connect-title {
+    font-size: 1.05rem !important;
+  }
+
+  /* "SCAN TO" on its own line, so both titles take two lines and the cards stay level */
+  .mm-connect-title-lead {
+    display: block;
+    font-size: 0.8em;
+  }
+
+  .mm-connect-service {
+    font-size: 0.66rem !important;
+    letter-spacing: 0.12em;
+  }
+
+  .mm-connect-code {
+    margin: 0.9rem auto 1rem;
+    border-radius: 12px;
+  }
+
+  .mm-connect-tile {
+    font-size: 4rem;
+  }
+
+  .mm-connect-btn {
+    width: 100%;
+    padding: 0.6rem 0.6rem;
+    font-size: 0.66rem !important;
+    letter-spacing: 0.06em;
+  }
+}
+
+/* Full button labels on wider screens, short ones on phones */
+.mm-connect-cta-short {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .mm-connect-cta-long {
+    display: none;
+  }
+
+  .mm-connect-cta-short {
+    display: inline;
+  }
+
+  .mm-connect-btn {
+    font-size: 0.72rem !important;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* The smallest phones: one card per row, so nothing is cramped */
+@media (max-width: 339px) {
+  .mm-connect-grid {
+    grid-template-columns: minmax(0, 260px);
+  }
+}

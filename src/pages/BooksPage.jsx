@@ -63,7 +63,7 @@ export default function BooksPage() {
           ))}
         </div>
 
-        {/* Book Cover Art & Book Photography: the cover paintings and the artist's credit */}
+        {/* Book Cover Art & Book Photography: the cover paintings, then the book photographs, each with its credit */}
         <div className="mm-books-photos">
           <PhotoSections groups={bookPhotoGroups} />
         </div>

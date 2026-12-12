@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
-import { FaXmark, FaInstagram, FaFacebookF, FaWhatsapp } from 'react-icons/fa6'
+import { FaXmark, FaInstagram, FaFacebookF, FaWhatsapp, FaEnvelope } from 'react-icons/fa6'
 import { useCart } from '../cart/useCart'
 import { FiMenu, FiShoppingBag, FiChevronDown } from 'react-icons/fi'
 import { NAV_LEFT, NAV_RIGHT } from '../data/navigation'
@@ -112,9 +112,10 @@ export default function Navbar() {
             </div>
           </div>
           <div className="mm-topbar-social">
-            <a href="https://www.instagram.com/mystic_mithi25" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FaInstagram size={12} /></a>
-            <a href="https://www.facebook.com/mysticmithi" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><FaFacebookF size={11} /></a>
-            <a href="https://wa.me/917002974378" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><FaWhatsapp size={12} /></a>
+            <a href="https://wa.me/917002974378" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="Chat on WhatsApp" className="is-whatsapp"><FaWhatsapp size={13} /></a>
+            <a href="https://www.instagram.com/mystic_mithi25" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" className="is-instagram"><FaInstagram size={13} /></a>
+            <a href="https://www.facebook.com/mysticmithi" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" className="is-facebook"><FaFacebookF size={11} /></a>
+            <a href="mailto:mystic.mithi25@gmail.com" aria-label="Email the Author" title="Email the Author" className="is-email"><FaEnvelope size={11} /></a>
           </div>
         </div>
       </div>

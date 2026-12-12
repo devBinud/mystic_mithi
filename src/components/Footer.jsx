@@ -24,17 +24,17 @@ export default function Footer() {
           </ul>
 
           <div className="mm-footer-social">
-            <a href="https://wa.me/917002974378" target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp" className="is-whatsapp">
-              <FaWhatsapp size={16} />
+            <a href="https://wa.me/917002974378" target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp" aria-label="Chat on WhatsApp" className="is-whatsapp">
+              <FaWhatsapp size={21} />
             </a>
-            <a href="https://www.instagram.com/mystic_mithi25" target="_blank" rel="noopener noreferrer" title="Instagram" className="is-instagram">
-              <FaInstagram size={16} />
+            <a href="https://www.instagram.com/mystic_mithi25" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram" className="is-instagram">
+              <FaInstagram size={20} />
             </a>
-            <a href="https://www.facebook.com/mysticmithi" target="_blank" rel="noopener noreferrer" title="Facebook" className="is-facebook">
-              <FaFacebookF size={15} />
+            <a href="https://www.facebook.com/mysticmithi" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook" className="is-facebook">
+              <FaFacebookF size={18} />
             </a>
-            <a href="mailto:mystic.mithi25@gmail.com" title="Email the Author" className="is-email">
-              <FaEnvelope size={15} />
+            <a href="mailto:mystic.mithi25@gmail.com" title="Email the Author" aria-label="Email the Author" className="is-email">
+              <FaEnvelope size={18} />
             </a>
           </div>
         </div>

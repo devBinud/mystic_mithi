@@ -1,10 +1,42 @@
 import { useState } from 'react';
-import { FaExpand } from 'react-icons/fa6';
+import { FaExpand, FaInstagram, FaArrowUpRightFromSquare } from 'react-icons/fa6';
 import Lightbox from './Lightbox';
 
 // Photo groups (see src/data/photos.js) as tiled sections that open full size in one shared viewer.
-// A group may have a `label` (shown as a script heading), `coverArt` ({ photos, credit }, shown whole
-// above the tiles), `threeAcross`, and `uncropped` (keep each image whole instead of 3:4 tiles).
+// A group may have a `label` (shown as a script heading), `coverArt` ({ photos, credits }, shown whole
+// above the tiles; a credit is plain text, or a profile { role, name, place, handle, href }), `threeAcross`,
+// and `uncropped` (keep each image whole instead of 3:4 tiles).
+
+// A credit under a pair of images: a plain line, or a creator's profile with their Instagram and a
+// button to their page.
+function Credit({ credit }) {
+  if (typeof credit === 'string') return <span className="mm-gal-credit-line">{credit}</span>;
+  const { role, name, place, handle, href } = credit;
+  return (
+    <span className="mm-gal-profile">
+      <span className="mm-gal-profile-role">{role}</span>
+      <span className="mm-gal-profile-title">
+        <span className="mm-gal-profile-name">{name}</span>
+        {place && <span className="mm-gal-profile-place">{place}</span>}
+      </span>
+      <span className="mm-gal-profile-links">
+        <span className="mm-gal-profile-handle">
+          <FaInstagram size={17} aria-hidden="true" />
+          {handle}
+        </span>
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mm-gal-profile-btn"
+          aria-label={`View ${name}'s Instagram profile (opens in a new tab)`}
+        >
+          View Profile <FaArrowUpRightFromSquare size={11} aria-hidden="true" />
+        </a>
+      </span>
+    </span>
+  );
+}
 
 function Tile({ photo, uncropped, onOpen }) {
   const [loaded, setLoaded] = useState(false);
@@ -81,7 +113,11 @@ export default function PhotoSections({ groups }) {
                   />
                 ))}
               </div>
-              <figcaption>{section.coverArt.credit}</figcaption>
+              <figcaption>
+                {section.coverArt.credits.map((credit) => (
+                  <Credit key={typeof credit === 'string' ? credit : credit.name} credit={credit} />
+                ))}
+              </figcaption>
             </figure>
           )}
           {section.photos.length > 0 && (

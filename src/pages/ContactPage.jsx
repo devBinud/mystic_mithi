@@ -1,5 +1,8 @@
 import { useState } from 'react';
 import { FaWhatsapp, FaInstagram, FaFacebookF, FaEnvelope, FaPaperPlane, FaCheck } from 'react-icons/fa6';
+import authorPhoto from '../assets/contact-author.webp';
+import authorPhotoSm from '../assets/contact-author-sm.webp';
+import ConnectQR from '../components/ConnectQR';
 
 const EMPTY_FORM = {
   name: '',
@@ -26,12 +29,26 @@ export default function ContactPage() {
     <div className="insp-page-wrapper mm-contact-page">
       <div className="insp-container">
         <header className="mm-contact-head">
-          <span className="insp-eyebrow">GET IN TOUCH</span>
-          <h1 className="insp-section-title">Let&rsquo;s Connect.</h1>
-          <p className="insp-section-subtitle">
-            Have a question about an order, want to invite Madhushree Das for a literary reading, or simply wish to share
-            how a poem moved you? Send a note directly.
-          </p>
+          <figure className="mm-contact-portrait">
+            <img
+              src={authorPhotoSm}
+              srcSet={`${authorPhotoSm} 640w, ${authorPhoto} 1071w`}
+              sizes="(max-width: 760px) min(76vw, 320px), 380px"
+              width="1071"
+              height="1468"
+              alt="Portrait of Madhushree Das holding blue forget-me-not flowers"
+              fetchPriority="high"
+              decoding="async"
+            />
+          </figure>
+          <div className="mm-contact-intro">
+            <span className="insp-eyebrow">GET IN TOUCH</span>
+            <h1 className="insp-section-title">Let&rsquo;s Connect.</h1>
+            <p className="insp-section-subtitle">
+              Have a question about an order, want to invite Madhushree Das for a literary reading, or simply wish to share
+              how a poem moved you? Send a note directly.
+            </p>
+          </div>
         </header>
 
         <div className="mm-contact-grid">
@@ -132,6 +149,8 @@ export default function ContactPage() {
             </div>
           </aside>
         </div>
+
+        <ConnectQR />
       </div>
     </div>
   );

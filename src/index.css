@@ -44,7 +44,8 @@
      TYPOGRAPHY & UTILITIES
      ========================================== */
   --font-serif: 'Lora', Georgia, serif;
-  --font-cinzel: 'Cinzel', 'Lora', Georgia, serif;
+  --font-cinzel: 'Marcellus', 'Lora', Georgia, serif;
+  --font-name: 'Marcellus', 'Lora', Georgia, serif; /* inscription capitals: the name and book titles */
   --font-sans: 'Lato', 'Inter', system-ui, -apple-system, sans-serif;
   --font-heading: 'Josefin Sans', 'Lato', system-ui, sans-serif;
   --font-display: 'Josefin Sans', 'Lato', system-ui, sans-serif;
