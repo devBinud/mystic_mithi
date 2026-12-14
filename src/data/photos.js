@@ -172,9 +172,10 @@ const BOOK_PHOTOS = [
 // Photo tiles are all cropped to 3:4; these photos need a different crop there than elsewhere.
 const tileCrop = (p, position) => ({ ...p, position });
 
-// Gallery page: author photos, book photos (the books, then pages from inside them), then the flyers.
-// Photos sit in even 3:4 tiles so rows line up; `uncropped` sections (the flyers, which carry text
-// and QR codes) keep each image whole.
+// Gallery page: author photos, then book photos (the books, then pages from inside them); the page then
+// adds bookPhotoGroups below as its third heading. The flyers were taken off the Gallery (2026-12-12);
+// they stay on the About page.
+// Photos sit in even 3:4 tiles so rows line up; an `uncropped` section keeps each image whole.
 export const galleryGroups = [
   {
     id: 'author',
@@ -196,16 +197,10 @@ export const galleryGroups = [
       P.februaryLove, P.lastKiss, P.outOfMany, P.perennialFlowers,
       P.lightInDarkness, P.lost, tileCrop(P.findMeAName, '0% 50%'), tileCrop(P.afterlife, '0% 50%')
     ]
-  },
-  {
-    id: 'flyers',
-    label: 'Flyers',
-    uncropped: true,
-    photos: FLYERS
   }
 ];
 
-// Books page, below the book cards: one heading, "Book Cover Art & Book Photography", over the cover
+// Books page, below the book cards, and the Gallery's last section: one heading, "Book Cover Art & Book Photography", over the cover
 // paintings with the artist's credit, then the book photographs with the photographer's credit.
 // A credit is plain text, or a profile { role, name, place, handle, href } with a View Profile button.
 export const bookPhotoGroups = [

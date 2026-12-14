@@ -6,6 +6,7 @@ import {
   FaArrowUpRightFromSquare, FaTruckFast, FaClock, FaBoxArchive
 } from 'react-icons/fa6';
 import AdminLayout from './AdminLayout';
+import { AUTHOR_LINKS } from '../data/portfolio';
 import BookForm from './BookForm';
 import DashboardOverview from './DashboardOverview';
 import {
@@ -44,7 +45,8 @@ export default function AdminDashboard({ section = 'dashboard' }) {
     email: 'mystic.mithi25@gmail.com',
     dispatchCity: 'Dibrugarh, Assam, India - 786001',
     instagramUrl: 'https://www.instagram.com/mystic_mithi25',
-    facebookUrl: 'https://www.facebook.com/mysticmithi'
+    facebookUrl: 'https://www.facebook.com/mysticmithi',
+    yourquoteUrl: AUTHOR_LINKS.yourquote
   });
 
   useEffect(() => {
@@ -674,6 +676,15 @@ export default function AdminDashboard({ section = 'dashboard' }) {
                       type="url"
                       value={authorSettings.facebookUrl}
                       onChange={(e) => setAuthorSettings({ ...authorSettings, facebookUrl: e.target.value })}
+                      className="insp-input"
+                    />
+                  </div>
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', marginBottom: '4px' }}>YourQuote Profile URL</label>
+                    <input
+                      type="url"
+                      value={authorSettings.yourquoteUrl}
+                      onChange={(e) => setAuthorSettings({ ...authorSettings, yourquoteUrl: e.target.value })}
                       className="insp-input"
                     />
                   </div>

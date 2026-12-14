@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { FaXmark, FaInstagram, FaFacebookF, FaWhatsapp, FaEnvelope } from 'react-icons/fa6'
+import YourQuoteIcon from './YourQuoteIcon'
+import { AUTHOR_LINKS } from '../data/portfolio'
 import { useCart } from '../cart/useCart'
 import { FiMenu, FiShoppingBag, FiChevronDown } from 'react-icons/fi'
 import { NAV_LEFT, NAV_RIGHT } from '../data/navigation'
@@ -115,6 +117,7 @@ export default function Navbar() {
             <a href="https://wa.me/917002974378" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="Chat on WhatsApp" className="is-whatsapp"><FaWhatsapp size={13} /></a>
             <a href="https://www.instagram.com/mystic_mithi25" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" className="is-instagram"><FaInstagram size={13} /></a>
             <a href="https://www.facebook.com/mysticmithi" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" className="is-facebook"><FaFacebookF size={11} /></a>
+            <a href={AUTHOR_LINKS.yourquote} target="_blank" rel="noopener noreferrer" aria-label="YourQuote" title="YourQuote" className="is-yourquote"><YourQuoteIcon size={18} /></a>
             <a href="mailto:mystic.mithi25@gmail.com" aria-label="Email the Author" title="Email the Author" className="is-email"><FaEnvelope size={11} /></a>
           </div>
         </div>
@@ -147,14 +150,14 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile Right Side Drawer Backdrop Overlay */}
+      {/* Mobile menu backdrop: tinted page beside the panel; a tap closes the menu */}
       <div
         className={`mobile-drawer-overlay ${mobileMenuOpen ? 'open' : ''}`}
         onClick={() => setMobileMenuOpen(false)}
         aria-hidden="true"
       />
 
-      {/* Mobile Right Side Sliding Drawer */}
+      {/* Mobile menu panel, slides in from the left */}
       <aside
         className={`mobile-nav-drawer ${mobileMenuOpen ? 'open' : ''}`}
         aria-label="Mobile Navigation"
@@ -178,7 +181,7 @@ export default function Navbar() {
             {[...NAV_LEFT, ...NAV_RIGHT].map((item) =>
               item.items ? (
                 <div key={item.label} className="mm-drawer-group">
-                  <span className="mm-drawer-group-label">{item.label}</span>
+                  <span className="mm-drawer-group-label"><span>{item.label}</span></span>
                   {item.items.map((sub) => (
                     <NavLink key={sub.to} to={sub.to} className={linkClass('drawer-link')}>
                       {sub.label}
@@ -192,17 +195,6 @@ export default function Navbar() {
               )
             )}
           </nav>
-
-          <div className="drawer-action">
-            <Link to="/books" className="btn-insp-primary mm-drawer-cta">
-              Shop Books
-            </Link>
-            <div className="mm-drawer-social">
-              <a href="https://www.instagram.com/mystic_mithi25" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FaInstagram size={16} /></a>
-              <a href="https://www.facebook.com/mysticmithi" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><FaFacebookF size={15} /></a>
-              <a href="https://wa.me/917002974378" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><FaWhatsapp size={16} /></a>
-            </div>
-          </div>
         </div>
       </aside>
     </header>

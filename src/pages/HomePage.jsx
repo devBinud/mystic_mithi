@@ -8,11 +8,13 @@ import {
   FaInstagram
 } from 'react-icons/fa6';
 
+
 import heroPhoto from '../assets/mam-hero.webp';
 import heroPhotoSm from '../assets/mam-hero-sm.webp';
 import { getBooks } from '../admin/adminStore';
 import BookCard from '../components/BookCard';
-import { reviews, interviews, publishedPoems, awards, libraryFootprint, libraryCount, footprintMarkers } from '../data/portfolio';
+import { reviews, interviews, publishedPoems, awards, libraryFootprint, libraryCount, footprintMarkers, AUTHOR_LINKS } from '../data/portfolio';
+import YourQuoteIcon from '../components/YourQuoteIcon';
 import FootprintGlobe from '../components/FootprintGlobe';
 import VideoTestimonial from '../components/VideoTestimonial';
 import SupportBand from '../components/SupportBand';
@@ -256,7 +258,7 @@ export default function HomePage() {
 
             <div className="insp-walkaway-right">
               <h3 className="mm-book-title">
-                Caravan to the Cosmos
+                Caravan to the <span className="mm-book-title-green">Cosmos</span>
               </h3>
               <p className="insp-section-subtitle">
                 A mélange of melodic poems rendering the philosophy of the cosmos and its harmony, a stroll that
@@ -322,7 +324,7 @@ export default function HomePage() {
 
             <div className="insp-walkaway-right">
               <h3 className="mm-book-title">
-                When the Mystic Meets a Starfish
+                When the Mystic <span className="mm-book-title-green">Meets a Starfish</span>
               </h3>
               <p className="insp-section-subtitle">
                 A collection of stirring, enchanting poems of mystical love, life and inspiration, written under
@@ -460,10 +462,6 @@ export default function HomePage() {
                 <span className="mm-press-kind">Published poem &middot; {publishedPoems[0].publication}</span>
                 <strong className="mm-script">{publishedPoems[0].title}</strong>
               </Link>
-              <Link to="/publications" className="mm-press-item">
-                <span className="mm-press-kind">Bibliography</span>
-                <strong>Literary Publications</strong>
-              </Link>
               <Link to="/awards" className="mm-press-item">
                 <span className="mm-press-kind">Award &middot; {awards[0].presenter}, {awards[0].year}</span>
                 <strong>{awards[0].title}</strong>
@@ -542,6 +540,13 @@ export default function HomePage() {
                   <span>
                     <small>Instagram</small>
                     @mystic_mithi25
+                  </span>
+                </a>
+                <a href={AUTHOR_LINKS.yourquote} target="_blank" rel="noopener noreferrer">
+                  <span className="insp-letter-icon is-yourquote"><YourQuoteIcon size={42} /></span>
+                  <span>
+                    <small>YourQuote</small>
+                    Quotes and short poems
                   </span>
                 </a>
               </div>

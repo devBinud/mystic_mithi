@@ -1,4 +1,4 @@
-// Content for the portfolio sections (poems, interviews, publications, awards, reviews, gallery).
+// Content for the portfolio sections (poems, interviews, awards, reviews, gallery).
 // Fields left empty are hidden on the site, so an entry can go live before every detail is known.
 import starfishImg from '../assets/photos/starfish-front.webp';
 import caravanImg from '../assets/photos/caravan-front.webp';
@@ -7,7 +7,9 @@ import poetryContestCertificate from '../assets/international_poem_certificate.j
 export const AUTHOR_LINKS = {
   goodreads: 'https://www.goodreads.com/author/show/21206932.Madhushree_Das',
   amazon: 'https://www.amazon.in/~/e/B0B4PQKJBN',
-  instagram: 'https://www.instagram.com/mystic_mithi25'
+  instagram: 'https://www.instagram.com/mystic_mithi25',
+  // TODO: swap for her own YourQuote profile link once the client sends it.
+  yourquote: 'https://www.yourquote.in/'
 };
 
 // Where each book can be bought or found online, keyed by book id (see INITIAL_BOOKS in admin/adminStore.js).
@@ -66,38 +68,6 @@ export const interviews = [
       'Poetry is that panacea that heals the hazardous and haphazard, horrendous, and most haggard heart of anyone’s.'
     ]
   }
-];
-
-// Full publication record: books, poems in magazines, anthology contributions.
-export const literaryPublications = [
-  {
-    id: 'starfish',
-    year: '2020',
-    title: 'When the Mystic Meets a Starfish',
-    kind: 'Poetry collection · as _Inkling Ink',
-    detail: '25 July 2020 · ISBN 9788194478515',
-    publisher: 'Delhi Poetry Slam',
-    to: '/books/when-the-mystic-meets-a-starfish'
-  },
-  {
-    id: 'caravan',
-    year: '2022',
-    title: 'Caravan to the Cosmos',
-    kind: 'Poetry collection',
-    detail: '31 May 2022 · ISBN 9789355651594',
-    publisher: 'The Write Order Publications',
-    to: '/books/caravan-to-the-cosmos'
-  },
-  {
-    id: 'monalisa',
-    year: '2023',
-    title: 'Mona Lisa',
-    kind: 'Poem',
-    detail: '',
-    publisher: 'DS Magazine',
-    to: '/poems'
-  }
-  // TODO: add anthologies and journal contributions here
 ];
 
 // Awards and certificates. `image` is optional (shown full size on click).

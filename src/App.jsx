@@ -13,10 +13,10 @@ import FaqPage from './pages/FaqPage'
 import BuyNowRedirect from './pages/BuyNowRedirect'
 import PoemsPage from './pages/PoemsPage'
 import InterviewsPage from './pages/InterviewsPage'
-import PublicationsPage from './pages/PublicationsPage'
 import AwardsPage from './pages/AwardsPage'
 import ReviewsPage from './pages/ReviewsPage'
 import GalleryPage from './pages/GalleryPage'
+import PrintDesignsPage from './pages/PrintDesignsPage'
 import GlobalFootprintPage from './pages/GlobalFootprintPage'
 import SupportPage from './pages/SupportPage'
 import CartDrawer from './components/CartDrawer'
@@ -81,10 +81,10 @@ function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/poems" element={<PoemsPage />} />
           <Route path="/interviews" element={<InterviewsPage />} />
-          <Route path="/publications" element={<PublicationsPage />} />
           <Route path="/awards" element={<AwardsPage />} />
           <Route path="/reviews" element={<ReviewsPage />} />
           <Route path="/gallery" element={<GalleryPage />} />
+          <Route path="/portfolio" element={<PrintDesignsPage />} />
           <Route path="/global-footprint" element={<GlobalFootprintPage />} />
           <Route path="/faq" element={<FaqPage />} />
           <Route path="/contact" element={<ContactPage />} />

@@ -4,13 +4,8 @@ export const NAV_LEFT = [
   { to: '/', label: 'Home', end: true },
   { to: '/about', label: 'About' },
   { to: '/books', label: 'Books' },
-  {
-    label: 'Writings',
-    items: [
-      { to: '/poems', label: 'Published Poems' },
-      { to: '/publications', label: 'Literary Publications' }
-    ]
-  }
+  { to: '/poems', label: 'Poems' },
+  { to: '/portfolio', label: 'Portfolio' }
 ];
 
 export const NAV_RIGHT = [

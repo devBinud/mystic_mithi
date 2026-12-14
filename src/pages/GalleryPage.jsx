@@ -2,9 +2,12 @@ import { Link } from 'react-router-dom';
 import { FaArrowRight } from 'react-icons/fa6';
 import PageHeader, { EmptyNote } from '../components/PageHeader';
 import PhotoSections from '../components/PhotoSections';
-import { galleryGroups } from '../data/photos';
+import { galleryGroups, bookPhotoGroups } from '../data/photos';
 
-const hasPhotos = galleryGroups.some((g) => g.photos.length > 0);
+// Three headings, in the client's order: Author Photos, Book Photos, then
+// Book Cover Art & Book Photography (the cover paintings and book photographs, with their credits).
+const groups = [...galleryGroups, ...bookPhotoGroups];
+const hasPhotos = groups.some((g) => g.photos.length > 0 || g.coverArt?.photos.length > 0);
 
 export default function GalleryPage() {
   return (
@@ -15,7 +18,7 @@ export default function GalleryPage() {
         </PageHeader>
 
         {hasPhotos ? (
-          <PhotoSections groups={galleryGroups} />
+          <PhotoSections groups={groups} />
         ) : (
           <EmptyNote>Photos will be added here soon.</EmptyNote>
         )}

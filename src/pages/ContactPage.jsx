@@ -3,6 +3,8 @@ import { FaWhatsapp, FaInstagram, FaFacebookF, FaEnvelope, FaPaperPlane, FaCheck
 import authorPhoto from '../assets/contact-author.webp';
 import authorPhotoSm from '../assets/contact-author-sm.webp';
 import ConnectQR from '../components/ConnectQR';
+import YourQuoteIcon from '../components/YourQuoteIcon';
+import { AUTHOR_LINKS } from '../data/portfolio';
 
 const EMPTY_FORM = {
   name: '',
@@ -137,6 +139,13 @@ export default function ContactPage() {
                 <span>
                   <strong>Facebook</strong>
                   <small>Connect with the reader community</small>
+                </span>
+              </a>
+              <a href={AUTHOR_LINKS.yourquote} target="_blank" rel="noopener noreferrer">
+                <span className="mm-contact-icon is-yourquote"><YourQuoteIcon size={40} /></span>
+                <span>
+                  <strong>YourQuote</strong>
+                  <small>Quotes and short poems</small>
                 </span>
               </a>
               <a href="mailto:mystic.mithi25@gmail.com">

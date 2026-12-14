@@ -7548,7 +7548,7 @@ main,
 }
 
 /* ==========================================================================
-   PORTFOLIO SECTION PAGES (poems, interviews, publications, awards, reviews, gallery)
+   PORTFOLIO SECTION PAGES (poems, interviews, awards, reviews, gallery)
    ========================================================================== */
 .mm-section-page {
   padding: 3rem 0 6rem;
@@ -7812,96 +7812,6 @@ main,
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-}
-
-/* ---------- Literary publications ---------- */
-.mm-pub-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.mm-pub {
-  display: grid;
-  grid-template-columns: 90px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 1.75rem 0;
-  background: linear-gradient(90deg, transparent, var(--border-gold) 15%, var(--border-gold) 85%, transparent) bottom / 100% 1px no-repeat;
-}
-
-.mm-pub-year {
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--rose-gold);
-}
-
-.mm-pub-body h2 {
-  margin: 0.35rem 0 0.3rem;
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
-  line-height: 1.3;
-}
-
-.mm-pub-body h2 a {
-  color: var(--text-heading);
-  text-decoration: none;
-}
-
-.mm-pub-body h2 a:hover {
-  color: var(--primary);
-}
-
-.mm-pub-body p {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-
-.mm-pub-arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--accent-light);
-  color: var(--primary);
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.mm-pub-arrow:hover {
-  background: var(--primary);
-  color: #FFFFFF;
-}
-
-.mm-pub-elsewhere {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0.85rem;
-  margin-top: 3rem;
-  font-size: 0.88rem;
-  color: var(--text-muted);
-}
-
-.mm-pub-elsewhere a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.55rem 1.15rem;
-  border-radius: 999px;
-  background: var(--bg-secondary);
-  font-weight: 700;
-  color: var(--text-heading);
-  text-decoration: none;
-}
-
-.mm-pub-elsewhere a:hover {
-  background: var(--accent-light);
-  color: var(--primary);
 }
 
 /* ---------- Awards ---------- */
@@ -9729,7 +9639,7 @@ main,
 }
 
 /* ==========================================================================
-   PORTFOLIO SECTION PAGES (poems, interviews, publications, awards, reviews, gallery)
+   PORTFOLIO SECTION PAGES (poems, interviews, awards, reviews, gallery)
    ========================================================================== */
 .mm-section-page {
   padding: 3rem 0 6rem;
@@ -9993,96 +9903,6 @@ main,
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-}
-
-/* ---------- Literary publications ---------- */
-.mm-pub-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.mm-pub {
-  display: grid;
-  grid-template-columns: 90px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 1.75rem 0;
-  background: linear-gradient(90deg, transparent, var(--border-gold) 15%, var(--border-gold) 85%, transparent) bottom / 100% 1px no-repeat;
-}
-
-.mm-pub-year {
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--rose-gold);
-}
-
-.mm-pub-body h2 {
-  margin: 0.35rem 0 0.3rem;
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
-  line-height: 1.3;
-}
-
-.mm-pub-body h2 a {
-  color: var(--text-heading);
-  text-decoration: none;
-}
-
-.mm-pub-body h2 a:hover {
-  color: var(--primary);
-}
-
-.mm-pub-body p {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-
-.mm-pub-arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--accent-light);
-  color: var(--primary);
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.mm-pub-arrow:hover {
-  background: var(--primary);
-  color: #FFFFFF;
-}
-
-.mm-pub-elsewhere {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0.85rem;
-  margin-top: 3rem;
-  font-size: 0.88rem;
-  color: var(--text-muted);
-}
-
-.mm-pub-elsewhere a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.55rem 1.15rem;
-  border-radius: 999px;
-  background: var(--bg-secondary);
-  font-weight: 700;
-  color: var(--text-heading);
-  text-decoration: none;
-}
-
-.mm-pub-elsewhere a:hover {
-  background: var(--accent-light);
-  color: var(--primary);
 }
 
 /* ---------- Awards ---------- */
@@ -10372,7 +10192,6 @@ main,
     font-size: 2rem !important;
   }
 
-  .mm-pub-body h2,
   .mm-award h2 {
     font-size: 1.2rem !important;
   }
@@ -10383,15 +10202,6 @@ main,
 }
 
 @media (max-width: 560px) {
-  .mm-pub {
-    grid-template-columns: 52px minmax(0, 1fr) auto;
-    gap: 1rem;
-  }
-
-  .mm-pub-year {
-    font-size: 1.15rem;
-  }
-
   .mm-poem {
     padding: 2.5rem 1.5rem;
   }
@@ -10945,10 +10755,11 @@ main,
   color: var(--text-body);
 }
 
+/* No gold bar on the left (client, 2026-12-12); the quote lines up with the text above */
 .mm-about-signature {
   margin: 1.75rem 0 2rem;
-  padding-left: 1.25rem;
-  box-shadow: inset 2px 0 0 var(--rose-gold);
+  padding-left: 0;
+  box-shadow: none;
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.3rem;
@@ -12224,19 +12035,19 @@ main,
   }
 }
 
-/* About: visiting cards, three across; full width one by one on phones. Not interactive. */
-.mm-about-cards {
-  margin: 0 0 5.5rem;
+/* Portfolio page: visiting cards, three across; full width one by one on phones. Not interactive. */
+.mm-print-section {
+  margin: 0 0 4.5rem;
 }
 
-.mm-about-cards-grid {
+.mm-print-cards-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
   align-items: start;
 }
 
-.mm-about-cards-grid img {
+.mm-print-cards-grid img {
   display: block;
   width: 100%;
   height: auto;
@@ -12249,7 +12060,11 @@ main,
 }
 
 @media (max-width: 760px) {
-  .mm-about-cards-grid {
+  .mm-print-section {
+    margin-bottom: 3rem;
+  }
+
+  .mm-print-cards-grid {
     grid-template-columns: 1fr;
     gap: 1.25rem;
   }
@@ -13424,7 +13239,6 @@ button.mm-text-link {
 /* Dates and small labels: a deep amber instead of pale gold */
 .mm-award-year,
 .mm-poem-meta,
-.mm-pub-year,
 .mm-drawer-group-label {
   color: #A3520C;
 }
@@ -13670,19 +13484,11 @@ small {
 }
 
 /* =====================================================================
-   About: Portfolio & Print Designs. Visiting cards (the client's files,
+   Portfolio page (/portfolio): Print Designs. Visiting cards (the client's files,
    as supplied) then the flyers in one row, each as wide as its shape
    needs so all share one height. Flyers open full size on click; there
    is no colour veil or badge over any image.
    ===================================================================== */
-.mm-about-cards .mm-section-script {
-  margin-bottom: 2.25rem;
-}
-
-.mm-print-sub {
-  margin-top: 3.5rem;
-}
-
 .mm-print-flyers {
   --gap: 1.25rem;
   display: flex;
@@ -13724,10 +13530,6 @@ small {
   .mm-print-flyer {
     flex: none;
     width: calc((100% - var(--gap)) / 2);
-  }
-
-  .mm-print-sub {
-    margin-top: 2.5rem;
   }
 }
 
@@ -14361,7 +14163,7 @@ small {
    Social icons in their real brand colours (Dec 2026; the client asked
    for the exact colours). The same rounded squares in the footer and,
    smaller, at the right of the top bar, in the same order: WhatsApp,
-   Instagram, Facebook, Email. Hover only deepens the colour: buttons
+   Instagram, Facebook, YourQuote, Email. Hover only deepens the colour: buttons
    never move.
    ===================================================================== */
 :root {
@@ -14373,6 +14175,9 @@ small {
   --brand-facebook-dark: #0F63D1;
   --brand-email: #F0A030;
   --brand-email-dark: #D98A1C;
+  /* YourQuote: its own round logo image, set on white like the app icon */
+  --brand-yourquote: #FFFFFF;
+  --brand-yourquote-dark: #FFF1DC;
 }
 
 .mm-footer .mm-footer-social,
@@ -14411,6 +14216,57 @@ small {
 .mm-footer .mm-footer-social a:hover,
 .mm-topbar-social a:hover {
   color: #FFFFFF;
+}
+
+.mm-footer .mm-footer-social a.is-yourquote,
+.mm-topbar-social a.is-yourquote { background: var(--brand-yourquote); }
+.mm-footer .mm-footer-social a.is-yourquote:hover,
+.mm-topbar-social a.is-yourquote:hover { background: var(--brand-yourquote-dark); }
+
+/* YourQuote logo image (src/assets/social/yourquote.png). In the footer
+   and top bar squares it sits on white, like the app icon. In the round
+   slots (mobile drawer, About, Contact, Home "Get in touch") the logo is
+   itself the circle, so it fills the slot and the slot's tint is dropped. */
+.yq-logo {
+  display: block;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.mm-footer .mm-footer-social a.is-yourquote .yq-logo { width: 34px; height: 34px; }
+.mm-topbar-social a.is-yourquote .yq-logo { width: 18px; height: 18px; }
+
+.mm-drawer-social a.is-yourquote,
+.mm-about-socials a.is-yourquote,
+.mm-contact-icon.is-yourquote,
+.insp-letter-icon.is-yourquote {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.mm-drawer-social a.is-yourquote:hover,
+.mm-about-socials a.is-yourquote:hover {
+  background: transparent;
+  box-shadow: 0 0 0 3px rgba(247, 147, 30, 0.35);
+}
+
+.mm-drawer-social a.is-yourquote .yq-logo,
+.mm-about-socials a.is-yourquote .yq-logo,
+.mm-contact-icon.is-yourquote .yq-logo,
+.insp-letter-icon.is-yourquote .yq-logo {
+  width: 100%;
+  height: 100%;
+}
+
+/* The About socials sit inside .mm-about-portrait, whose photo rule
+   (".mm-about-portrait img") would give the logo a shadow, corners and crop */
+.mm-about-portrait .mm-about-socials .yq-logo {
+  aspect-ratio: auto;
+  border-radius: 50%;
+  box-shadow: none;
+  object-fit: contain;
 }
 
 .mm-footer .mm-footer-social a:focus-visible,
@@ -14679,5 +14535,342 @@ small {
 @media (max-width: 339px) {
   .mm-connect-grid {
     grid-template-columns: minmax(0, 260px);
+  }
+}
+
+/* =====================================================================
+   Mobile menu, Dec 2026, styled like the home page's Caravan to the
+   Cosmos section (the client's reference): a white header like the
+   navbar, the section's warm cream wash with a butter glow and a lavender
+   glow, and its type. Main links and the WRITINGS / PRESS headings in the
+   magenta Marcellus capitals of the book titles; the links under each
+   heading in the plum Lato bold of the blurbs. No blue, no outlines, no
+   text shadows; buttons never move.
+   ===================================================================== */
+.mobile-nav-drawer {
+  --drawer-magenta: #C20E74;
+  --drawer-berry: #B3125F;
+  --drawer-plum: #5A1F63;
+  background-color: #FFFCF4;
+  background-image:
+    radial-gradient(at 88% 12%, rgba(255, 241, 181, 0.85), rgba(255, 241, 181, 0) 55%),
+    radial-gradient(at 8% 92%, rgba(196, 160, 220, 0.38), rgba(196, 160, 220, 0) 55%);
+}
+
+.mobile-nav-drawer .drawer-header {
+  border-bottom: 0;
+  background: #FFFFFF;
+  box-shadow: 0 8px 22px -16px rgba(90, 31, 99, 0.45);
+}
+
+.mobile-nav-drawer .mm-logo-drawer {
+  color: var(--drawer-magenta);
+  text-shadow: none;
+}
+
+.mobile-nav-drawer .drawer-close-btn {
+  background: #FBE6F0;
+  color: var(--drawer-magenta);
+}
+
+.mobile-nav-drawer .drawer-close-btn:hover {
+  background: #F6D3E4;
+  color: var(--drawer-magenta);
+}
+
+/* Left aligned, in line with the name at the top */
+.mobile-nav-drawer .drawer-body {
+  text-align: left;
+}
+
+.mobile-nav-drawer .drawer-links-list {
+  align-items: stretch;
+}
+
+/* Main links: the book-title capitals */
+.mobile-nav-drawer .drawer-link {
+  padding: 0.55rem 0;
+  font-family: var(--font-name);
+  font-weight: 400;
+  font-synthesis: none;
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  -webkit-text-stroke: 0.02em currentColor;
+  color: var(--drawer-magenta);
+  text-shadow: none;
+}
+
+/* WRITINGS / PRESS: the same capitals, smaller and deeper, as headings */
+.mobile-nav-drawer .mm-drawer-group {
+  margin: 0.5rem 0;
+}
+
+.mobile-nav-drawer .mm-drawer-group-label {
+  align-self: flex-start;
+  margin: 0.35rem 0 0.2rem;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-family: var(--font-name);
+  font-weight: 400;
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  -webkit-text-stroke: 0.02em currentColor;
+  color: var(--drawer-berry);
+}
+
+/* Links under a heading: the plum Lato bold of the blurbs, one step in */
+.mobile-nav-drawer .mm-drawer-group .drawer-link {
+  padding: 0.4rem 0 0.4rem 1.1rem;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  -webkit-text-stroke: 0;
+  color: var(--drawer-plum);
+}
+
+/* Hover and the current page: berry, underlined */
+.mobile-nav-drawer .drawer-link:hover,
+.mobile-nav-drawer .mm-drawer-group .drawer-link:hover {
+  color: var(--drawer-berry);
+}
+
+.mobile-nav-drawer .drawer-link.active,
+.mobile-nav-drawer .mm-drawer-group .drawer-link.active {
+  color: var(--drawer-berry);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+
+/* WRITINGS / PRESS in the blue of the Finding Cinderella title lettering
+   (the client's pick, 2026-12-12): cyan at the top of each letter to deep
+   blue at the base, as on the cover, a shade deeper so it reads on cream. */
+.mobile-nav-drawer .mm-drawer-group-label {
+  color: #1673BD;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .mobile-nav-drawer .mm-drawer-group-label span {
+    background: linear-gradient(180deg, #0FA3DD 0%, #1673BD 55%, #1B5AA8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 0.02em #1673BD;
+  }
+}
+
+/* Cart and menu buttons on tablets and phones (Dec 2026). The cart button
+   was "position: static" here, so its count badge anchored to the header's
+   right edge and sat on top of the menu icon: the menu looked like the
+   cart, and a tap near the menu's corner hit the wrong button. The badge
+   now sits on the bag. */
+@media (max-width: 1080px) {
+  .mm-cart-btn {
+    position: relative;
+  }
+
+  .mm-cart-badge {
+    top: 0;
+    right: -4px;
+  }
+}
+
+/* Mobile menu v2 (2026-12-12, the client's picks):
+   - the panel slides in from the left and, once open, covers the full
+     width (the client's follow-up); the tint shows while it slides;
+   - every link in the Finding Cinderella title blue on the cream;
+   - no Shop Books button or social icons in the menu any more. */
+.mobile-nav-drawer,
+.mobile-nav-drawer.open {
+  left: 0;
+  right: auto;
+  width: 100%;
+  opacity: 1;
+  box-shadow: none;
+}
+
+.mobile-nav-drawer {
+  transform: translateX(-100%);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s linear 0.4s;
+}
+
+.mobile-nav-drawer.open {
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s linear 0s;
+}
+
+/* The tint beside the panel (an earlier rule hid it with !important) */
+.mobile-drawer-overlay {
+  display: block !important;
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+  background: rgba(78, 34, 96, 0.32);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  z-index: 2990;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+
+.mobile-drawer-overlay.open {
+  display: block !important;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s ease, visibility 0s linear 0s;
+}
+
+@media (max-width: 360px) {
+  .mobile-nav-drawer .mm-logo-drawer {
+    font-size: 1.1rem;
+  }
+
+  .mobile-nav-drawer .drawer-header {
+    padding: 0 1.1rem;
+  }
+
+  .mobile-nav-drawer .drawer-body {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
+}
+
+/* All links in Cinderella blue: main links a mid blue, links under
+   WRITINGS / PRESS a shade deeper; hover and the current page deepest,
+   with the underline */
+.mobile-nav-drawer {
+  --cinderella-blue: #1673BD;
+  --cinderella-blue-deep: #1B5AA8;
+  --cinderella-blue-ink: #0F4A8F;
+}
+
+.mobile-nav-drawer .drawer-link {
+  color: var(--cinderella-blue);
+}
+
+.mobile-nav-drawer .mm-drawer-group .drawer-link {
+  color: var(--cinderella-blue-deep);
+}
+
+.mobile-nav-drawer .drawer-link:hover,
+.mobile-nav-drawer .drawer-link.active,
+.mobile-nav-drawer .mm-drawer-group .drawer-link:hover,
+.mobile-nav-drawer .mm-drawer-group .drawer-link.active {
+  color: var(--cinderella-blue-ink);
+}
+
+/* Mobile menu, heavier Marcellus (client, 2026-12-12: "more bolder"). The
+   face has a single weight, so the outline stroke does the thickening:
+   double the site's 0.02em on the name, main links and WRITINGS / PRESS. */
+.mobile-nav-drawer .mm-logo-drawer,
+.mobile-nav-drawer .drawer-link {
+  -webkit-text-stroke: 0.045em currentColor;
+}
+
+.mobile-nav-drawer .mm-drawer-group-label {
+  -webkit-text-stroke: 0.045em #1673BD;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .mobile-nav-drawer .mm-drawer-group-label span {
+    -webkit-text-stroke: 0.045em #1673BD;
+  }
+}
+
+/* Bolder name and book titles (client, 2026-12-14). Same heavier outline as
+   the mobile menu: the header and footer name and the book titles on the
+   home page. Marcellus has one weight, so the stroke does the thickening. */
+.mm-navbar .mm-logo-script,
+.mm-footer .mm-logo-script,
+.mm-book-title {
+  -webkit-text-stroke: 0.045em currentColor;
+}
+
+/* Book titles: the second half ("COSMOS", "MEETS A STARFISH") in the sea
+   green the titles had before (client, 2026-12-14). Same capitals and
+   stroke as the magenta half; 6:1 on the cream and sky washes. */
+.mm-book-title .mm-book-title-green {
+  color: #0B6B5D;
+}
+
+/* =====================================================================
+   The name (header, mobile menu, footer) in Cinzel Decorative bold, the
+   real face closest to the "Lora Display" sample the client picked
+   (swash M, A and R), and larger (client, 2026-12-14). It has a true bold,
+   so no outline stroke. Book titles and the hero name stay in Marcellus.
+   ===================================================================== */
+.mm-logo-script,
+.mm-navbar .mm-logo-script,
+.mm-footer .mm-logo-script,
+.mobile-nav-drawer .mm-logo-drawer {
+  font-family: 'Cinzel Decorative', var(--font-name);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  -webkit-text-stroke: 0;
+}
+
+.mm-navbar .mm-logo-script {
+  font-size: 2.05rem;
+}
+
+.mm-footer .mm-logo-script {
+  font-size: 2.2rem;
+}
+
+.mobile-nav-drawer .mm-logo-drawer {
+  font-size: 1.4rem;
+}
+
+/* Laptops: the nav links sit close beside the name */
+@media (max-width: 1400px) {
+  .mm-navbar .mm-logo-script {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 1240px) {
+  .mm-navbar .mm-logo-script {
+    font-size: 1.55rem;
+  }
+}
+
+/* Phones: as large as fits beside the cart and menu buttons */
+@media (max-width: 1080px) {
+  .mm-navbar .mm-logo-script {
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .mm-navbar .mm-logo-script {
+    font-size: 1.5rem;
+  }
+
+  .mm-footer .mm-logo-script {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 370px) {
+  .mm-navbar .mm-logo-script,
+  .mobile-nav-drawer .mm-logo-drawer {
+    font-size: 1.3rem;
   }
 }

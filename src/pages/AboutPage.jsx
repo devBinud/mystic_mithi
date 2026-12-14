@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import SupportBand from '../components/SupportBand';
 import { FaArrowRight, FaInstagram, FaWhatsapp, FaFacebookF, FaCheck, FaEarthAmericas } from 'react-icons/fa6';
@@ -19,37 +18,9 @@ import {
   AUTHOR_STATEMENT,
   LCCNS
 } from '../data/author';
-import { libraryFootprint, libraryCount } from '../data/portfolio';
+import { libraryFootprint, libraryCount, AUTHOR_LINKS } from '../data/portfolio';
+import YourQuoteIcon from '../components/YourQuoteIcon';
 import { aboutPhotos } from '../data/photos';
-import { FLYERS } from '../data/photos';
-import Lightbox from '../components/Lightbox';
-import cardProfile from '../assets/visiting_card/vcard1.jpg';
-import cardMysticMithi from '../assets/visiting_card/vcard2.jpg';
-import cardLiterary from '../assets/visiting_card/vcard3.jpg';
-
-// The client's own card files, served exactly as supplied: no conversion, no overlay.
-// Two of them are CMYK with an embedded profile, which browsers colour-manage correctly;
-// converting them would shift the colours.
-const VISITING_CARDS = [
-  {
-    src: cardProfile,
-    width: 900,
-    height: 600,
-    alt: 'Visiting card of Madhushree Das: enchanter, poet, author and empath, pen name _Inkling Ink, poetic name Mystic Mithi, with her email, Instagram and telephone'
-  },
-  {
-    src: cardMysticMithi,
-    width: 1280,
-    height: 853,
-    alt: 'Visiting card of Mystic Mithi, poet, author, alchemist and wordsmith, with her two books, QR codes to buy them, her quote and contact details'
-  },
-  {
-    src: cardLiterary,
-    width: 900,
-    height: 604,
-    alt: 'Card listing her literary creations, When the Mystic Meets a Starfish and Caravan to the Cosmos, both available on Amazon'
-  }
-];
 
 const PROFILE = [
   ['Name', AUTHOR.name],
@@ -72,12 +43,12 @@ const HIGHLIGHT_LIBRARIES = [
 const SOCIALS = [
   { href: 'https://www.instagram.com/mystic_mithi25', label: 'Instagram', Icon: FaInstagram },
   { href: 'https://www.facebook.com/mysticmithi', label: 'Facebook', Icon: FaFacebookF },
+  { href: AUTHOR_LINKS.yourquote, label: 'YourQuote', Icon: YourQuoteIcon, className: 'is-yourquote' },
   { href: 'https://wa.me/917002974378', label: 'WhatsApp', Icon: FaWhatsapp }
 ];
 
 export default function AboutPage() {
   const books = getBooks();
-  const [openFlyer, setOpenFlyer] = useState(-1);
 
   return (
     <div className="insp-page-wrapper mm-about-page">
@@ -99,8 +70,8 @@ export default function AboutPage() {
               <strong>{AUTHOR.name}</strong>
               <span>{AUTHOR.roles}</span>
               <div className="mm-about-socials">
-                {SOCIALS.map(({ href, label, Icon }) => (
-                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
+                {SOCIALS.map(({ href, label, Icon, className }) => (
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className={className}>
                     <Icon size={16} />
                   </a>
                 ))}
@@ -153,54 +124,7 @@ export default function AboutPage() {
             More photographs in the gallery <FaArrowRight size={11} />
           </Link>
         </div>
-
-        {/* Portfolio & Print Designs: visiting cards (shown as-is, not clickable) and flyers (open full size) */}
-        <section className="mm-about-cards" aria-labelledby="mm-print-title">
-          <h2 id="mm-print-title" className="mm-script mm-section-script">Portfolio &amp; Print Designs</h2>
-
-          <div className="mm-divider"><span>Visiting Cards</span></div>
-          <div className="mm-about-cards-grid">
-            {VISITING_CARDS.map((card) => (
-              <img
-                key={card.src}
-                src={card.src}
-                alt={card.alt}
-                width={card.width}
-                height={card.height}
-                loading="lazy"
-                decoding="async"
-                draggable={false}
-                onContextMenu={(e) => e.preventDefault()}
-              />
-            ))}
-          </div>
-
-          <div className="mm-divider mm-print-sub"><span>Flyers</span></div>
-          <div className="mm-print-flyers">
-            {FLYERS.map((flyer, i) => (
-              <button
-                key={flyer.id}
-                type="button"
-                className="mm-print-flyer"
-                style={{ '--ar': flyer.width / flyer.height }}
-                onClick={() => setOpenFlyer(i)}
-                aria-label={`View larger: ${flyer.alt}`}
-              >
-                <img
-                  src={flyer.thumb}
-                  alt={flyer.alt}
-                  width={flyer.width}
-                  height={flyer.height}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </button>
-            ))}
-          </div>
-        </section>
       </div>
-
-      <Lightbox photos={FLYERS} index={openFlyer} onChange={setOpenFlyer} />
 
       {/* Literary philosophy */}
       <section className="mm-about-band">

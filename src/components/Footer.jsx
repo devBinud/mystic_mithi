@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import { FaWhatsapp, FaInstagram, FaFacebookF, FaEnvelope } from 'react-icons/fa6'
+import YourQuoteIcon from './YourQuoteIcon'
+import { AUTHOR_LINKS } from '../data/portfolio'
 
 export default function Footer() {
   return (
@@ -12,12 +14,12 @@ export default function Footer() {
             <li><Link to="/about">About</Link></li>
             <li><Link to="/books">Books</Link></li>
             <li><Link to="/poems">Published Poems</Link></li>
-            <li><Link to="/publications">Publications</Link></li>
             <li><Link to="/interviews">Interviews</Link></li>
             <li><Link to="/global-footprint">Global Footprint</Link></li>
             <li><Link to="/awards">Awards</Link></li>
             <li><Link to="/reviews">Reviews</Link></li>
             <li><Link to="/gallery">Gallery</Link></li>
+            <li><Link to="/portfolio">Portfolio &amp; Print Designs</Link></li>
             <li><Link to="/faq">FAQ</Link></li>
             <li><Link to="/contact">Contact</Link></li>
             <li><Link to="/support">Support the Author</Link></li>
@@ -32,6 +34,9 @@ export default function Footer() {
             </a>
             <a href="https://www.facebook.com/mysticmithi" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook" className="is-facebook">
               <FaFacebookF size={18} />
+            </a>
+            <a href={AUTHOR_LINKS.yourquote} target="_blank" rel="noopener noreferrer" title="YourQuote" aria-label="YourQuote" className="is-yourquote">
+              <YourQuoteIcon size={34} />
             </a>
             <a href="mailto:mystic.mithi25@gmail.com" title="Email the Author" aria-label="Email the Author" className="is-email">
               <FaEnvelope size={18} />
