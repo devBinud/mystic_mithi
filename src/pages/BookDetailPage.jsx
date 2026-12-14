@@ -1,10 +1,11 @@
 import { useState, useMemo } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { FaStar, FaArrowLeft, FaTruck, FaShieldHalved, FaAmazon, FaGoodreadsG, FaGoogle, FaBook } from 'react-icons/fa6';
-import { getBookById, getBookPrice } from '../admin/adminStore';
+import { getBookById, getBookPrice, bookTags } from '../admin/adminStore';
 import { bookLinks } from '../data/portfolio';
 import { bookPhotos } from '../data/photos';
 import Lightbox from '../components/Lightbox';
+import BookTitle from '../components/BookTitle';
 import { useCart } from '../cart/useCart';
 import { BOOK_FORMATS } from '../cart/cartContext';
 
@@ -56,14 +57,26 @@ export default function BookDetailPage() {
           {/* Left Column: Cover & Quick Buy */}
           <div>
             <div className={`mm-detail-cover${shown.id === 'front' ? '' : ' is-photo'}`}>
-              <button
-                type="button"
-                className="mm-detail-zoom"
-                onClick={() => setZoom(views.indexOf(shown))}
-                aria-label={`View larger: ${shown.alt}`}
-              >
-                <img src={shown.src} alt={shown.alt} className="mm-cover-img" />
-              </button>
+              <div className="mm-detail-cover-stack">
+                <button
+                  type="button"
+                  className="mm-detail-zoom"
+                  onClick={() => setZoom(views.indexOf(shown))}
+                  aria-label={`View larger: ${shown.alt}`}
+                >
+                  <img src={shown.src} alt={shown.alt} className="mm-cover-img" />
+                </button>
+
+                {/* Under the cover and in line with its left edge, as on sudhamurty.in */}
+                <p className="mm-book-tags">
+                  {bookTags(book).map((tag, i) => (
+                    <span key={tag}>
+                      {i > 0 && <span className="mm-book-tags-sep" aria-hidden="true">|</span>}
+                      {tag}
+                    </span>
+                  ))}
+                </p>
+              </div>
             </div>
 
             {views.length > 1 && (
@@ -86,22 +99,21 @@ export default function BookDetailPage() {
 
             {/* Guarantees Box */}
             <div className="mm-book-guarantees">
-              <div style={{ background: '#FFFFFF', padding: '1rem', borderRadius: '6px', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+              <div className="mm-book-guarantee">
                 <FaTruck size={18} color="var(--primary)" />
-                <span style={{ fontSize: '0.78rem', color: 'var(--text-body)', fontWeight: 600 }}>Fast Doorstep Delivery</span>
+                <span className="mm-book-guarantee-text">Fast Doorstep Delivery</span>
               </div>
-              <div style={{ background: '#FFFFFF', padding: '1rem', borderRadius: '6px', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+              <div className="mm-book-guarantee">
                 <FaShieldHalved size={18} color="var(--primary)" />
-                <span style={{ fontSize: '0.78rem', color: 'var(--text-body)', fontWeight: 600 }}>Signed Copy Available</span>
+                <span className="mm-book-guarantee-text">Signed Copy Available</span>
               </div>
             </div>
           </div>
 
           {/* Right Column: Book Details */}
           <div>
-            <span className="insp-eyebrow">{book.genre}</span>
             <h1 style={{ fontFamily: 'var(--font-name)', fontSize: 'clamp(2.2rem, 3.8vw, 3.2rem)', fontWeight: 400, WebkitTextStroke: '0.02em currentColor', color: 'var(--primary)', margin: '0 0 0.5rem 0', textTransform: 'uppercase', lineHeight: 1.15 }}>
-              {book.title}
+              <BookTitle book={book} />
             </h1>
             <p className="mm-book-subtitle" style={{ fontSize: '1.1rem', fontStyle: 'italic', margin: '0 0 1.25rem 0' }}>
               {book.subtitle}
@@ -158,7 +170,7 @@ export default function BookDetailPage() {
                       borderRadius: '6px',
                       border: '1px solid',
                       borderColor: selectedFormat === fmt ? 'var(--primary)' : 'var(--border-ui)',
-                      background: selectedFormat === fmt ? '#FFFFFF' : 'var(--bg-main)',
+                      background: selectedFormat === fmt ? '#FCEFCB' : 'var(--butter-cream)',
                       color: selectedFormat === fmt ? 'var(--primary)' : 'var(--text-heading)',
                       fontWeight: 700,
                       fontSize: '0.85rem',
@@ -223,7 +235,7 @@ export default function BookDetailPage() {
             </div>
 
             {/* Book Specifications */}
-            <div style={{ background: '#FFFFFF', padding: '1.75rem', borderRadius: '8px', marginBottom: '2.5rem' }}>
+            <div>
               <h4 style={{ fontFamily: 'var(--font-name)', fontSize: '1.15rem', fontWeight: 400, color: 'var(--primary)', margin: '0 0 1rem 0', textTransform: 'uppercase' }}>
                 Publication Details
               </h4>

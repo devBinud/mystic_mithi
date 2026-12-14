@@ -5,7 +5,7 @@ import caravanImg from '../assets/photos/caravan-front.webp';
 const BOOKS_STORAGE_KEY = 'mystic_author_books';
 const BOOKS_VERSION_KEY = 'mystic_author_books_version';
 // Bump this whenever INITIAL_BOOKS changes so browsers drop their cached copy.
-const BOOKS_VERSION = '6';
+const BOOKS_VERSION = '8';
 const ORDERS_STORAGE_KEY = 'mystic_author_orders';
 const AUTH_STORAGE_KEY = 'mystic_author_auth';
 
@@ -16,8 +16,10 @@ export const INITIAL_BOOKS = [
   {
     id: 'when-the-mystic-meets-a-starfish',
     title: 'When the Mystic Meets a Starfish',
+    titleAccent: 'Meets a Starfish', // shown in sea green, as on the home page
     subtitle: 'Poems of mystical love, life and inspiration',
     genre: 'Poetry',
+    form: 'Free Verse',
     author: '_Inkling Ink',
     price: 299,
     signedPrice: 400,
@@ -45,8 +47,10 @@ I only wanted to convey and share "The Deepness" with readers. I encourage every
   {
     id: 'caravan-to-the-cosmos',
     title: 'Caravan to the Cosmos',
+    titleAccent: 'Cosmos', // shown in sea green, as on the home page
     subtitle: 'Melodic poems on the philosophy and harmony of the cosmos',
     genre: 'Poetry',
+    form: 'Free Verse',
     author: 'Madhushree Das',
     price: 399,
     signedPrice: 499,
@@ -72,6 +76,11 @@ The stems of the literary compositions in this collection are resplendently engr
 ];
 
 // Initialize books in localStorage
+// "Poetry | Free Verse | English": genre, form and language, shown under each cover
+export function bookTags(book) {
+  return [book.genre, book.form, book.language].filter(Boolean);
+}
+
 export function getBooks() {
   try {
     const raw = localStorage.getItem(BOOKS_STORAGE_KEY);

@@ -11,7 +11,7 @@ const hasPhotos = groups.some((g) => g.photos.length > 0 || g.coverArt?.photos.l
 
 export default function GalleryPage() {
   return (
-    <div className="insp-page-wrapper mm-section-page">
+    <div className="insp-page-wrapper mm-section-page mm-sky-page">
       <div className="insp-container">
         <PageHeader eyebrow="THROUGH THE LENS" title="Gallery.">
           A glimpse into my journey with words.

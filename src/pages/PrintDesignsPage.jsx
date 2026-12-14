@@ -37,7 +37,7 @@ export default function PrintDesignsPage() {
   const [openFlyer, setOpenFlyer] = useState(-1);
 
   return (
-    <div className="insp-page-wrapper mm-section-page">
+    <div className="insp-page-wrapper mm-section-page mm-sky-page">
       <div className="insp-container">
         <PageHeader eyebrow="CARDS & FLYERS" title="Portfolio & Print Designs.">
           Visiting cards and flyers made for her books and poems.

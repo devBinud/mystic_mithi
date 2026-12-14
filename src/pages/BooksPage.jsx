@@ -41,7 +41,7 @@ export default function BooksPage() {
                 borderRadius: '30px',
                 border: '1px solid',
                 borderColor: selectedGenre === genre ? 'var(--primary)' : 'var(--border-ui)',
-                background: selectedGenre === genre ? 'var(--primary)' : '#FFFFFF',
+                background: selectedGenre === genre ? 'var(--primary)' : 'var(--butter-cream)',
                 color: selectedGenre === genre ? '#FFFFFF' : 'var(--text-heading)',
                 fontSize: '0.82rem',
                 fontWeight: 700,

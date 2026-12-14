@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useCart } from '../cart/useCart';
+import BookTitle from './BookTitle';
 
 // Shared book card used on the home page and the /books page.
 export default function BookCard({ book }) {
@@ -13,7 +14,7 @@ export default function BookCard({ book }) {
 
       <div className="insp-product-body">
         <h3 className="insp-product-title">
-          <Link to={`/books/${book.id}`}>{book.title}</Link>
+          <Link to={`/books/${book.id}`}><BookTitle book={book} /></Link>
         </h3>
         <p className="insp-product-subtitle">{book.subtitle}</p>
 

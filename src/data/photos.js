@@ -257,7 +257,6 @@ export const bookPhotos = {
   'when-the-mystic-meets-a-starfish': [
     { id: 'starfish-back', src: covers.starfishBack, thumb: covers.starfishBack, alt: `Back cover of ${STARFISH}`, caption: 'Back cover' },
     P.starfishWrap,
-    P.redWall,
     P.starfishTulips,
     P.starfishRailing
   ],
