@@ -42,7 +42,7 @@ export default function BookDetailPage() {
   const shown = views[Math.min(view, views.length - 1)];
 
   return (
-    <div className="insp-page-wrapper mm-paper" style={{ paddingTop: '2.5rem', paddingBottom: '6rem' }}>
+    <div className={`insp-page-wrapper mm-paper mm-book-page mm-book-${book.id}`} style={{ paddingTop: '2.5rem', paddingBottom: '6rem' }}>
       <div className="insp-container">
         {/* Breadcrumb */}
         <div style={{ marginBottom: '2rem' }}>
@@ -103,7 +103,7 @@ export default function BookDetailPage() {
             <h1 style={{ fontFamily: 'var(--font-name)', fontSize: 'clamp(2.2rem, 3.8vw, 3.2rem)', fontWeight: 400, WebkitTextStroke: '0.02em currentColor', color: 'var(--primary)', margin: '0 0 0.5rem 0', textTransform: 'uppercase', lineHeight: 1.15 }}>
               {book.title}
             </h1>
-            <p style={{ fontSize: '1.1rem', color: 'var(--text-heading)', fontStyle: 'italic', margin: '0 0 1.25rem 0' }}>
+            <p className="mm-book-subtitle" style={{ fontSize: '1.1rem', fontStyle: 'italic', margin: '0 0 1.25rem 0' }}>
               {book.subtitle}
             </p>
 

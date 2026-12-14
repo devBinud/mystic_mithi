@@ -34,9 +34,16 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marcellus&family=Cinzel+Decorative:wght@700&family=Josefin+Sans:wght@400;600;700&family=Lato:wght@400;700&family=Lora:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap"
     rel="stylesheet">
-  <!-- Preloader (shown instantly, removed by src/main.jsx once the app is ready) -->
+  <!-- Preloader (shown instantly, removed by src/main.jsx once the app is ready).
+       "Where the cosmos meets the sea": the two cover paintings meet, the violet and gold sky of
+       Caravan to the Cosmos over the blue sea of When the Mystic Meets a Starfish, with a galaxy,
+       twinkling stars and the name in gold. Images in public/opening/. -->
+  <link rel="preload" as="image" href="/opening/cosmos.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="/opening/sea-wide.webp" media="(orientation: landscape)" fetchpriority="high">
+  <link rel="preload" as="image" href="/opening/sea.webp" imagesrcset="/opening/sea-sm.webp 720w, /opening/sea.webp 1280w" imagesizes="70vh" media="(orientation: portrait)" fetchpriority="high">
   <style>
     #mm-preloader {
+      --t: 1; /* time scale, set by the script below: 1 on the home page, quicker elsewhere */
       position: fixed;
       inset: 0;
       z-index: 99999;
@@ -44,47 +51,128 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
-    #mm-preloader::before {
-      content: '';
+
+    /* ---------- The scene ---------- */
+    .mm-pl-scene {
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: radial-gradient(ellipse at 50% 40%, #FFFFFF 0%, #FCF3EE 45%, #F9DDE6 100%); /* blush paper, as the hero */
+      overflow: hidden;
+      /* shown at once, before the paintings arrive: their colours, violet sky over a blue sea */
+      background: linear-gradient(172deg, #5F5A9C 0%, #7C86C4 28%, #6E9BD2 52%, #A8CDE6 78%, #E6D2A8 100%);
     }
-    /* Exit (src/opening.js): the blush dissolves into the page while the name either glides into the hero
-       (.mm-pl-land) or, on pages without the hero, melts away (.mm-pl-dissolve) */
-    #mm-preloader.mm-preloader-done::before {
+    .mm-pl-sea,
+    .mm-pl-cosmos,
+    .mm-pl-galaxy,
+    .mm-pl-swirls,
+    .mm-pl-twinkle,
+    .mm-pl-halo,
+    .mm-pl-flourish {
       opacity: 0;
-      transition: opacity 1s ease-in-out 0.5s;
     }
-    .mm-pl-land .mm-pl-name {
-      filter: blur(0) drop-shadow(0 0 0 rgba(30, 18, 36, 0));
-      transition: color 0.5s ease 0.7s, filter 0.8s ease 0.3s;
+    .mm-pl-sea {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 100% 100%; /* the wide crop keeps her white starfish low on the right */
+      will-change: transform, opacity;
     }
-    #mm-preloader.mm-pl-dissolve { pointer-events: none; }
-    .mm-pl-dissolve .mm-pl-name {
-      opacity: 0;
-      transform: scale(1.05);
-      filter: blur(10px) drop-shadow(0.04em 0.04em 0 rgba(224, 18, 138, 0.18));
-      transition: opacity 0.8s ease, filter 0.8s ease, transform 0.8s ease-out;
+    .mm-pl-cosmos {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 54vh;
+      object-fit: cover;
+      object-position: 28% 0; /* keep the violet side in view */
+      transform-origin: 50% 0;
+      will-change: transform, opacity;
     }
+    .mm-pl-galaxy {
+      position: absolute;
+      left: 3vw;
+      top: 1vh;
+      width: min(40vw, 58vh);
+      will-change: transform, opacity;
+    }
+    .mm-pl-galaxy img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .mm-pl-swirls {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: #FFFFFF;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+    }
+    .mm-pl-swirls path {
+      vector-effect: non-scaling-stroke;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+    /* Four-point twinkling stars, as in her reference */
+    .mm-pl-twinkle {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--s);
+      height: var(--s);
+      transform: translate(-50%, -50%) scale(0.2);
+      will-change: transform, opacity;
+    }
+    .mm-pl-twinkle::before,
+    .mm-pl-spark::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, #FFFFFF 0 18%, #FFF1C8 32%, #F6D27E 70%);
+      clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%);
+    }
+    .mm-pl-twinkle::after,
+    .mm-pl-spark::after {
+      content: '';
+      position: absolute;
+      inset: 22%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 246, 220, 0.95), rgba(255, 214, 140, 0) 70%);
+      transform: scale(2.2);
+    }
+    /* A soft indigo pool behind the name so the gold reads on the busy watercolour */
+    .mm-pl-halo {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(140vw, 1500px);
+      height: min(60vh, 520px);
+      transform: translate(-50%, -50%);
+      background: radial-gradient(closest-side, rgba(34, 30, 92, 0.62), rgba(34, 30, 92, 0.34) 50%, rgba(34, 30, 92, 0) 100%);
+    }
+
+    /* ---------- The name, in gold ---------- */
     /* The name opens from its centre: every letter starts stacked in the middle, then glides out to its place.
        The inline script below splits the letters, sets each one's --from offset and adds .mm-pl-play. */
     .mm-pl-name {
       position: relative;
       padding-left: 0.04em; /* balances the letter-spacing after the last letter */
       font-family: 'Marcellus', 'Cinzel', Georgia, serif; /* same face as the hero name it lands on */
-      font-size: min(1rem + 3.3vw, 4.75rem);
+      font-size: min(1.1rem + 4.3vw, 5.9rem);
       font-weight: 400;
       font-synthesis: none;
-      -webkit-text-stroke: 0.02em currentColor; /* Marcellus has one weight: a hairline stroke gives it body */
       line-height: 1.2;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       white-space: pre;
-      color: #C20E74; /* the hero name's magenta */
-      filter: blur(0) drop-shadow(0.04em 0.04em 0 rgba(224, 18, 138, 0.18));
+      color: #C20E74; /* the hero name's magenta, which the gold turns into as it lands */
       visibility: hidden;
     }
     .mm-pl-play .mm-pl-name { visibility: visible; }
@@ -92,12 +180,82 @@
       display: inline-block;
       transform-origin: 0 50%;
       will-change: transform, opacity;
+      /* burnished gold, with a band of light that sweeps across once the name is complete */
+      background-image:
+        linear-gradient(105deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.95) 50%, rgba(255, 255, 255, 0) 60%),
+        linear-gradient(180deg, #FFF7DC 0%, #F7D88C 28%, #E2A54A 54%, #F9E09A 72%, #B9772B 100%);
+      background-size: 300% 100%, 100% 100%;
+      background-position: 100% 0, 0 0;
+      background-repeat: no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: 0.014em rgba(120, 68, 20, 0.6);
+      filter: drop-shadow(0 0.035em 0 rgba(84, 44, 12, 0.6)) drop-shadow(0 0 0.22em rgba(255, 210, 130, 0.55));
     }
     .mm-pl-play .mm-pl-name span {
       animation:
-        mm-pl-spread var(--spread) cubic-bezier(0.333, 0, 0.667, 1) both,
-        mm-pl-fade calc(var(--spread) * 0.3) ease-in both;
+        mm-pl-spread calc(var(--t) * 2400ms) cubic-bezier(0.333, 0, 0.667, 1) calc(var(--t) * 450ms) both,
+        mm-pl-fade calc(var(--t) * 720ms) ease-in calc(var(--t) * 450ms) both,
+        mm-pl-shine calc(var(--t) * 1000ms) ease-in-out calc(var(--t) * 3050ms + var(--i) * 55ms) both;
     }
+
+    /* ---------- Golden flourish under the name, with a star at its heart ---------- */
+    .mm-pl-flourish {
+      position: relative;
+      font-size: min(1.1rem + 4.3vw, 5.9rem);
+      width: 9.4em;
+      max-width: 94vw;
+      height: 0.62em;
+      margin-top: 0.08em;
+    }
+    .mm-pl-flourish svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      fill: none;
+      stroke: url(#mm-pl-gold);
+      stroke-width: 4;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 5px rgba(255, 214, 140, 0.9));
+    }
+    .mm-pl-flourish path {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+    .mm-pl-spark {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 0.9em;
+      height: 0.9em;
+      margin: -0.45em 0 0 -0.45em;
+      opacity: 0;
+      filter: drop-shadow(0 0 6px rgba(255, 236, 190, 0.95));
+    }
+
+    /* ---------- Timeline ---------- */
+    .mm-pl-play .mm-pl-scene .mm-pl-sea { animation: mm-pl-sea calc(var(--t) * 4600ms) cubic-bezier(0.2, 0.6, 0.2, 1) both; }
+    .mm-pl-play .mm-pl-cosmos { animation: mm-pl-cosmos calc(var(--t) * 2400ms) cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--t) * 200ms) both; }
+    .mm-pl-play .mm-pl-galaxy {
+      animation:
+        mm-pl-galaxy calc(var(--t) * 2600ms) cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--t) * 500ms) both,
+        mm-pl-drift 9s ease-in-out calc(var(--t) * 3100ms) infinite alternate;
+    }
+    .mm-pl-play .mm-pl-swirls { animation: mm-pl-fade calc(var(--t) * 600ms) ease calc(var(--t) * 900ms) both; }
+    .mm-pl-play .mm-pl-swirls path { animation: mm-pl-draw calc(var(--t) * 2600ms) ease-in-out calc(var(--t) * 900ms) both; }
+    .mm-pl-play .mm-pl-twinkle { animation: mm-pl-twinkle 2.8s ease-in-out calc(var(--t) * 800ms + var(--d) * 340ms) infinite; }
+    .mm-pl-play .mm-pl-halo { animation: mm-pl-fade calc(var(--t) * 1400ms) ease calc(var(--t) * 300ms) both; }
+    .mm-pl-play .mm-pl-flourish { opacity: 1; }
+    .mm-pl-play .mm-pl-flourish path { animation: mm-pl-draw calc(var(--t) * 950ms) cubic-bezier(0.5, 0, 0.2, 1) calc(var(--t) * 2500ms) both; }
+    .mm-pl-play .mm-pl-spark {
+      animation:
+        mm-pl-flare calc(var(--t) * 1000ms) cubic-bezier(0.2, 0.8, 0.3, 1.2) calc(var(--t) * 2850ms) both,
+        mm-pl-pulse 2.2s ease-in-out calc(var(--t) * 3850ms) infinite;
+    }
+
     @keyframes mm-pl-spread {
       from { transform: translateX(var(--from)); }
       to { transform: none; }
@@ -106,36 +264,159 @@
       from { opacity: 0; }
       to { opacity: 1; }
     }
+    @keyframes mm-pl-shine {
+      from { background-position: 100% 0, 0 0; }
+      to { background-position: 0% 0, 0 0; }
+    }
+    @keyframes mm-pl-sea {
+      0% { opacity: 0; transform: scale(1.14); }
+      22% { opacity: 1; }
+      100% { opacity: 1; transform: scale(1.02); }
+    }
+    @keyframes mm-pl-cosmos {
+      from { opacity: 0; transform: translateY(-16%) scale(1.08); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes mm-pl-galaxy {
+      from { opacity: 0; transform: scale(0.35) rotate(-70deg); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes mm-pl-drift {
+      from { transform: none; }
+      to { transform: rotate(9deg) scale(1.04); }
+    }
+    @keyframes mm-pl-draw {
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes mm-pl-twinkle {
+      0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(0deg); }
+      45% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(45deg); }
+      70% { opacity: 0.6; transform: translate(-50%, -50%) scale(0.7) rotate(70deg); }
+    }
+    @keyframes mm-pl-flare {
+      0% { opacity: 0; transform: scale(0) rotate(-120deg); }
+      55% { opacity: 1; transform: scale(1.6) rotate(10deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes mm-pl-pulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.2) rotate(45deg); }
+    }
+
+    /* ---------- Exit (src/opening.js) ----------
+       The scene dissolves into the page while the name either glides into the hero, turning from gold
+       to the hero's magenta (.mm-pl-land), or, on pages without the hero, melts away (.mm-pl-dissolve) */
+    #mm-preloader.mm-preloader-done .mm-pl-scene {
+      opacity: 0;
+      transition: opacity 1s ease-in-out 0.45s;
+    }
+    #mm-preloader.mm-preloader-done .mm-pl-flourish {
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    .mm-pl-land .mm-pl-name span {
+      -webkit-text-fill-color: currentColor;
+      -webkit-text-stroke-color: currentColor;
+      filter: drop-shadow(0 0 0 rgba(84, 44, 12, 0)) drop-shadow(0 0 0 rgba(255, 210, 130, 0));
+      transition: -webkit-text-fill-color 0.7s ease 0.45s, -webkit-text-stroke-color 0.7s ease 0.45s, filter 0.7s ease 0.3s;
+    }
+    #mm-preloader.mm-pl-dissolve { pointer-events: none; }
+    .mm-pl-dissolve .mm-pl-name {
+      opacity: 0;
+      transform: scale(1.05);
+      filter: blur(10px);
+      transition: opacity 0.8s ease, filter 0.8s ease, transform 0.8s ease-out;
+    }
+
+    /* ---------- Phones ---------- */
+    @media (orientation: portrait) {
+      .mm-pl-sea { object-position: 58% 50%; }
+      .mm-pl-cosmos { height: 50vh; object-position: 46% 0; } /* violet into gold, over the painting's upper starfish */
+      .mm-pl-galaxy { left: -6vw; top: 2vh; width: min(64vw, 40vh); }
+      .mm-pl-swirls { display: none; } /* drawn for wide screens; they would stretch here */
+      .mm-pl-halo { height: min(34vh, 300px); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      #mm-preloader.mm-preloader-done::before { transition: opacity 0.4s ease; }
-      .mm-pl-dissolve .mm-pl-name { transform: none; transition: none; }
+      .mm-pl-play .mm-pl-scene .mm-pl-sea,
+      .mm-pl-play .mm-pl-cosmos,
+      .mm-pl-play .mm-pl-galaxy,
+      .mm-pl-play .mm-pl-swirls,
+      .mm-pl-play .mm-pl-halo,
+      .mm-pl-play .mm-pl-spark { animation: mm-pl-fade 0.4s ease both; }
+      .mm-pl-play .mm-pl-swirls path,
+      .mm-pl-play .mm-pl-flourish path { animation: none; stroke-dashoffset: 0; }
+      .mm-pl-play .mm-pl-twinkle { animation: none; opacity: 0.8; transform: translate(-50%, -50%); }
       .mm-pl-play .mm-pl-name span { animation: mm-pl-fade 0.4s ease both; }
+      #mm-preloader.mm-preloader-done .mm-pl-scene { transition: opacity 0.4s ease; }
+      .mm-pl-dissolve .mm-pl-name { transform: none; transition: none; }
     }
   </style>
 </head>
 
 <body>
   <div id="mm-preloader" aria-hidden="true">
+    <div class="mm-pl-scene">
+      <picture>
+        <source media="(orientation: landscape)" srcset="/opening/sea-wide.webp">
+        <img class="mm-pl-sea" src="/opening/sea.webp" srcset="/opening/sea-sm.webp 720w, /opening/sea.webp 1280w"
+          sizes="70vh" alt="" fetchpriority="high">
+      </picture>
+      <img class="mm-pl-cosmos" src="/opening/cosmos.webp" alt="" fetchpriority="high">
+      <div class="mm-pl-galaxy"><img src="/opening/galaxy.svg" alt=""></div>
+      <svg class="mm-pl-swirls" viewBox="0 0 1000 600" preserveAspectRatio="none">
+        <path pathLength="1" d="M1010,92 C930,70 860,104 858,160 C856,214 914,232 948,204 C976,180 958,140 926,148" />
+        <path pathLength="1" d="M-10,500 C90,462 200,478 238,532 C262,566 238,600 204,590" />
+        <path pathLength="1" d="M700,610 C730,540 820,520 872,548 C918,572 912,626 880,632" />
+      </svg>
+      <i class="mm-pl-twinkle" style="--x:30%;--y:9%;--s:34px;--d:0"></i>
+      <i class="mm-pl-twinkle" style="--x:46%;--y:20%;--s:22px;--d:3"></i>
+      <i class="mm-pl-twinkle" style="--x:62%;--y:7%;--s:28px;--d:1"></i>
+      <i class="mm-pl-twinkle" style="--x:84%;--y:24%;--s:40px;--d:4"></i>
+      <i class="mm-pl-twinkle" style="--x:9%;--y:40%;--s:26px;--d:2"></i>
+      <i class="mm-pl-twinkle" style="--x:93%;--y:56%;--s:24px;--d:5"></i>
+      <i class="mm-pl-twinkle" style="--x:16%;--y:80%;--s:30px;--d:6"></i>
+      <i class="mm-pl-twinkle" style="--x:72%;--y:90%;--s:22px;--d:7"></i>
+      <div class="mm-pl-halo"></div>
+    </div>
     <div class="mm-pl-name">Madhushree Das</div>
+    <div class="mm-pl-flourish">
+      <svg viewBox="0 0 1000 66" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="mm-pl-gold" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stop-color="#F7D88C" stop-opacity="0" />
+            <stop offset="0.22" stop-color="#E2A54A" />
+            <stop offset="0.5" stop-color="#FFF4D2" />
+            <stop offset="0.78" stop-color="#E2A54A" />
+            <stop offset="1" stop-color="#F7D88C" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path pathLength="1" d="M500,33 C420,38 330,52 230,46 C140,41 70,26 10,30" />
+        <path pathLength="1" d="M500,33 C580,28 670,14 770,20 C860,25 930,40 990,36" />
+      </svg>
+      <span class="mm-pl-spark"></span>
+    </div>
   </div>
   <script>
-    // Play the opening once its font has loaded (capped so a slow network never stalls the page), then expose a
-    // promise that resolves after the full name has been held on screen. A click or tap skips ahead.
+    // Play the opening once its font and the two paintings have loaded (capped so a slow network never stalls
+    // the page), then expose a promise that resolves once the scene has played. A click or tap skips ahead.
     (function () {
-      var FONT_TIMEOUT_MS = 3000;
-      var HOLD_MS = 700;
+      var LOAD_TIMEOUT_MS = 3000;
       var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      // The full opening belongs to the home page; other pages get a quick version
-      var spreadMs = reduced ? 400 : location.pathname === '/' ? 3200 : 1200;
+      // The full opening belongs to the home page; other pages get a quicker version
+      var timeScale = reduced ? 0.2 : location.pathname === '/' ? 1 : 0.5;
+      var SCENE_MS = reduced ? 900 : 4400 * timeScale; // name, flourish, star and shine, plus a short hold
 
       var preloader = document.getElementById('mm-preloader');
       var name = preloader.querySelector('.mm-pl-name');
-      var letters = name.textContent.split('').map(function (char) {
+      var letters = name.textContent.split('').map(function (char, i) {
         var letter = document.createElement('span');
         letter.textContent = char;
+        letter.style.setProperty('--i', i);
         return letter;
       });
       name.replaceChildren.apply(name, letters);
+      preloader.style.setProperty('--t', timeScale);
 
       function play() {
         var fontSize = parseFloat(getComputedStyle(name).fontSize);
@@ -144,19 +425,26 @@
           var offset = centre - (letter.offsetLeft + letter.offsetWidth / 2);
           letter.style.setProperty('--from', offset / fontSize + 'em');
         });
-        preloader.style.setProperty('--spread', spreadMs + 'ms');
         preloader.classList.add('mm-pl-play');
         return new Promise(function (resolve) {
-          setTimeout(resolve, spreadMs + HOLD_MS);
+          setTimeout(resolve, SCENE_MS);
           preloader.addEventListener('click', resolve, { once: true });
+        });
+      }
+
+      function loaded(img) {
+        return img.complete ? Promise.resolve() : new Promise(function (resolve) {
+          img.addEventListener('load', resolve, { once: true });
+          img.addEventListener('error', resolve, { once: true });
         });
       }
 
       var fontReady = document.fonts && document.fonts.load
         ? document.fonts.load('400 1em "Marcellus"', 'MADHUSHREE DAS').catch(function () {})
         : Promise.resolve();
-      var fontTimeout = new Promise(function (resolve) { setTimeout(resolve, FONT_TIMEOUT_MS); });
-      window.mmPreloaderShown = Promise.race([fontReady, fontTimeout]).then(play);
+      var paintings = Array.prototype.map.call(preloader.querySelectorAll('.mm-pl-sea, .mm-pl-cosmos'), loaded);
+      var timeout = new Promise(function (resolve) { setTimeout(resolve, LOAD_TIMEOUT_MS); });
+      window.mmPreloaderShown = Promise.race([Promise.all([fontReady].concat(paintings)), timeout]).then(play);
     })();
   </script>
   <div id="root"></div>

@@ -14874,3 +14874,93 @@ small {
     font-size: 1.3rem;
   }
 }
+
+/* =====================================================================
+   Cover-art colours (client, 2026-12-14). Taken from the two cover
+   paintings by Sandy Tuzinski, the same art the opening animation is
+   built from:
+   - Caravan to the Cosmos: violet sky, antique gold, warm champagne,
+     dusty lavender and ivory around the dove.
+   - When the Mystic Meets a Starfish: ocean and sky blue, powder blue,
+     pale aqua and the sandy gold of the starfish shore.
+   The pale tones stay for washes; text uses the deeper shades of the
+   same hues so it reads on the paper (all 4.5:1 or more; ticks 3:1+).
+   ===================================================================== */
+:root {
+  --caravan-violet: #5A4A94;      /* the deep violet of the sky, for text */
+  --caravan-lavender: #A29098;    /* dusty lavender */
+  --caravan-mauve: #957777;       /* muted mauve */
+  --caravan-gold: #CD9869;        /* antique gold */
+  --caravan-champagne: #DDB277;   /* warm champagne */
+  --caravan-ivory: #E2DCCB;       /* ivory cream */
+  --caravan-ember: #A4531E;       /* the burnt orange of its sun, for text */
+  --caravan-gold-deep: #A8743A;   /* antique gold, deep enough for icons */
+
+  --starfish-ocean: #4184B5;      /* ocean blue */
+  --starfish-sky: #7DB4D3;        /* sky blue */
+  --starfish-powder: #A2CCE3;     /* powder blue */
+  --starfish-aqua: #C9F5FC;       /* pale aqua */
+  --starfish-ocean-deep: #23609A; /* ocean blue, deep enough for text */
+  --starfish-sand: #B97F34;       /* the sandy gold of the shore, for icons */
+}
+
+/* Home: each book's section speaks in its own cover's colours */
+.insp-walkaway-section.mm-paper:not(.mm-debut-section) .mm-section-script {
+  color: var(--caravan-violet);
+}
+
+.insp-walkaway-section.mm-paper:not(.mm-debut-section) .insp-checklist-item strong {
+  color: var(--caravan-ember);
+}
+
+.insp-walkaway-section.mm-paper:not(.mm-debut-section) .insp-checklist .insp-check-icon {
+  color: var(--caravan-gold-deep);
+}
+
+.mm-debut-section .mm-section-script {
+  color: var(--starfish-ocean-deep);
+}
+
+.mm-debut-section .insp-checklist-item strong {
+  color: var(--starfish-ocean-deep);
+}
+
+.mm-debut-section .insp-checklist .insp-check-icon {
+  color: var(--starfish-sand);
+}
+
+/* "Book Cover Art & Book Photography" (Books and Gallery pages): the two
+   paintings' colours in one sweep, starfish ocean into the cosmos violet
+   and its gold. */
+#mm-gal-cover-art {
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  background: linear-gradient(90deg, var(--starfish-ocean-deep) 0%, #3F6FB0 26%, var(--caravan-violet) 52%, #93477F 76%, var(--caravan-ember) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0.022em rgba(90, 74, 148, 0.22);
+}
+
+/* Book pages: the genre line and subtitle in that book's cover colours */
+.mm-book-page .mm-book-subtitle {
+  color: var(--text-heading);
+}
+
+.mm-book-caravan-to-the-cosmos .insp-eyebrow {
+  color: var(--caravan-ember);
+}
+
+.mm-book-caravan-to-the-cosmos .mm-book-subtitle {
+  color: var(--caravan-violet);
+}
+
+.mm-book-when-the-mystic-meets-a-starfish .insp-eyebrow {
+  color: var(--starfish-ocean-deep);
+}
+
+.mm-book-when-the-mystic-meets-a-starfish .mm-book-subtitle {
+  color: var(--starfish-ocean-deep);
+}
