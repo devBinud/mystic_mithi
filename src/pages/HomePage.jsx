@@ -11,8 +11,9 @@ import {
 
 import heroPhoto from '../assets/mam-hero.webp';
 import heroPhotoSm from '../assets/mam-hero-sm.webp';
-import { getBooks } from '../admin/adminStore';
+import { getBooks, getBookById } from '../admin/adminStore';
 import BookCard from '../components/BookCard';
+import BookTags from '../components/BookTags';
 import { reviews, interviews, publishedPoems, awards, libraryFootprint, libraryCount, footprintMarkers, AUTHOR_LINKS } from '../data/portfolio';
 import YourQuoteIcon from '../components/YourQuoteIcon';
 import FootprintGlobe from '../components/FootprintGlobe';
@@ -253,6 +254,7 @@ export default function HomePage() {
                     className="insp-book-mockup-img mm-feature-photo"
                   />
                 </Link>
+                <BookTags book={getBookById('caravan-to-the-cosmos') || {}} className="mm-book-tags--feature" />
               </div>
             </div>
 
@@ -319,6 +321,7 @@ export default function HomePage() {
                     className="insp-book-mockup-img mm-feature-photo"
                   />
                 </Link>
+                <BookTags book={getBookById('when-the-mystic-meets-a-starfish') || {}} className="mm-book-tags--feature" />
               </div>
             </div>
 

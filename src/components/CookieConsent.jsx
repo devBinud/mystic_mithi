@@ -10,7 +10,7 @@ export default function CookieConsent() {
   useEffect(() => {
     if (getCookieConsent()) return
 
-    // Wait until the opening name has landed in the hero, so the banner doesn't cover it.
+    // Wait until the opening has faded away, so the banner doesn't cover it.
     let timer
     const reveal = () => { timer = setTimeout(() => setVisible(true), 3000) }
 

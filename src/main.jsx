@@ -16,8 +16,8 @@ createRoot(document.getElementById('root')).render(
   </StrictMode>,
 )
 
-// Hide the preloader from index.html once the app has rendered and the opening name has played
-// (index.html's inline script resolves window.mmPreloaderShown after the name animation + a short hold).
+// Fade out the preloader from index.html once the app has rendered and the opening has played
+// (index.html's inline script resolves window.mmPreloaderShown after the name, "Poet" and a short hold).
 const preloader = document.getElementById('mm-preloader');
 if (preloader) {
   Promise.resolve(window.mmPreloaderShown).then(() => requestAnimationFrame(() => endOpening(preloader)));

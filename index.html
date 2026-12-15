@@ -34,13 +34,14 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marcellus&family=Cinzel+Decorative:wght@700&family=Josefin+Sans:wght@400;600;700&family=Lato:wght@400;700&family=Lora:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap"
     rel="stylesheet">
-  <!-- Preloader (shown instantly, removed by src/main.jsx once the app is ready).
-       "Where the cosmos meets the sea": the two cover paintings meet, the violet and gold sky of
-       Caravan to the Cosmos over the blue sea of When the Mystic Meets a Starfish, with a galaxy,
-       twinkling stars and the name in gold. Images in public/opening/. -->
-  <link rel="preload" as="image" href="/opening/cosmos.webp" fetchpriority="high">
-  <link rel="preload" as="image" href="/opening/sea-wide.webp" media="(orientation: landscape)" fetchpriority="high">
-  <link rel="preload" as="image" href="/opening/sea.webp" imagesrcset="/opening/sea-sm.webp 720w, /opening/sea.webp 1280w" imagesizes="70vh" media="(orientation: portrait)" fetchpriority="high">
+  <!-- Preloader (shown instantly, removed by src/opening.js once the app is ready).
+       A living pink nebula from the client's reference painting, built in layers: the galaxy really turns
+       (a face-on copy, tilted back in CSS), the constellation lights up star by star as a spark runs along
+       it, the starfish catches a sheen and glints, mist drifts, soft light rays turn, shooting stars cross
+       and petals fall. Then "Madhushree Das" and "Poet". It fades away on its own; nothing flies into the
+       hero. Only transform and opacity animate. Images in public/opening/. -->
+  <link rel="preload" as="image" href="/opening/nebula.webp" imagesrcset="/opening/nebula-sm.webp 800w, /opening/nebula.webp 1254w" imagesizes="100vh" fetchpriority="high">
+  <link rel="preload" as="image" href="/opening/galaxy.webp" fetchpriority="high">
   <style>
     #mm-preloader {
       --t: 1; /* time scale, set by the script below: 1 on the home page, quicker elsewhere */
@@ -48,308 +49,494 @@
       inset: 0;
       z-index: 99999;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      /* shown at once, before the painting arrives: its colours, a warm glow in a pink sky */
+      background:
+        radial-gradient(60% 55% at 50% 48%, #FFF6EE 0%, #FBD9E6 45%, rgba(246, 176, 206, 0) 100%),
+        linear-gradient(100deg, #F7AECB 0%, #F4B2D0 50%, #D493C6 100%);
+      transition: opacity calc(var(--t) * 1000ms) cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     /* ---------- The scene ---------- */
     .mm-pl-scene {
       position: absolute;
       inset: 0;
-      z-index: -1;
       overflow: hidden;
-      /* shown at once, before the paintings arrive: their colours, violet sky over a blue sea */
-      background: linear-gradient(172deg, #5F5A9C 0%, #7C86C4 28%, #6E9BD2 52%, #A8CDE6 78%, #E6D2A8 100%);
     }
-    .mm-pl-sea,
-    .mm-pl-cosmos,
-    .mm-pl-galaxy,
-    .mm-pl-swirls,
-    .mm-pl-twinkle,
-    .mm-pl-halo,
-    .mm-pl-flourish {
+    /* The painting, softened (a tiny pre-blurred copy with the galaxy and starfish painted out), fills the screen behind; the painting itself sits on top whole,
+       its edges melting into the soft copy, so the galaxy and the starfish are never cut off */
+    .mm-pl-wash,
+    .mm-pl-art {
+      position: absolute;
       opacity: 0;
     }
-    .mm-pl-sea {
-      position: absolute;
-      inset: 0;
+    .mm-pl-wash {
+      inset: -8%;
+      width: 116%;
+      max-width: none;
+      height: 116%;
+      object-fit: fill; /* stretched, so its edges carry the painting's edge colours right up to the painting */
+      filter: blur(16px); /* static: smooths the stretched copy, drawn once */
+    }
+    .mm-pl-art {
+      left: 50%;
+      top: 50%;
+      width: 100vh;
+      height: 100vh;
+      margin: -50vh 0 0 -50vh;
+      /* edges feathered into the soft copy; straight fades keep the corners (galaxy, starfish) bright */
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(180deg, transparent, #000 9%, #000 91%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(180deg, transparent, #000 9%, #000 91%, transparent);
+      mask-composite: intersect;
+      will-change: transform, opacity;
+    }
+    .mm-pl-base {
+      display: block;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: 100% 100%; /* the wide crop keeps her white starfish low on the right */
-      will-change: transform, opacity;
+      max-width: none;
     }
-    .mm-pl-cosmos {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 54vh;
-      object-fit: cover;
-      object-position: 28% 0; /* keep the violet side in view */
-      transform-origin: 50% 0;
-      will-change: transform, opacity;
-    }
+
+    /* The galaxy: a face-on copy turned slowly, then tilted and flattened back onto the painting */
     .mm-pl-galaxy {
       position: absolute;
-      left: 3vw;
-      top: 1vh;
-      width: min(40vw, 58vh);
-      will-change: transform, opacity;
+      left: 84.53%;
+      top: 14.91%;
+      width: 38.28%;
+      height: 38.28%;
+      transform: translate(-50%, -50%) rotate(-34deg) scaleY(0.46);
     }
     .mm-pl-galaxy img {
       display: block;
       width: 100%;
-      height: auto;
-    }
-    .mm-pl-swirls {
-      position: absolute;
-      inset: 0;
-      width: 100%;
       height: 100%;
-      fill: none;
-      stroke: #FFFFFF;
-      stroke-width: 1.6;
-      stroke-linecap: round;
-      vector-effect: non-scaling-stroke;
+      max-width: none;
+      will-change: transform;
     }
-    .mm-pl-swirls path {
-      vector-effect: non-scaling-stroke;
-      stroke-dasharray: 1;
-      stroke-dashoffset: 1;
-    }
-    /* Four-point twinkling stars, as in her reference */
-    .mm-pl-twinkle {
-      position: absolute;
-      left: var(--x);
-      top: var(--y);
-      width: var(--s);
-      height: var(--s);
-      transform: translate(-50%, -50%) scale(0.2);
-      will-change: transform, opacity;
-    }
-    .mm-pl-twinkle::before,
-    .mm-pl-spark::before {
+    .mm-pl-galaxy::after {
+      /* its bright heart breathes */
       content: '';
       position: absolute;
-      inset: 0;
-      background: radial-gradient(circle, #FFFFFF 0 18%, #FFF1C8 32%, #F6D27E 70%);
-      clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%);
-    }
-    .mm-pl-twinkle::after,
-    .mm-pl-spark::after {
-      content: '';
-      position: absolute;
-      inset: 22%;
+      inset: 38%;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 246, 220, 0.95), rgba(255, 214, 140, 0) 70%);
-      transform: scale(2.2);
-    }
-    /* A soft indigo pool behind the name so the gold reads on the busy watercolour */
-    .mm-pl-halo {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: min(140vw, 1500px);
-      height: min(60vh, 520px);
-      transform: translate(-50%, -50%);
-      background: radial-gradient(closest-side, rgba(34, 30, 92, 0.62), rgba(34, 30, 92, 0.34) 50%, rgba(34, 30, 92, 0) 100%);
-    }
-
-    /* ---------- The name, in gold ---------- */
-    /* The name opens from its centre: every letter starts stacked in the middle, then glides out to its place.
-       The inline script below splits the letters, sets each one's --from offset and adds .mm-pl-play. */
-    .mm-pl-name {
-      position: relative;
-      padding-left: 0.04em; /* balances the letter-spacing after the last letter */
-      font-family: 'Marcellus', 'Cinzel', Georgia, serif; /* same face as the hero name it lands on */
-      font-size: min(1.1rem + 4.3vw, 5.9rem);
-      font-weight: 400;
-      font-synthesis: none;
-      line-height: 1.2;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      white-space: pre;
-      color: #C20E74; /* the hero name's magenta, which the gold turns into as it lands */
-      visibility: hidden;
-    }
-    .mm-pl-play .mm-pl-name { visibility: visible; }
-    .mm-pl-name span {
-      display: inline-block;
-      transform-origin: 0 50%;
+      background: radial-gradient(circle, rgba(255, 252, 240, 0.95), rgba(255, 220, 200, 0) 70%);
+      opacity: 0.4;
       will-change: transform, opacity;
-      /* burnished gold, with a band of light that sweeps across once the name is complete */
-      background-image:
-        linear-gradient(105deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.95) 50%, rgba(255, 255, 255, 0) 60%),
-        linear-gradient(180deg, #FFF7DC 0%, #F7D88C 28%, #E2A54A 54%, #F9E09A 72%, #B9772B 100%);
-      background-size: 300% 100%, 100% 100%;
-      background-position: 100% 0, 0 0;
-      background-repeat: no-repeat;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      -webkit-text-stroke: 0.014em rgba(120, 68, 20, 0.6);
-      filter: drop-shadow(0 0.035em 0 rgba(84, 44, 12, 0.6)) drop-shadow(0 0 0.22em rgba(255, 210, 130, 0.55));
-    }
-    .mm-pl-play .mm-pl-name span {
-      animation:
-        mm-pl-spread calc(var(--t) * 2400ms) cubic-bezier(0.333, 0, 0.667, 1) calc(var(--t) * 450ms) both,
-        mm-pl-fade calc(var(--t) * 720ms) ease-in calc(var(--t) * 450ms) both,
-        mm-pl-shine calc(var(--t) * 1000ms) ease-in-out calc(var(--t) * 3050ms + var(--i) * 55ms) both;
     }
 
-    /* ---------- Golden flourish under the name, with a star at its heart ---------- */
-    .mm-pl-flourish {
-      position: relative;
-      font-size: min(1.1rem + 4.3vw, 5.9rem);
-      width: 9.4em;
-      max-width: 94vw;
-      height: 0.62em;
-      margin-top: 0.08em;
-    }
-    .mm-pl-flourish svg {
+    /* The constellation: a spark runs along its line while each star lights in turn */
+    .mm-pl-path {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       overflow: visible;
       fill: none;
-      stroke: url(#mm-pl-gold);
-      stroke-width: 4;
+      stroke: #FFFDF4;
+      stroke-width: 5;
       stroke-linecap: round;
-      filter: drop-shadow(0 0 5px rgba(255, 214, 140, 0.9));
+      stroke-dasharray: 0.12 3;
+      stroke-dashoffset: 0.12;
+      filter: drop-shadow(0 0 6px rgba(255, 236, 200, 0.95));
+      opacity: 0;
     }
-    .mm-pl-flourish path {
-      stroke-dasharray: 1;
-      stroke-dashoffset: 1;
+
+    /* The starfish: a band of light glides across it (masked to its shape) */
+    .mm-pl-sheen {
+      position: absolute;
+      left: 67.78%;
+      top: 69.38%;
+      width: 28.71%;
+      height: 25.52%;
+      overflow: hidden;
+      -webkit-mask: url(/opening/starfish-mask.png) center / 100% 100% no-repeat;
+      mask: url(/opening/starfish-mask.png) center / 100% 100% no-repeat;
     }
-    .mm-pl-spark {
+    .mm-pl-sheen::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      bottom: -30%;
+      left: -40%;
+      width: 45%;
+      background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.6) 50%, rgba(255, 255, 255, 0) 100%);
+      transform: translate3d(-60%, 0, 0) rotate(12deg);
+      will-change: transform;
+    }
+
+    /* Mist drifting slowly across the sky */
+    .mm-pl-mist {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--w);
+      height: calc(var(--w) * 0.62);
+      margin: calc(var(--w) * -0.31) 0 0 calc(var(--w) * -0.5);
+      border-radius: 50%;
+      background: radial-gradient(closest-side, var(--c), rgba(255, 255, 255, 0));
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    /* Soft light rays turning behind the name */
+    .mm-pl-rays {
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 0.9em;
-      height: 0.9em;
-      margin: -0.45em 0 0 -0.45em;
+      width: 100vmax;
+      height: 100vmax;
+      margin: -50vmax 0 0 -50vmax;
+      background: repeating-conic-gradient(from 0deg, rgba(255, 252, 244, 0) 0deg 6deg, rgba(255, 252, 244, 0.55) 9deg, rgba(255, 252, 244, 0) 12deg 20deg);
+      -webkit-mask-image: radial-gradient(closest-side, #000 6%, rgba(0, 0, 0, 0.5) 34%, transparent 76%);
+      mask-image: radial-gradient(closest-side, #000 6%, rgba(0, 0, 0, 0.5) 34%, transparent 76%);
       opacity: 0;
-      filter: drop-shadow(0 0 6px rgba(255, 236, 190, 0.95));
+      will-change: transform, opacity;
     }
+
+    /* Shooting stars */
+    .mm-pl-shoot {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: clamp(90px, 14vw, 200px);
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 248, 232, 0.95));
+      opacity: 0;
+      transform-origin: 100% 50%;
+      will-change: transform, opacity;
+    }
+    .mm-pl-shoot::after {
+      content: '';
+      position: absolute;
+      right: -4px;
+      top: -4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFFFFF 0 25%, rgba(255, 230, 190, 0) 70%);
+    }
+
+    /* A breath of blue in the upper right, as in her second reference */
+    .mm-pl-tint {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(70% 60% at 100% 0%, rgba(98, 140, 226, 0.34), rgba(98, 140, 226, 0) 70%);
+      opacity: 0;
+    }
+    /* A soft glow behind the words so they always read */
+    .mm-pl-glow {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(120vw, 1100px);
+      height: min(62vh, 560px);
+      transform: translate(-50%, -50%);
+      background: radial-gradient(closest-side, rgba(255, 250, 244, 0.92), rgba(255, 244, 240, 0.55) 55%, rgba(255, 240, 240, 0) 100%);
+      opacity: 0;
+    }
+
+    /* Four-point twinkling stars */
+    .mm-pl-twinkle {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--s);
+      height: var(--s);
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.2);
+      will-change: transform, opacity;
+    }
+    .mm-pl-node,
+    .mm-pl-glint {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--s);
+      height: var(--s);
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0);
+      will-change: transform, opacity;
+    }
+    .mm-pl-twinkle::before,
+    .mm-pl-node::before,
+    .mm-pl-glint::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, #FFFFFF 0 18%, #FFF4DA 34%, #FFD9A0 72%);
+      clip-path: polygon(50% 0, 56% 44%, 100% 50%, 56% 56%, 50% 100%, 44% 56%, 0 50%, 44% 44%);
+    }
+    .mm-pl-twinkle::after,
+    .mm-pl-node::after,
+    .mm-pl-glint::after {
+      content: '';
+      position: absolute;
+      inset: 30%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(255, 226, 190, 0) 70%);
+      transform: scale(2.4);
+    }
+
+    /* Petals: each falls on its own line (outer) while it sways and turns over (inner) */
+    .mm-pl-petal {
+      position: absolute;
+      left: var(--x);
+      top: 0;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+    .mm-pl-petal i {
+      display: block;
+      width: calc(var(--s) * 1.7);
+      height: var(--s);
+      border-radius: 80% 0 70% 30% / 70% 0 80% 30%;
+      background: linear-gradient(135deg, #FFB3D1 0%, #F06AA6 55%, #D93A86 100%);
+      box-shadow: inset -2px -2px 4px rgba(150, 20, 80, 0.25);
+      will-change: transform;
+    }
+    .mm-pl-petal.is-blue i {
+      background: linear-gradient(135deg, #CFE3FF 0%, #8DB6F2 55%, #5C8EDD 100%);
+      box-shadow: inset -2px -2px 4px rgba(30, 60, 140, 0.22);
+    }
+
+    /* ---------- The words ---------- */
+    .mm-pl-words {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-sizing: border-box;
+      max-width: 100%;
+      padding: 0 6vw;
+      text-align: center;
+      will-change: transform;
+    }
+    .mm-pl-name {
+      margin: 0;
+      font-family: 'Cinzel Decorative', 'Marcellus', Georgia, serif; /* the header name's face */
+      font-weight: 700;
+      font-size: clamp(1.4rem, 7.4vw, 5.4rem); /* the name is ~10.25em wide: about 76% of a phone screen */
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+      white-space: pre;
+      color: #C20E74;
+      visibility: hidden;
+    }
+    .mm-pl-name span {
+      display: inline-block;
+      opacity: 0;
+      text-shadow: 0 0 0.35em rgba(255, 255, 255, 0.95), 0 0 0.08em rgba(255, 255, 255, 0.9);
+      will-change: transform, opacity;
+    }
+    .mm-pl-role {
+      display: flex;
+      align-items: center;
+      gap: 0.9em;
+      margin-top: 0.55em;
+      font-family: 'Marcellus', Georgia, serif;
+      font-size: clamp(1.1rem, 0.8rem + 1.2vw, 1.65rem);
+      letter-spacing: 0.55em;
+      -webkit-text-stroke: 0.025em currentColor;
+      text-transform: uppercase;
+      color: #6E2C68;
+      visibility: hidden;
+    }
+    .mm-pl-role b {
+      font-weight: 400;
+      display: block;
+      margin-right: -0.55em; /* balances the letter-spacing after the last letter */
+      opacity: 0;
+      will-change: transform, opacity;
+      text-shadow: 0 0 0.6em rgba(255, 255, 255, 0.95);
+    }
+    .mm-pl-role i {
+      display: block;
+      width: clamp(2.5rem, 8vw, 6rem);
+      height: 2px;
+      transform: scaleX(0);
+    }
+    .mm-pl-role i:first-child {
+      background: linear-gradient(90deg, rgba(194, 14, 116, 0), #C20E74);
+      transform-origin: 100% 50%;
+    }
+    .mm-pl-role i:last-child {
+      background: linear-gradient(90deg, #C20E74, rgba(194, 14, 116, 0));
+      transform-origin: 0 50%;
+    }
+    .mm-pl-play .mm-pl-name,
+    .mm-pl-play .mm-pl-role { visibility: visible; }
 
     /* ---------- Timeline ---------- */
-    .mm-pl-play .mm-pl-scene .mm-pl-sea { animation: mm-pl-sea calc(var(--t) * 4600ms) cubic-bezier(0.2, 0.6, 0.2, 1) both; }
-    .mm-pl-play .mm-pl-cosmos { animation: mm-pl-cosmos calc(var(--t) * 2400ms) cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--t) * 200ms) both; }
-    .mm-pl-play .mm-pl-galaxy {
+    .mm-pl-on .mm-pl-wash { animation: mm-pl-fade calc(var(--t) * 900ms) ease-out both; }
+    .mm-pl-on .mm-pl-art {
       animation:
-        mm-pl-galaxy calc(var(--t) * 2600ms) cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--t) * 500ms) both,
-        mm-pl-drift 9s ease-in-out calc(var(--t) * 3100ms) infinite alternate;
+        mm-pl-fade calc(var(--t) * 1100ms) ease-out both,
+        mm-pl-zoom calc(var(--t) * 7000ms) cubic-bezier(0.16, 0.6, 0.3, 1) both;
     }
-    .mm-pl-play .mm-pl-swirls { animation: mm-pl-fade calc(var(--t) * 600ms) ease calc(var(--t) * 900ms) both; }
-    .mm-pl-play .mm-pl-swirls path { animation: mm-pl-draw calc(var(--t) * 2600ms) ease-in-out calc(var(--t) * 900ms) both; }
-    .mm-pl-play .mm-pl-twinkle { animation: mm-pl-twinkle 2.8s ease-in-out calc(var(--t) * 800ms + var(--d) * 340ms) infinite; }
-    .mm-pl-play .mm-pl-halo { animation: mm-pl-fade calc(var(--t) * 1400ms) ease calc(var(--t) * 300ms) both; }
-    .mm-pl-play .mm-pl-flourish { opacity: 1; }
-    .mm-pl-play .mm-pl-flourish path { animation: mm-pl-draw calc(var(--t) * 950ms) cubic-bezier(0.5, 0, 0.2, 1) calc(var(--t) * 2500ms) both; }
-    .mm-pl-play .mm-pl-spark {
+    .mm-pl-on .mm-pl-galaxy img { animation: mm-pl-turn 46s linear infinite; }
+    .mm-pl-on .mm-pl-galaxy::after { animation: mm-pl-breathe 2.8s ease-in-out infinite alternate; }
+    .mm-pl-on .mm-pl-path { animation: mm-pl-fade 0.2s linear calc(var(--t) * 450ms) both, mm-pl-run calc(var(--t) * 1700ms) cubic-bezier(0.45, 0, 0.55, 1) calc(var(--t) * 450ms) both; }
+    .mm-pl-on .mm-pl-node {
       animation:
-        mm-pl-flare calc(var(--t) * 1000ms) cubic-bezier(0.2, 0.8, 0.3, 1.2) calc(var(--t) * 2850ms) both,
-        mm-pl-pulse 2.2s ease-in-out calc(var(--t) * 3850ms) infinite;
+        mm-pl-node-on calc(var(--t) * 900ms) cubic-bezier(0.2, 0.8, 0.3, 1) calc(var(--t) * (500ms + var(--o) * 280ms)) both,
+        mm-pl-node-pulse 2.6s ease-in-out calc(var(--t) * (1400ms + var(--o) * 280ms)) infinite;
     }
+    .mm-pl-on .mm-pl-glint { animation: mm-pl-glint 3s ease-in-out calc(var(--t) * 1500ms + var(--d) * 520ms) infinite; }
+    .mm-pl-on .mm-pl-sheen::before { animation: mm-pl-sheen 3.2s cubic-bezier(0.45, 0, 0.25, 1) calc(var(--t) * 1300ms) infinite; }
+    #mm-preloader .mm-pl-mist { animation: mm-pl-mist-in 2s ease-out both, mm-pl-mist var(--dur) ease-in-out infinite alternate; }
+    #mm-preloader .mm-pl-rays { animation: mm-pl-rays-in calc(var(--t) * 2400ms) ease-out calc(var(--t) * 300ms) both, mm-pl-turn-cw 90s linear infinite; }
+    #mm-preloader .mm-pl-shoot { animation: mm-pl-shoot calc(var(--t) * 1300ms) cubic-bezier(0.3, 0, 0.6, 1) calc(var(--t) * var(--d)) both; }
+    #mm-preloader .mm-pl-tint { animation: mm-pl-fade calc(var(--t) * 1600ms) ease calc(var(--t) * 300ms) both; }
+    #mm-preloader .mm-pl-glow { animation: mm-pl-fade calc(var(--t) * 1400ms) ease calc(var(--t) * 200ms) both; }
+    #mm-preloader .mm-pl-twinkle { animation: mm-pl-twinkle 3.2s ease-in-out calc(var(--t) * 500ms + var(--d) * 380ms) infinite; }
+    #mm-preloader .mm-pl-petal { animation: mm-pl-fall var(--dur) linear calc(var(--t) * 300ms + var(--d)) infinite; }
+    #mm-preloader .mm-pl-petal i { animation: mm-pl-flutter calc(var(--dur) / 3) ease-in-out calc(var(--d) * -1) infinite alternate; }
+    .mm-pl-play .mm-pl-name span {
+      animation: mm-pl-rise calc(var(--t) * 1300ms) cubic-bezier(0.22, 0.61, 0.36, 1) calc(var(--t) * (450ms + var(--i) * 60ms)) both;
+    }
+    .mm-pl-play .mm-pl-role i { animation: mm-pl-line calc(var(--t) * 1000ms) cubic-bezier(0.65, 0, 0.35, 1) calc(var(--t) * 1550ms) both; }
+    .mm-pl-play .mm-pl-role b { animation: mm-pl-poet calc(var(--t) * 1200ms) cubic-bezier(0.22, 0.61, 0.36, 1) calc(var(--t) * 1800ms) both; }
 
-    @keyframes mm-pl-spread {
-      from { transform: translateX(var(--from)); }
-      to { transform: none; }
-    }
     @keyframes mm-pl-fade {
       from { opacity: 0; }
       to { opacity: 1; }
     }
-    @keyframes mm-pl-shine {
-      from { background-position: 100% 0, 0 0; }
-      to { background-position: 0% 0, 0 0; }
+    @keyframes mm-pl-turn {
+      to { transform: rotate(-360deg); }
     }
-    @keyframes mm-pl-sea {
-      0% { opacity: 0; transform: scale(1.14); }
-      22% { opacity: 1; }
-      100% { opacity: 1; transform: scale(1.02); }
+    @keyframes mm-pl-turn-cw {
+      to { transform: rotate(360deg); }
     }
-    @keyframes mm-pl-cosmos {
-      from { opacity: 0; transform: translateY(-16%) scale(1.08); }
+    @keyframes mm-pl-breathe {
+      from { opacity: 0.25; transform: scale(0.85); }
+      to { opacity: 0.7; transform: scale(1.15); }
+    }
+    @keyframes mm-pl-run {
+      from { stroke-dashoffset: 0.12; }
+      to { stroke-dashoffset: -1; }
+    }
+    @keyframes mm-pl-node-on {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0) rotate(-60deg); }
+      55% { opacity: 1; transform: translate(-50%, -50%) scale(1.45) rotate(8deg); }
+      100% { opacity: 0.95; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+    }
+    @keyframes mm-pl-node-pulse {
+      0%, 100% { opacity: 0.95; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+      50% { opacity: 0.55; transform: translate(-50%, -50%) scale(0.7) rotate(25deg); }
+    }
+    @keyframes mm-pl-glint {
+      0%, 30%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0) rotate(0deg); }
+      12% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(45deg); }
+    }
+    @keyframes mm-pl-sheen {
+      0% { transform: translate3d(-60%, 0, 0) rotate(12deg); }
+      55%, 100% { transform: translate3d(340%, 0, 0) rotate(12deg); }
+    }
+    @keyframes mm-pl-mist-in {
+      from { opacity: 0; }
+      to { opacity: var(--o); }
+    }
+    @keyframes mm-pl-mist {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(var(--dx), var(--dy), 0) scale(1.12); }
+    }
+    @keyframes mm-pl-rays-in {
+      from { opacity: 0; }
+      to { opacity: 0.32; }
+    }
+    @keyframes mm-pl-shoot {
+      0% { opacity: 0; transform: rotate(var(--a)) translate3d(-22vw, 0, 0) scaleX(0.3); }
+      15% { opacity: 1; }
+      70% { opacity: 1; transform: rotate(var(--a)) translate3d(10vw, 0, 0) scaleX(1); }
+      100% { opacity: 0; transform: rotate(var(--a)) translate3d(22vw, 0, 0) scaleX(0.6); }
+    }
+    @keyframes mm-pl-zoom {
+      from { transform: scale(1.1); }
+      to { transform: scale(1); }
+    }
+    @keyframes mm-pl-rise {
+      from { opacity: 0; transform: translate3d(0, 0.32em, 0) scale(0.96); }
       to { opacity: 1; transform: none; }
     }
-    @keyframes mm-pl-galaxy {
-      from { opacity: 0; transform: scale(0.35) rotate(-70deg); }
+    @keyframes mm-pl-line {
+      to { transform: scaleX(1); }
+    }
+    @keyframes mm-pl-poet {
+      from { opacity: 0; transform: translate3d(0, 0.45em, 0); }
       to { opacity: 1; transform: none; }
-    }
-    @keyframes mm-pl-drift {
-      from { transform: none; }
-      to { transform: rotate(9deg) scale(1.04); }
-    }
-    @keyframes mm-pl-draw {
-      to { stroke-dashoffset: 0; }
     }
     @keyframes mm-pl-twinkle {
       0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(0deg); }
       45% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(45deg); }
-      70% { opacity: 0.6; transform: translate(-50%, -50%) scale(0.7) rotate(70deg); }
+      70% { opacity: 0.65; transform: translate(-50%, -50%) scale(0.72) rotate(70deg); }
     }
-    @keyframes mm-pl-flare {
-      0% { opacity: 0; transform: scale(0) rotate(-120deg); }
-      55% { opacity: 1; transform: scale(1.6) rotate(10deg); }
-      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    @keyframes mm-pl-fall {
+      0% { opacity: 0; transform: translate3d(0, -8vh, 0); }
+      10% { opacity: 0.95; }
+      85% { opacity: 0.95; }
+      100% { opacity: 0; transform: translate3d(var(--dx), 108vh, 0); }
     }
-    @keyframes mm-pl-pulse {
-      0%, 100% { transform: scale(1) rotate(0deg); }
-      50% { transform: scale(1.2) rotate(45deg); }
-    }
-
-    /* ---------- Exit (src/opening.js) ----------
-       The scene dissolves into the page while the name either glides into the hero, turning from gold
-       to the hero's magenta (.mm-pl-land), or, on pages without the hero, melts away (.mm-pl-dissolve) */
-    #mm-preloader.mm-preloader-done .mm-pl-scene {
-      opacity: 0;
-      transition: opacity 1s ease-in-out 0.45s;
-    }
-    #mm-preloader.mm-preloader-done .mm-pl-flourish {
-      opacity: 0;
-      transition: opacity 0.45s ease;
-    }
-    .mm-pl-land .mm-pl-name span {
-      -webkit-text-fill-color: currentColor;
-      -webkit-text-stroke-color: currentColor;
-      filter: drop-shadow(0 0 0 rgba(84, 44, 12, 0)) drop-shadow(0 0 0 rgba(255, 210, 130, 0));
-      transition: -webkit-text-fill-color 0.7s ease 0.45s, -webkit-text-stroke-color 0.7s ease 0.45s, filter 0.7s ease 0.3s;
-    }
-    #mm-preloader.mm-pl-dissolve { pointer-events: none; }
-    .mm-pl-dissolve .mm-pl-name {
-      opacity: 0;
-      transform: scale(1.05);
-      filter: blur(10px);
-      transition: opacity 0.8s ease, filter 0.8s ease, transform 0.8s ease-out;
+    @keyframes mm-pl-flutter {
+      from { transform: rotate(-30deg) scaleX(1); }
+      to { transform: rotate(40deg) scaleX(0.45); }
     }
 
-    /* ---------- Phones ---------- */
+    /* ---------- Exit (src/opening.js): everything fades softly into the page ---------- */
+    #mm-preloader.mm-preloader-done {
+      opacity: 0;
+      pointer-events: none;
+    }
+    /* the words leave first, so they never ghost over the hero */
+    #mm-preloader.mm-preloader-done .mm-pl-words {
+      opacity: 0;
+      transform: translate3d(0, -0.6rem, 0) scale(1.02);
+      transition:
+        opacity calc(var(--t) * 550ms) ease-out,
+        transform calc(var(--t) * 1000ms) cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ---------- Phones: a larger painting, set so the galaxy and the starfish stay in view ---------- */
     @media (orientation: portrait) {
-      .mm-pl-sea { object-position: 58% 50%; }
-      .mm-pl-cosmos { height: 50vh; object-position: 46% 0; } /* violet into gold, over the painting's upper starfish */
-      .mm-pl-galaxy { left: -6vw; top: 2vh; width: min(64vw, 40vh); }
-      .mm-pl-swirls { display: none; } /* drawn for wide screens; they would stretch here */
-      .mm-pl-halo { height: min(34vh, 300px); }
+      .mm-pl-art {
+        width: min(100vh, 140vw);
+        height: min(100vh, 140vw);
+        margin: 0;
+        left: auto;
+        right: -8vw;
+        top: 50%;
+        transform-origin: 70% 50%;
+        translate: 0 -50%;
+      }
+      .mm-pl-art {
+        -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent);
+        mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent);
+      }
+      .mm-pl-glow { height: min(40vh, 360px); }
+      .mm-pl-role { margin-top: 0.7em; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .mm-pl-play .mm-pl-scene .mm-pl-sea,
-      .mm-pl-play .mm-pl-cosmos,
-      .mm-pl-play .mm-pl-galaxy,
-      .mm-pl-play .mm-pl-swirls,
-      .mm-pl-play .mm-pl-halo,
-      .mm-pl-play .mm-pl-spark { animation: mm-pl-fade 0.4s ease both; }
-      .mm-pl-play .mm-pl-swirls path,
-      .mm-pl-play .mm-pl-flourish path { animation: none; stroke-dashoffset: 0; }
-      .mm-pl-play .mm-pl-twinkle { animation: none; opacity: 0.8; transform: translate(-50%, -50%); }
-      .mm-pl-play .mm-pl-name span { animation: mm-pl-fade 0.4s ease both; }
-      #mm-preloader.mm-preloader-done .mm-pl-scene { transition: opacity 0.4s ease; }
-      .mm-pl-dissolve .mm-pl-name { transform: none; transition: none; }
+      .mm-pl-on .mm-pl-art { animation: mm-pl-fade 0.4s ease both; }
+      .mm-pl-petal,
+      .mm-pl-shoot,
+      .mm-pl-path,
+      .mm-pl-sheen,
+      .mm-pl-glint,
+      .mm-pl-rays { display: none; }
+      #mm-preloader .mm-pl-galaxy img,
+      #mm-preloader .mm-pl-galaxy::after,
+      #mm-preloader .mm-pl-mist { animation: none; }
+      .mm-pl-on .mm-pl-node { animation: mm-pl-fade 0.4s ease both; transform: translate(-50%, -50%); }
+      #mm-preloader .mm-pl-twinkle { animation: none; opacity: 0.85; transform: translate(-50%, -50%); }
+      .mm-pl-play .mm-pl-name span,
+      .mm-pl-play .mm-pl-role b { animation: mm-pl-fade 0.4s ease both; }
+      .mm-pl-play .mm-pl-role i { animation: none; transform: none; }
+      #mm-preloader { transition-duration: 0.4s; }
+      #mm-preloader.mm-preloader-done .mm-pl-words { transform: none; }
     }
   </style>
 </head>
@@ -357,55 +544,71 @@
 <body>
   <div id="mm-preloader" aria-hidden="true">
     <div class="mm-pl-scene">
-      <picture>
-        <source media="(orientation: landscape)" srcset="/opening/sea-wide.webp">
-        <img class="mm-pl-sea" src="/opening/sea.webp" srcset="/opening/sea-sm.webp 720w, /opening/sea.webp 1280w"
-          sizes="70vh" alt="" fetchpriority="high">
-      </picture>
-      <img class="mm-pl-cosmos" src="/opening/cosmos.webp" alt="" fetchpriority="high">
-      <div class="mm-pl-galaxy"><img src="/opening/galaxy.svg" alt=""></div>
-      <svg class="mm-pl-swirls" viewBox="0 0 1000 600" preserveAspectRatio="none">
-        <path pathLength="1" d="M1010,92 C930,70 860,104 858,160 C856,214 914,232 948,204 C976,180 958,140 926,148" />
-        <path pathLength="1" d="M-10,500 C90,462 200,478 238,532 C262,566 238,600 204,590" />
-        <path pathLength="1" d="M700,610 C730,540 820,520 872,548 C918,572 912,626 880,632" />
-      </svg>
-      <i class="mm-pl-twinkle" style="--x:30%;--y:9%;--s:34px;--d:0"></i>
-      <i class="mm-pl-twinkle" style="--x:46%;--y:20%;--s:22px;--d:3"></i>
-      <i class="mm-pl-twinkle" style="--x:62%;--y:7%;--s:28px;--d:1"></i>
-      <i class="mm-pl-twinkle" style="--x:84%;--y:24%;--s:40px;--d:4"></i>
-      <i class="mm-pl-twinkle" style="--x:9%;--y:40%;--s:26px;--d:2"></i>
-      <i class="mm-pl-twinkle" style="--x:93%;--y:56%;--s:24px;--d:5"></i>
-      <i class="mm-pl-twinkle" style="--x:16%;--y:80%;--s:30px;--d:6"></i>
-      <i class="mm-pl-twinkle" style="--x:72%;--y:90%;--s:22px;--d:7"></i>
-      <div class="mm-pl-halo"></div>
+      <img class="mm-pl-wash" src="/opening/nebula-wash.webp" alt="">
+      <div class="mm-pl-art">
+        <img class="mm-pl-base" src="/opening/nebula.webp" srcset="/opening/nebula-sm.webp 800w, /opening/nebula.webp 1254w"
+          sizes="100vh" alt="" fetchpriority="high">
+        <div class="mm-pl-galaxy"><img src="/opening/galaxy.webp" alt="" fetchpriority="high"></div>
+        <svg class="mm-pl-path" viewBox="0 0 1254 1254"><path pathLength="1" d="M78,326 L128,290 L166,222 L215,138 L297,99 L382,52" /></svg>
+        <i class="mm-pl-node" style="--x:6.22%;--y:26%;--s:4.6%;--o:0"></i>
+        <i class="mm-pl-node" style="--x:10.21%;--y:23.13%;--s:3%;--o:1"></i>
+        <i class="mm-pl-node" style="--x:13.24%;--y:17.7%;--s:4.2%;--o:2"></i>
+        <i class="mm-pl-node" style="--x:8.37%;--y:11%;--s:6.4%;--o:2.5"></i>
+        <i class="mm-pl-node" style="--x:17.15%;--y:11%;--s:3%;--o:3"></i>
+        <i class="mm-pl-node" style="--x:20.97%;--y:13.16%;--s:3%;--o:3.5"></i>
+        <i class="mm-pl-node" style="--x:23.68%;--y:7.89%;--s:3.4%;--o:4"></i>
+        <i class="mm-pl-node" style="--x:30.46%;--y:4.15%;--s:5%;--o:5"></i>
+        <div class="mm-pl-sheen"></div>
+        <i class="mm-pl-glint" style="--x:84.13%;--y:72.41%;--s:3.4%;--d:0"></i>
+        <i class="mm-pl-glint" style="--x:92.66%;--y:81.34%;--s:3%;--d:1"></i>
+        <i class="mm-pl-glint" style="--x:85.09%;--y:91.87%;--s:3.2%;--d:2"></i>
+        <i class="mm-pl-glint" style="--x:71.45%;--y:89.71%;--s:2.8%;--d:3"></i>
+        <i class="mm-pl-glint" style="--x:70.81%;--y:78.15%;--s:3%;--d:4"></i>
+        <i class="mm-pl-glint" style="--x:80.54%;--y:80.54%;--s:2.4%;--d:2.5"></i>
+        <i class="mm-pl-twinkle" style="--x:60.6%;--y:87.3%;--s:2.2%;--d:1"></i>
+        <i class="mm-pl-twinkle" style="--x:66.2%;--y:86.1%;--s:1.8%;--d:4"></i>
+        <i class="mm-pl-twinkle" style="--x:91.7%;--y:70.2%;--s:2%;--d:2"></i>
+        <i class="mm-pl-twinkle" style="--x:94.9%;--y:76.6%;--s:1.8%;--d:6"></i>
+        <i class="mm-pl-twinkle" style="--x:93.3%;--y:89.3%;--s:2.2%;--d:3"></i>
+        <i class="mm-pl-twinkle" style="--x:90.9%;--y:34.6%;--s:3.4%;--d:5"></i>
+        <i class="mm-pl-twinkle" style="--x:82.1%;--y:62.6%;--s:2.6%;--d:0"></i>
+      </div>
+      <span class="mm-pl-mist" style="--x:18%;--y:72%;--w:70vmax;--c:rgba(255,236,246,0.85);--o:0.55;--dx:8vw;--dy:-4vh;--dur:11s"></span>
+      <span class="mm-pl-mist" style="--x:86%;--y:30%;--w:60vmax;--c:rgba(226,196,250,0.8);--o:0.45;--dx:-7vw;--dy:5vh;--dur:13s"></span>
+      <span class="mm-pl-mist" style="--x:60%;--y:96%;--w:56vmax;--c:rgba(255,222,205,0.8);--o:0.5;--dx:-6vw;--dy:-6vh;--dur:9s"></span>
+      <div class="mm-pl-rays"></div>
+      <div class="mm-pl-tint"></div>
+      <div class="mm-pl-glow"></div>
+      <i class="mm-pl-twinkle" style="--x:22%;--y:12%;--s:30px;--d:0"></i>
+      <i class="mm-pl-twinkle" style="--x:90%;--y:36%;--s:34px;--d:5"></i>
+      <i class="mm-pl-twinkle" style="--x:8%;--y:44%;--s:24px;--d:2"></i>
+      <i class="mm-pl-twinkle" style="--x:94%;--y:66%;--s:22px;--d:6"></i>
+      <i class="mm-pl-twinkle" style="--x:14%;--y:78%;--s:28px;--d:4"></i>
+      <i class="mm-pl-shoot" style="--x:14%;--y:16%;--a:24deg;--d:1100ms"></i>
+      <i class="mm-pl-shoot" style="--x:78%;--y:8%;--a:148deg;--d:2700ms"></i>
+      <span class="mm-pl-petal" style="--x:58%;--s:17px;--dx:-6vw;--dur:7.5s;--d:0s"><i></i></span>
+      <span class="mm-pl-petal is-blue" style="--x:76%;--s:16px;--dx:-9vw;--dur:8.5s;--d:0.6s"><i></i></span>
+      <span class="mm-pl-petal" style="--x:88%;--s:19px;--dx:-12vw;--dur:9s;--d:1.4s"><i></i></span>
+      <span class="mm-pl-petal" style="--x:68%;--s:15px;--dx:-4vw;--dur:6.8s;--d:2.2s"><i></i></span>
+      <span class="mm-pl-petal is-blue" style="--x:94%;--s:17px;--dx:-14vw;--dur:8s;--d:3s"><i></i></span>
+      <span class="mm-pl-petal" style="--x:30%;--s:14px;--dx:5vw;--dur:9.5s;--d:1s"><i></i></span>
+      <span class="mm-pl-petal" style="--x:82%;--s:16px;--dx:-7vw;--dur:7.2s;--d:3.8s"><i></i></span>
+      <span class="mm-pl-petal is-blue" style="--x:12%;--s:15px;--dx:6vw;--dur:10s;--d:2.6s"><i></i></span>
     </div>
-    <div class="mm-pl-name">Madhushree Das</div>
-    <div class="mm-pl-flourish">
-      <svg viewBox="0 0 1000 66" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="mm-pl-gold" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0" stop-color="#F7D88C" stop-opacity="0" />
-            <stop offset="0.22" stop-color="#E2A54A" />
-            <stop offset="0.5" stop-color="#FFF4D2" />
-            <stop offset="0.78" stop-color="#E2A54A" />
-            <stop offset="1" stop-color="#F7D88C" stop-opacity="0" />
-          </linearGradient>
-        </defs>
-        <path pathLength="1" d="M500,33 C420,38 330,52 230,46 C140,41 70,26 10,30" />
-        <path pathLength="1" d="M500,33 C580,28 670,14 770,20 C860,25 930,40 990,36" />
-      </svg>
-      <span class="mm-pl-spark"></span>
+    <div class="mm-pl-words">
+      <div class="mm-pl-name">Madhushree Das</div>
+      <div class="mm-pl-role"><i></i><b>Poet</b><i></i></div>
     </div>
   </div>
   <script>
-    // Play the opening once its font and the two paintings have loaded (capped so a slow network never stalls
-    // the page), then expose a promise that resolves once the scene has played. A click or tap skips ahead.
+    // Play the opening once its fonts and the painting have loaded (capped so a slow network never stalls
+    // the page), then expose a promise that resolves once the words have settled. A click or tap skips ahead.
     (function () {
-      var LOAD_TIMEOUT_MS = 3000;
+      var LOAD_TIMEOUT_MS = 2000;
       var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       // The full opening belongs to the home page; other pages get a quicker version
-      var timeScale = reduced ? 0.2 : location.pathname === '/' ? 1 : 0.5;
-      var SCENE_MS = reduced ? 900 : 4400 * timeScale; // name, flourish, star and shine, plus a short hold
+      var timeScale = reduced ? 0.4 : location.pathname === '/' ? 1 : 0.55;
+      var SCENE_MS = reduced ? 900 : 3600 * timeScale; // name, "Poet" and a short hold
 
       var preloader = document.getElementById('mm-preloader');
       var name = preloader.querySelector('.mm-pl-name');
@@ -419,12 +622,6 @@
       preloader.style.setProperty('--t', timeScale);
 
       function play() {
-        var fontSize = parseFloat(getComputedStyle(name).fontSize);
-        var centre = name.offsetWidth / 2;
-        letters.forEach(function (letter) {
-          var offset = centre - (letter.offsetLeft + letter.offsetWidth / 2);
-          letter.style.setProperty('--from', offset / fontSize + 'em');
-        });
         preloader.classList.add('mm-pl-play');
         return new Promise(function (resolve) {
           setTimeout(resolve, SCENE_MS);
@@ -439,12 +636,19 @@
         });
       }
 
-      var fontReady = document.fonts && document.fonts.load
-        ? document.fonts.load('400 1em "Marcellus"', 'MADHUSHREE DAS').catch(function () {})
+      var fontsReady = document.fonts && document.fonts.load
+        ? Promise.all([
+            document.fonts.load('700 1em "Cinzel Decorative"', 'Madhushree Das'),
+            document.fonts.load('400 1em "Marcellus"', 'POET')
+          ]).catch(function () {})
         : Promise.resolve();
-      var paintings = Array.prototype.map.call(preloader.querySelectorAll('.mm-pl-sea, .mm-pl-cosmos'), loaded);
+      // The sky, stars and petals start at once; the painting fades in as soon as it has loaded
+      var painting = Promise.all(Array.prototype.map.call(preloader.querySelectorAll('.mm-pl-art img'), loaded)).then(function () {
+        preloader.classList.add('mm-pl-on');
+      });
       var timeout = new Promise(function (resolve) { setTimeout(resolve, LOAD_TIMEOUT_MS); });
-      window.mmPreloaderShown = Promise.race([Promise.all([fontReady].concat(paintings)), timeout]).then(play);
+      timeout.then(function () { preloader.classList.add('mm-pl-on'); });
+      window.mmPreloaderShown = Promise.race([Promise.all([fontsReady, painting]), timeout]).then(play);
     })();
   </script>
   <div id="root"></div>

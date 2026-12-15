@@ -15433,3 +15433,51 @@ textarea,
     letter-spacing: 0.12em;
   }
 }
+
+/* =====================================================================
+   "POETRY | FREE VERSE | ENGLISH" on the home page and /books (client,
+   2026-12-15): directly under each image, centred on it, in the same small
+   spaced capitals as the book pages: plum words, magenta bars.
+   - Cards: the cover's bottom gap is shortened so the line belongs to the
+     cover, and the title follows a little below.
+   - Latest / Debut features: under the book photograph, inside the
+     photo's column so it centres on the photo, not the page.
+   ===================================================================== */
+.mm-book-tags--card,
+.mm-book-tags--feature {
+  color: var(--text-heading);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.mm-book-tags--card .mm-book-tags-sep,
+.mm-book-tags--feature .mm-book-tags-sep {
+  color: var(--primary);
+  margin: 0 0.7em;
+}
+
+.insp-product-card .insp-product-media {
+  padding-bottom: 1rem;
+}
+
+.mm-book-tags--card {
+  margin: 0 0 0.85rem;
+}
+
+.mm-book-tags--feature {
+  margin: 1.1rem 0 0;
+}
+
+@media (max-width: 480px) {
+  .mm-book-tags--card,
+  .mm-book-tags--feature {
+    font-size: 0.7rem !important; /* the global phone paragraph rule would shrink it further */
+    letter-spacing: 0.12em;
+  }
+
+  .mm-book-tags--feature {
+    margin-top: 1rem;
+  }
+}
