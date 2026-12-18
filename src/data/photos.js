@@ -1,3 +1,5 @@
+import newGalleryAddition from '../assets/newgalleryaddition.jpg';
+
 // Photography of the author and her books. Files live in src/assets/photos/:
 // "<name>-sm.webp" (720px) is used in grids, "<name>.webp" (1600px) opens full size.
 // Covers have only the one size.
@@ -81,6 +83,16 @@ const P = {
   blackJacket: photo('poet-black-jacket', 'Portrait of Madhushree Das', 'Portrait', '62% 30%'),
   brickArch: photo('poet-brick-arch', 'Madhushree Das with her book beneath an old brick arch', 'Beneath the old arch', '50% 45%'),
   goldenFrame: photo('poet-golden-frame', `Madhushree Das holding ${STARFISH}`, 'The mystic and her starfish', '50% 30%'),
+  courtyardStarfish: {
+    id: 'poet-courtyard-starfish',
+    src: newGalleryAddition,
+    thumb: newGalleryAddition,
+    width: 3391,
+    height: 3416,
+    alt: `Madhushree Das in a blue lace dress holding ${STARFISH}`,
+    caption: `With ${STARFISH}`,
+    position: '62% 35%'
+  },
 
   // The books
   together: photo('books-together-piano', `${CARAVAN} and ${STARFISH} resting on sheet music`, 'Both collections, side by side'),
@@ -125,12 +137,16 @@ const flyer = (n, [width, height], alt) => ({
 });
 
 export const FLYERS = [
-  // Book flyers first: on phones the flyers sit two to a row, and these two share a shape.
+  // Book flyers (two to a row on phones, sharing a shape).
   flyer(4, [509, 720], `Book flyer for ${STARFISH} and ${CARAVAN}, with the covers, buy-now QR codes and contact details for Mystic Mithi`),
-  flyer(5, [509, 720], `Book flyer with Madhushree Das holding ${STARFISH}, both book covers and her quote: Poetry is the entropy of the Universe, ecstatic!`),
-  flyer(1, [480, 720], 'Poem flyer: Sunshine in a Rainbow, Sinned with Words and Light in the Darkness, set beside illustrations of a rainbow, two lovers and a rose'),
-  flyer(2, [480, 720], `Poem flyer: lines from ${CARAVAN} and Trail of Thames, with the book cover, a red rose and a water lily`),
-  flyer(3, [480, 720], 'Poem flyer: Story, Incarnation and Riviera to the Rhine, with bluebells, a cross against the sun and the Rhine')
+  flyer(5, [509, 720], `Book flyer with Madhushree Das holding ${STARFISH}, both book covers and her quote: Poetry is the entropy of the Universe, ecstatic!`)
+];
+
+export const COLLAGES = [
+  // Poem collages, shown under their own "Collages" heading on /portfolio.
+  flyer(1, [480, 720], 'Poem collage: Sunshine in a Rainbow, Sinned with Words and Light in the Darkness, set beside illustrations of a rainbow, two lovers and a rose'),
+  flyer(2, [480, 720], `Poem collage: lines from ${CARAVAN} and Trail of Thames, with the book cover, a red rose and a water lily`),
+  flyer(3, [480, 720], 'Poem collage: Story, Incarnation and Riviera to the Rhine, with bluebells, a cross against the sun and the Rhine')
 ];
 
 // The original watercolours behind the two covers. Files live in src/assets/book_cover_art/ as
@@ -180,11 +196,11 @@ export const galleryGroups = [
   {
     id: 'author',
     label: 'Author Photos',
-    // Five photos: three across, then two centred, reads better than four and one.
+    // Six photos: two even rows of three.
     threeAcross: true,
     photos: [
       P.redWall, P.vinesBook, P.stripedWall,
-      P.vinesFull, P.terraceGarden
+      P.vinesFull, P.terraceGarden, P.courtyardStarfish
     ]
   },
   {

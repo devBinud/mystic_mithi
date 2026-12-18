@@ -112,7 +112,7 @@ export default function BookDetailPage() {
 
           {/* Right Column: Book Details */}
           <div>
-            <h1 style={{ fontFamily: 'var(--font-name)', fontSize: 'clamp(2.2rem, 3.8vw, 3.2rem)', fontWeight: 400, WebkitTextStroke: '0.02em currentColor', color: 'var(--primary)', margin: '0 0 0.5rem 0', textTransform: 'uppercase', lineHeight: 1.15 }}>
+            <h1 className="mm-book-detail-title" style={{ fontFamily: 'var(--font-script)', fontSize: 'clamp(2.5rem, 4.5vw, 3.6rem)', fontWeight: 400, WebkitTextStroke: '0.025em currentColor', color: 'var(--primary)', margin: '0 0 0.5rem 0', textTransform: 'none', letterSpacing: '0.005em', lineHeight: 1.15 }}>
               <BookTitle book={book} />
             </h1>
             <p className="mm-book-subtitle" style={{ fontSize: '1.1rem', fontStyle: 'italic', margin: '0 0 1.25rem 0' }}>

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { FaGoodreadsG } from 'react-icons/fa6';
+import { FaGoodreadsG, FaAmazon } from 'react-icons/fa6';
 import PageHeader from '../components/PageHeader';
 import VideoTestimonial from '../components/VideoTestimonial';
 import { reviews, AUTHOR_LINKS } from '../data/portfolio';
@@ -35,6 +35,9 @@ export default function ReviewsPage() {
           <div className="mm-page-cta-actions">
             <a href={AUTHOR_LINKS.goodreads} target="_blank" rel="noopener noreferrer" className="btn-insp-primary">
               <FaGoodreadsG size={14} /> Review on Goodreads
+            </a>
+            <a href={AUTHOR_LINKS.amazon} target="_blank" rel="noopener noreferrer" className="btn-insp-primary">
+              <FaAmazon size={14} /> Review on Amazon
             </a>
             <Link to="/contact" className="btn-insp-secondary">
               Send a Note

@@ -14,6 +14,7 @@ import heroPhotoSm from '../assets/mam-hero-sm.webp';
 import { getBooks, getBookById } from '../admin/adminStore';
 import BookCard from '../components/BookCard';
 import BookTags from '../components/BookTags';
+import { HeroAuthorWordmark } from '../components/AuthorWordmark';
 import { reviews, interviews, publishedPoems, awards, libraryFootprint, libraryCount, footprintMarkers, AUTHOR_LINKS } from '../data/portfolio';
 import YourQuoteIcon from '../components/YourQuoteIcon';
 import FootprintGlobe from '../components/FootprintGlobe';
@@ -197,7 +198,7 @@ export default function HomePage() {
         </div>
         <div className="mm-hero-name">
           {/* The opening name animation (src/opening.js) lands on this heading */}
-          <h1>Madhushree Das</h1>
+          <HeroAuthorWordmark />
           <p>Poet <span aria-hidden="true">|</span> Author <span aria-hidden="true">|</span> Literary Creator</p>
         </div>
       </section>

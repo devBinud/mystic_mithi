@@ -250,7 +250,7 @@ export default function AboutPage() {
       {/* Author statement */}
       <section className="mm-about-statement">
         <div className="insp-container">
-          <span className="insp-eyebrow">AUTHOR STATEMENT</span>
+          <span className="insp-eyebrow">POETRY FOR ALL</span>
           <blockquote>&ldquo;{AUTHOR_STATEMENT}&rdquo;</blockquote>
           <span className="mm-about-statement-name">{AUTHOR.name}</span>
         </div>

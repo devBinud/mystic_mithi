@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { FaArrowRight } from 'react-icons/fa6';
 import PageHeader from '../components/PageHeader';
 import Lightbox from '../components/Lightbox';
-import { FLYERS } from '../data/photos';
+import { FLYERS, COLLAGES } from '../data/photos';
 import cardProfile from '../assets/visiting_card/vcard1.jpg';
 import cardMysticMithi from '../assets/visiting_card/vcard2.jpg';
 import cardLiterary from '../assets/visiting_card/vcard3.jpg';
@@ -32,15 +32,21 @@ const VISITING_CARDS = [
   }
 ];
 
-// Portfolio & Print Designs: visiting cards (shown as-is, not clickable) and flyers (open full size).
+const ALL_PRINT_PIECES = [...FLYERS, ...COLLAGES];
+const PRINT_SECTIONS = [
+  { label: 'Flyers', items: FLYERS, offset: 0, className: 'mm-print-flyers' },
+  { label: 'Collages', items: COLLAGES, offset: FLYERS.length, className: 'mm-print-flyers mm-print-collages' }
+];
+
+// Portfolio & Print Designs: visiting cards (shown as-is, not clickable), flyers, and collages (open full size).
 export default function PrintDesignsPage() {
-  const [openFlyer, setOpenFlyer] = useState(-1);
+  const [openIndex, setOpenIndex] = useState(-1);
 
   return (
     <div className="insp-page-wrapper mm-section-page mm-sky-page">
       <div className="insp-container">
-        <PageHeader eyebrow="CARDS & FLYERS" title="Portfolio & Print Designs.">
-          Visiting cards and flyers made for her books and poems.
+        <PageHeader eyebrow="CARDS, FLYERS & COLLAGES" title="Portfolio & Print Designs.">
+          Visiting cards, flyers and poem collages made for her books and poems.
         </PageHeader>
 
         <section className="mm-print-section" aria-label="Visiting cards">
@@ -62,30 +68,32 @@ export default function PrintDesignsPage() {
           </div>
         </section>
 
-        <section className="mm-print-section" aria-label="Flyers">
-          <div className="mm-divider"><span>Flyers</span></div>
-          <div className="mm-print-flyers">
-            {FLYERS.map((flyer, i) => (
-              <button
-                key={flyer.id}
-                type="button"
-                className="mm-print-flyer"
-                style={{ '--ar': flyer.width / flyer.height }}
-                onClick={() => setOpenFlyer(i)}
-                aria-label={`View larger: ${flyer.alt}`}
-              >
-                <img
-                  src={flyer.thumb}
-                  alt={flyer.alt}
-                  width={flyer.width}
-                  height={flyer.height}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </button>
-            ))}
-          </div>
-        </section>
+        {PRINT_SECTIONS.map(({ label, items, offset, className }) => (
+          <section key={label} className="mm-print-section" aria-label={label}>
+            <div className="mm-divider"><span>{label}</span></div>
+            <div className={className}>
+              {items.map((item, i) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="mm-print-flyer"
+                  style={{ '--ar': item.width / item.height }}
+                  onClick={() => setOpenIndex(offset + i)}
+                  aria-label={`View larger: ${item.alt}`}
+                >
+                  <img
+                    src={item.thumb}
+                    alt={item.alt}
+                    width={item.width}
+                    height={item.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </button>
+              ))}
+            </div>
+          </section>
+        ))}
 
         <div className="mm-page-cta">
           <p>Would you like a signed copy of her books?</p>
@@ -100,7 +108,7 @@ export default function PrintDesignsPage() {
         </div>
       </div>
 
-      <Lightbox photos={FLYERS} index={openFlyer} onChange={setOpenFlyer} />
+      <Lightbox photos={ALL_PRINT_PIECES} index={openIndex} onChange={setOpenIndex} />
     </div>
   );
 }
