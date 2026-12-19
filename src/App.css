@@ -15762,27 +15762,28 @@ textarea,
   justify-content: center;
   white-space: nowrap;
   font-family: 'Cinzel Decorative', 'Cormorant Garamond', Georgia, serif;
-  font-weight: 900;
-  font-size: clamp(1.25rem, 5.2vw, 3.15rem) !important;
+  font-weight: 700;
+  font-size: clamp(1.55rem, 6.2vw, 3.15rem) !important;
   line-height: 1;
   letter-spacing: 0.01em;
   text-transform: none;
   margin: 0 auto clamp(0.25rem, 1.1vw, 0.65rem);
   padding: 0 0.08em;
-  color: #5E0B4E;
+  color: #C20E74;
   background: none;
-  -webkit-text-fill-color: #5E0B4E;
+  -webkit-text-fill-color: #C20E74;
   -webkit-text-stroke: 0;
-  filter: drop-shadow(0 2px 5px rgba(70, 3, 62, 0.16));
+  filter: drop-shadow(0 2px 5px rgba(194, 14, 116, 0.16));
 }
 
 .mm-hero-wordmark .mm-wordmark-text,
 .mm-hero-wordmark .mm-wordmark-r {
   display: inline-block;
   line-height: 0.92;
-  color: #5E0B4E;
+  font-weight: 700;
+  color: #C20E74;
   background: none;
-  -webkit-text-fill-color: #5E0B4E;
+  -webkit-text-fill-color: #C20E74;
   -webkit-text-stroke: 0;
 }
 
@@ -15848,9 +15849,9 @@ textarea,
 .mm-hero-poster .mm-hero-name p {
   display: block;
   margin: 0;
-  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-serif);
   font-weight: 800;
-  font-size: clamp(0.68rem, 2.75vw, 1.5rem) !important;
+  font-size: clamp(0.82rem, 3.15vw, 1.45rem) !important;
   letter-spacing: 0.03em;
   line-height: 1.15;
   text-transform: uppercase;
@@ -15858,21 +15859,21 @@ textarea,
   background: none;
   -webkit-background-clip: border-box;
   background-clip: border-box;
-  color: #C20E74;
-  -webkit-text-fill-color: #C20E74;
+  color: #125CB8;
+  -webkit-text-fill-color: #125CB8;
   -webkit-text-stroke: 0;
   filter: none;
 }
 
 .mm-hero-poster .mm-hero-name p span {
-  color: #C20E74;
-  -webkit-text-fill-color: #C20E74;
+  color: #125CB8;
+  -webkit-text-fill-color: #125CB8;
   -webkit-text-stroke: 0;
   margin: 0 0.2em;
   font-weight: 900;
 }
 
-/* Navbar & mobile drawer brand signature: solid-color Great Vibes cursive */
+/* Navbar & mobile drawer brand signature: bold, thick & large Great Vibes */
 .mm-navbar .mm-logo-script,
 .mobile-nav-drawer .mm-logo-drawer {
   display: inline-block;
@@ -15888,39 +15889,60 @@ textarea,
   background-clip: border-box;
   color: #C20E74;
   -webkit-text-fill-color: currentColor;
-  -webkit-text-stroke: 0.024em currentColor;
+  -webkit-text-stroke: 0.038em currentColor;
   filter: none;
 }
 
 .mm-navbar .mm-logo-script {
-  font-size: 2.85rem;
+  font-size: 3.15rem;
 }
 
 .mobile-nav-drawer .mm-logo-drawer {
-  font-size: 2.05rem;
+  font-size: 2.3rem;
 }
 
 @media (max-width: 1400px) {
   .mm-navbar .mm-logo-script {
-    font-size: 2.45rem;
+    font-size: 2.7rem;
   }
 }
 
 @media (max-width: 1240px) {
   .mm-navbar .mm-logo-script {
-    font-size: 2.15rem;
+    font-size: 2.4rem;
   }
 }
 
 @media (max-width: 1080px) {
+
+  .mm-navbar,
+  .mm-navbar.navbar-scrolled {
+    padding-left: 0.65rem;
+    padding-right: 0.85rem;
+  }
+
+  .mm-header {
+    gap: 0.5rem;
+  }
+
   .mm-navbar .mm-logo-script {
-    font-size: 2.35rem;
+    font-size: 2.65rem;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .mm-navbar,
+  .mm-navbar.navbar-scrolled {
+    padding-left: 0.45rem;
+    padding-right: 0.65rem;
   }
 }
 
 @media (max-width: 420px) {
   .mm-navbar .mm-logo-script {
-    font-size: 2rem;
+    font-size: 2.35rem;
   }
 }
 
@@ -15928,20 +15950,20 @@ textarea,
 
   .mm-navbar .mm-logo-script,
   .mobile-nav-drawer .mm-logo-drawer {
-    font-size: 1.75rem;
+    font-size: 2rem;
   }
 }
 
-/* Footer brand signature (dark plum-magenta surface): Cinzel Decorative Bold,
-   keeping its existing pink-gold-blue gradient */
+/* Footer brand signature (dark plum-magenta surface): cursive Great Vibes
+   matching the header font family, with its pink-gold-blue gradient */
 .mm-footer .mm-logo-script.mm-footer-logo {
-  font-family: 'Cinzel Decorative', Georgia, serif;
-  font-weight: 700;
+  font-family: var(--font-script);
+  font-weight: 400;
   font-synthesis: none;
-  font-size: clamp(2.2rem, 4.5vw, 3rem);
+  font-size: clamp(2.45rem, 4.5vw, 3.1rem);
   text-transform: none;
   line-height: 1.15;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.005em;
   padding: 0.05em 0.25em;
   background: linear-gradient(90deg, #FFB3D6 0%, #FFD58F 50%, #B9E8FF 100%);
   -webkit-background-clip: text;
@@ -15954,7 +15976,7 @@ textarea,
 
 @media (max-width: 420px) {
   .mm-footer .mm-logo-script.mm-footer-logo {
-    font-size: 1.85rem;
+    font-size: 2.35rem;
   }
 }
 
@@ -16267,4 +16289,232 @@ textarea,
 
 .insp-letter-sent p {
   color: #FFE5A5;
+}
+
+/* Portfolio & Print Designs section headings (Visiting Cards, Flyers, Collages):
+   Lora serif font family matching "A reader's video review", bold Royal Plum
+   (#5E0B4E) to contrast with the #C20E74 page title, with no side lines */
+.mm-print-section .mm-divider {
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.mm-print-section .mm-divider::before,
+.mm-print-section .mm-divider::after {
+  display: none;
+}
+
+.mm-print-section .mm-divider span {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  color: #5E0B4E;
+  -webkit-text-stroke: 0;
+}
+
+/* Announcement topbar: rich Royal Plum matching the website palette
+   with crisp white lettering across desktop & mobile */
+.mm-topbar {
+  background:
+    radial-gradient(ellipse 38% 160% at 50% 50%, rgba(164, 92, 169, 0.35), transparent 72%),
+    linear-gradient(90deg, #521F64 0%, #6E2C7B 28%, #82358D 50%, #6E2C7B 72%, #521F64 100%);
+  color: #FFFFFF;
+  box-shadow: inset 0 -1px 0 rgba(255, 224, 178, 0.22);
+}
+
+.mm-topbar-inner {
+  color: #FFFFFF;
+  -webkit-text-stroke: 0;
+  text-shadow: 0 1px 2px rgba(24, 6, 32, 0.28);
+}
+
+.mm-topbar .mm-topbar-social a[class] {
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: 0 2px 6px rgba(18, 4, 24, 0.45);
+}
+
+.mm-topbar .mm-topbar-social a:focus-visible {
+  outline-color: #FFFFFF;
+}
+
+@media (max-width: 850px) {
+  .mm-topbar {
+    background:
+      radial-gradient(ellipse 45% 150% at 50% 50%, rgba(164, 92, 169, 0.3), transparent 72%),
+      linear-gradient(90deg, #521F64 0%, #6E2C7B 30%, #82358D 50%, #6E2C7B 70%, #521F64 100%);
+    box-shadow: inset 0 -1px 0 rgba(255, 224, 178, 0.22);
+  }
+}
+
+/* Home "Explore the Books" heading: bold Marcellus capitals matching
+   "My Latest Poetry Publication", in Magenta Pink (#C20E74) with no side lines */
+.mm-books .mm-divider {
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+
+.mm-books .mm-divider::before,
+.mm-books .mm-divider::after {
+  display: none;
+}
+
+.mm-books .mm-divider span {
+  font-family: var(--font-name);
+  font-weight: 400;
+  font-synthesis: none;
+  font-size: clamp(1.45rem, 2.8vw, 2.1rem);
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: #C20E74;
+  -webkit-text-stroke: 0.04em currentColor;
+}
+
+/* About page photo trio: align all three images flush at identical 4:5 height */
+.mm-about-photos figure {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+}
+
+.mm-about-photos figure:nth-child(2) {
+  transform: none;
+}
+
+.mm-about-photos img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 640px) {
+  .mm-about-photos figure:nth-child(2) {
+    transform: none;
+  }
+}
+
+/* Interviews page: dreamy lavender-petal background image (with soft contrast
+   scrim so white quote lettering stays crisp) and green eyebrow label */
+.mm-feature-quote {
+  background:
+    linear-gradient(155deg, rgba(110, 44, 152, 0.32) 0%, rgba(92, 32, 132, 0.4) 100%),
+    url('./assets/interview-quote-bg.png') center / cover no-repeat;
+  color: #FFFFFF;
+}
+
+.mm-feature-quote::before {
+  color: #FFE082;
+  text-shadow: 0 2px 10px rgba(48, 12, 72, 0.45);
+}
+
+.mm-feature-quote blockquote {
+  color: #FFFFFF;
+  text-shadow: 0 2px 12px rgba(48, 12, 72, 0.52);
+}
+
+.mm-feature-quote span {
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 6px rgba(48, 12, 72, 0.5);
+}
+
+.mm-feature-kind {
+  color: #0B6B5D;
+  font-weight: 800;
+}
+
+.mm-feature-more-quotes blockquote {
+  box-shadow: none;
+  border-left: none;
+  padding-left: 0;
+}
+
+/* Book detail pages (both books): thick, bold Book Synopsis & Publication Details
+   headings in Magenta Pink (#C20E74), distinct green labels (#0B6B5D), and bold
+   Plum values (#5A1F63); also reinforce Contact chat subhead */
+.mm-contact-note h3 {
+  color: #C20E74;
+  font-weight: 800;
+}
+
+.mm-detail-heading {
+  font-family: var(--font-name);
+  font-size: 1.45rem;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #C20E74;
+  -webkit-text-stroke: 0.048em currentColor;
+  margin: 0 0 0.9rem;
+}
+
+.mm-detail-heading.is-sub {
+  font-size: 1.3rem;
+  margin-bottom: 1.05rem;
+}
+
+.mm-detail-fact-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0B6B5D;
+  -webkit-text-stroke: 0.015em currentColor;
+  margin-bottom: 0.15rem;
+}
+
+.mm-detail-fact-value {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #5A1F63;
+}
+
+/* Support hero portrait: square-cornered card frame matching Contact page */
+.mm-support-hero-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  isolation: isolate;
+}
+
+.mm-support-hero-frame::before {
+  content: '';
+  position: absolute;
+  inset: 1.5rem -1.25rem -1.25rem 1.5rem;
+  z-index: -1;
+  border-radius: 22px;
+  background: linear-gradient(140deg, #C4A0DC 0%, #DA39B5 55%, #EF806F 100%);
+  opacity: 0.55;
+}
+
+.mm-support-hero-photo img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 42%;
+  border-radius: 18px;
+  box-shadow: 0 2px 6px rgba(74, 26, 80, 0.12), 0 26px 48px -24px rgba(74, 26, 80, 0.55);
+}
+
+.mm-support-hero-photo figcaption {
+  margin-top: 2.3rem;
+}
+
+@media (max-width: 760px) {
+  .mm-support-hero-frame {
+    max-width: min(76vw, 320px);
+  }
+
+  .mm-support-hero-photo img {
+    border-radius: 14px;
+  }
 }

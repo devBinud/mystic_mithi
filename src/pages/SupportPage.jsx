@@ -11,7 +11,7 @@ import {
   FaXmark,
   FaShieldHeart
 } from 'react-icons/fa6';
-import portrait from '../assets/photos/poet-portrait-flower.webp';
+import portrait from '../assets/mam_image_new.jpg';
 import {
   ONE_TIME_AMOUNTS,
   ONE_TIME_DEFAULT,
@@ -406,7 +406,9 @@ export default function SupportPage() {
           </div>
 
           <figure className="mm-support-hero-photo">
-            <img src={portrait} alt="Madhushree Das with a flower" loading="eager" decoding="async" />
+            <span className="mm-support-hero-frame">
+              <img src={portrait} alt="Madhushree Das framed by yellow blossoms" loading="eager" decoding="async" />
+            </span>
             <figcaption>
               &ldquo;I hope that my words become companions to readers.&rdquo;
             </figcaption>

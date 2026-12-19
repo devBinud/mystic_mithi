@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marcellus&family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:wght@600;700&family=Josefin+Sans:wght@400;600;700&family=Lato:wght@400;700&family=Lora:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marcellus&family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:wght@600;700&family=Josefin+Sans:wght@400;600;700&family=Lato:wght@400;700&family=Lora:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap"
     rel="stylesheet">
   <!-- Preloader (shown instantly, removed by src/opening.js once the app is ready).
        A living pink nebula from the client's reference painting, built in layers: the galaxy really turns
@@ -40,11 +40,13 @@
        it, the starfish catches a sheen and glints, mist drifts, soft light rays turn, shooting stars cross
        and petals fall. Then "Madhushree Das" and "Poet". It fades away on its own; nothing flies into the
        hero. Only transform and opacity animate. Images in public/opening/. -->
-  <link rel="preload" as="image" href="/opening/nebula.webp" imagesrcset="/opening/nebula-sm.webp 800w, /opening/nebula.webp 1254w" imagesizes="100vh" fetchpriority="high">
+  <link rel="preload" as="image" href="/opening/nebula.webp"
+    imagesrcset="/opening/nebula-sm.webp 800w, /opening/nebula.webp 1254w" imagesizes="100vh" fetchpriority="high">
   <link rel="preload" as="image" href="/opening/galaxy.webp" fetchpriority="high">
   <style>
     #mm-preloader {
-      --t: 1; /* time scale, set by the script below: 1 on the home page, quicker elsewhere */
+      --t: 1;
+      /* time scale, set by the script below: 1 on the home page, quicker elsewhere */
       position: fixed;
       inset: 0;
       z-index: 99999;
@@ -66,6 +68,7 @@
       inset: 0;
       overflow: hidden;
     }
+
     /* The painting, softened (a tiny pre-blurred copy with the galaxy and starfish painted out), fills the screen behind; the painting itself sits on top whole,
        its edges melting into the soft copy, so the galaxy and the starfish are never cut off */
     .mm-pl-wash,
@@ -73,14 +76,18 @@
       position: absolute;
       opacity: 0;
     }
+
     .mm-pl-wash {
       inset: -8%;
       width: 116%;
       max-width: none;
       height: 116%;
-      object-fit: fill; /* stretched, so its edges carry the painting's edge colours right up to the painting */
-      filter: blur(18px) saturate(1.18); /* static: smooths and enriches the stretched copy */
+      object-fit: fill;
+      /* stretched, so its edges carry the painting's edge colours right up to the painting */
+      filter: blur(18px) saturate(1.18);
+      /* static: smooths and enriches the stretched copy */
     }
+
     .mm-pl-art {
       left: 50%;
       top: 50%;
@@ -94,6 +101,7 @@
       mask-composite: intersect;
       will-change: transform, opacity;
     }
+
     .mm-pl-base {
       display: block;
       width: 100%;
@@ -110,6 +118,7 @@
       height: 38.28%;
       transform: translate(-50%, -50%) rotate(-34deg) scaleY(0.46);
     }
+
     .mm-pl-galaxy img {
       display: block;
       width: 100%;
@@ -117,6 +126,7 @@
       max-width: none;
       will-change: transform;
     }
+
     .mm-pl-galaxy::after {
       /* its bright heart breathes */
       content: '';
@@ -156,6 +166,7 @@
       -webkit-mask: url(/opening/starfish-mask.png) center / 100% 100% no-repeat;
       mask: url(/opening/starfish-mask.png) center / 100% 100% no-repeat;
     }
+
     .mm-pl-sheen::before {
       content: '';
       position: absolute;
@@ -210,6 +221,7 @@
       transform-origin: 100% 50%;
       will-change: transform, opacity;
     }
+
     .mm-pl-shoot::after {
       content: '';
       position: absolute;
@@ -230,6 +242,7 @@
         radial-gradient(58% 52% at 12% 84%, rgba(236, 98, 168, 0.34), rgba(236, 98, 168, 0) 74%);
       opacity: 0;
     }
+
     /* A gentle blush glow behind the words so they stay crisp without bleaching the pink sky */
     .mm-pl-glow {
       position: absolute;
@@ -253,6 +266,7 @@
       transform: translate(-50%, -50%) scale(0.2);
       will-change: transform, opacity;
     }
+
     .mm-pl-node,
     .mm-pl-glint {
       position: absolute;
@@ -264,6 +278,7 @@
       transform: translate(-50%, -50%) scale(0);
       will-change: transform, opacity;
     }
+
     .mm-pl-twinkle::before,
     .mm-pl-node::before,
     .mm-pl-glint::before {
@@ -273,6 +288,7 @@
       background: radial-gradient(circle, #FFFFFF 0 18%, #FFF4DA 34%, #FFD9A0 72%);
       clip-path: polygon(50% 0, 56% 44%, 100% 50%, 56% 56%, 50% 100%, 44% 56%, 0 50%, 44% 44%);
     }
+
     .mm-pl-twinkle::after,
     .mm-pl-node::after,
     .mm-pl-glint::after {
@@ -292,6 +308,7 @@
       opacity: 0;
       will-change: transform, opacity;
     }
+
     .mm-pl-petal i {
       display: block;
       width: calc(var(--s) * 1.7);
@@ -301,6 +318,7 @@
       box-shadow: inset -2px -2px 4px rgba(150, 20, 80, 0.25), 0 2px 6px rgba(180, 40, 110, 0.2);
       will-change: transform;
     }
+
     .mm-pl-petal.is-blue i {
       background: linear-gradient(135deg, #9EE0FF 0%, #4EA5F2 55%, #2273D6 100%);
       box-shadow: inset -2px -2px 4px rgba(20, 55, 130, 0.25), 0 2px 6px rgba(30, 80, 170, 0.2);
@@ -318,17 +336,20 @@
       text-align: center;
       will-change: transform;
     }
+
     .mm-pl-name {
       margin: 0;
       font-family: 'Cinzel Decorative', Georgia, serif;
       font-weight: 700;
-      font-size: clamp(1.4rem, 7.4vw, 5.4rem); /* the name is ~10.25em wide: about 76% of a phone screen */
+      font-size: clamp(1.4rem, 7.4vw, 5.4rem);
+      /* the name is ~10.25em wide: about 76% of a phone screen */
       line-height: 1.15;
       letter-spacing: 0.015em;
       white-space: pre;
       color: #DF0B6B;
       visibility: hidden;
     }
+
     .mm-pl-name span {
       display: inline-block;
       opacity: 0;
@@ -337,6 +358,7 @@
       text-shadow: 0 0 0.35em rgba(255, 255, 255, 0.92), 0 0 0.08em rgba(255, 255, 255, 0.9);
       will-change: transform, opacity;
     }
+
     .mm-pl-role {
       display: flex;
       align-items: center;
@@ -351,17 +373,21 @@
       color: #0D8BE6;
       visibility: hidden;
     }
+
     .mm-pl-role b {
       display: inline-flex;
       font-weight: 700;
-      margin-right: -0.42em; /* balances the letter-spacing after the last letter */
+      margin-right: -0.42em;
+      /* balances the letter-spacing after the last letter */
       text-shadow: 0 0 0.45em rgba(255, 255, 255, 0.95), 0 0 0.1em rgba(255, 255, 255, 0.9);
     }
+
     .mm-pl-role b span {
       display: inline-block;
       opacity: 0;
       will-change: transform, opacity;
     }
+
     .mm-pl-role i {
       display: block;
       width: clamp(3rem, 9vw, 6.8rem);
@@ -370,134 +396,342 @@
       background: linear-gradient(180deg, #FCE38A 0%, #D99B1E 50%, #9E6808 100%);
       filter: drop-shadow(0 1px 4px rgba(158, 104, 8, 0.28));
     }
+
     .mm-pl-role i:first-child {
       clip-path: polygon(0 50%, 100% 0, 100% 100%);
       transform-origin: 100% 50%;
     }
+
     .mm-pl-role i:last-child {
       clip-path: polygon(0 0, 100% 50%, 0 100%);
       transform-origin: 0 50%;
     }
+
     .mm-pl-play .mm-pl-name,
-    .mm-pl-play .mm-pl-role { visibility: visible; }
+    .mm-pl-play .mm-pl-role {
+      visibility: visible;
+    }
 
     /* ---------- Timeline ---------- */
-    .mm-pl-on .mm-pl-wash { animation: mm-pl-fade calc(var(--t) * 900ms) ease-out both; }
+    .mm-pl-on .mm-pl-wash {
+      animation: mm-pl-fade calc(var(--t) * 900ms) ease-out both;
+    }
+
     .mm-pl-on .mm-pl-art {
       animation:
         mm-pl-fade calc(var(--t) * 1100ms) ease-out both,
         mm-pl-zoom calc(var(--t) * 7000ms) cubic-bezier(0.16, 0.6, 0.3, 1) both;
     }
-    .mm-pl-on .mm-pl-galaxy img { animation: mm-pl-turn 46s linear infinite; }
-    .mm-pl-on .mm-pl-galaxy::after { animation: mm-pl-breathe 2.8s ease-in-out infinite alternate; }
-    .mm-pl-on .mm-pl-path { animation: mm-pl-fade 0.2s linear calc(var(--t) * 450ms) both, mm-pl-run calc(var(--t) * 1700ms) cubic-bezier(0.45, 0, 0.55, 1) calc(var(--t) * 450ms) both; }
+
+    .mm-pl-on .mm-pl-galaxy img {
+      animation: mm-pl-turn 46s linear infinite;
+    }
+
+    .mm-pl-on .mm-pl-galaxy::after {
+      animation: mm-pl-breathe 2.8s ease-in-out infinite alternate;
+    }
+
+    .mm-pl-on .mm-pl-path {
+      animation: mm-pl-fade 0.2s linear calc(var(--t) * 450ms) both, mm-pl-run calc(var(--t) * 1700ms) cubic-bezier(0.45, 0, 0.55, 1) calc(var(--t) * 450ms) both;
+    }
+
     .mm-pl-on .mm-pl-node {
       animation:
         mm-pl-node-on calc(var(--t) * 900ms) cubic-bezier(0.2, 0.8, 0.3, 1) calc(var(--t) * (500ms + var(--o) * 280ms)) both,
         mm-pl-node-pulse 2.6s ease-in-out calc(var(--t) * (1400ms + var(--o) * 280ms)) infinite;
     }
-    .mm-pl-on .mm-pl-glint { animation: mm-pl-glint 3s ease-in-out calc(var(--t) * 1500ms + var(--d) * 520ms) infinite; }
-    .mm-pl-on .mm-pl-sheen::before { animation: mm-pl-sheen 3.2s cubic-bezier(0.45, 0, 0.25, 1) calc(var(--t) * 1300ms) infinite; }
-    #mm-preloader .mm-pl-mist { animation: mm-pl-mist-in 2s ease-out both, mm-pl-mist var(--dur) ease-in-out infinite alternate; }
-    #mm-preloader .mm-pl-rays { animation: mm-pl-rays-in calc(var(--t) * 2400ms) ease-out calc(var(--t) * 300ms) both, mm-pl-turn-cw 90s linear infinite; }
-    #mm-preloader .mm-pl-shoot { animation: mm-pl-shoot calc(var(--t) * 1300ms) cubic-bezier(0.3, 0, 0.6, 1) calc(var(--t) * var(--d)) both; }
-    #mm-preloader .mm-pl-tint { animation: mm-pl-fade calc(var(--t) * 1600ms) ease calc(var(--t) * 300ms) both; }
-    #mm-preloader .mm-pl-glow { animation: mm-pl-fade calc(var(--t) * 1400ms) ease calc(var(--t) * 200ms) both; }
-    #mm-preloader .mm-pl-twinkle { animation: mm-pl-twinkle 3.2s ease-in-out calc(var(--t) * 500ms + var(--d) * 380ms) infinite; }
-    #mm-preloader .mm-pl-petal { animation: mm-pl-fall var(--dur) linear calc(var(--t) * 300ms + var(--d)) infinite; }
-    #mm-preloader .mm-pl-petal i { animation: mm-pl-flutter calc(var(--dur) / 3) ease-in-out calc(var(--d) * -1) infinite alternate; }
+
+    .mm-pl-on .mm-pl-glint {
+      animation: mm-pl-glint 3s ease-in-out calc(var(--t) * 1500ms + var(--d) * 520ms) infinite;
+    }
+
+    .mm-pl-on .mm-pl-sheen::before {
+      animation: mm-pl-sheen 3.2s cubic-bezier(0.45, 0, 0.25, 1) calc(var(--t) * 1300ms) infinite;
+    }
+
+    #mm-preloader .mm-pl-mist {
+      animation: mm-pl-mist-in 2s ease-out both, mm-pl-mist var(--dur) ease-in-out infinite alternate;
+    }
+
+    #mm-preloader .mm-pl-rays {
+      animation: mm-pl-rays-in calc(var(--t) * 2400ms) ease-out calc(var(--t) * 300ms) both, mm-pl-turn-cw 90s linear infinite;
+    }
+
+    #mm-preloader .mm-pl-shoot {
+      animation: mm-pl-shoot calc(var(--t) * 1300ms) cubic-bezier(0.3, 0, 0.6, 1) calc(var(--t) * var(--d)) both;
+    }
+
+    #mm-preloader .mm-pl-tint {
+      animation: mm-pl-fade calc(var(--t) * 1600ms) ease calc(var(--t) * 300ms) both;
+    }
+
+    #mm-preloader .mm-pl-glow {
+      animation: mm-pl-fade calc(var(--t) * 1400ms) ease calc(var(--t) * 200ms) both;
+    }
+
+    #mm-preloader .mm-pl-twinkle {
+      animation: mm-pl-twinkle 3.2s ease-in-out calc(var(--t) * 500ms + var(--d) * 380ms) infinite;
+    }
+
+    #mm-preloader .mm-pl-petal {
+      animation: mm-pl-fall var(--dur) linear calc(var(--t) * 300ms + var(--d)) infinite;
+    }
+
+    #mm-preloader .mm-pl-petal i {
+      animation: mm-pl-flutter calc(var(--dur) / 3) ease-in-out calc(var(--d) * -1) infinite alternate;
+    }
+
     .mm-pl-play .mm-pl-name span {
       animation: mm-pl-rise calc(var(--t) * 1150ms) cubic-bezier(0.22, 1, 0.36, 1) calc(var(--t) * (350ms + var(--i) * 55ms)) both;
     }
+
     .mm-pl-play .mm-pl-role i {
       animation: mm-pl-line calc(var(--t) * 950ms) cubic-bezier(0.22, 1, 0.36, 1) calc(var(--t) * 1250ms) both;
     }
+
     .mm-pl-play .mm-pl-role b span {
       animation: mm-pl-poet calc(var(--t) * 950ms) cubic-bezier(0.22, 1, 0.36, 1) calc(var(--t) * (1350ms + var(--i) * 110ms)) both;
     }
 
     @keyframes mm-pl-fade {
-      from { opacity: 0; }
-      to { opacity: 1; }
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
     }
+
     @keyframes mm-pl-turn {
-      to { transform: rotate(-360deg); }
+      to {
+        transform: rotate(-360deg);
+      }
     }
+
     @keyframes mm-pl-turn-cw {
-      to { transform: rotate(360deg); }
+      to {
+        transform: rotate(360deg);
+      }
     }
+
     @keyframes mm-pl-breathe {
-      from { opacity: 0.25; transform: scale(0.85); }
-      to { opacity: 0.7; transform: scale(1.15); }
+      from {
+        opacity: 0.25;
+        transform: scale(0.85);
+      }
+
+      to {
+        opacity: 0.7;
+        transform: scale(1.15);
+      }
     }
+
     @keyframes mm-pl-run {
-      from { stroke-dashoffset: 0.12; }
-      to { stroke-dashoffset: -1; }
+      from {
+        stroke-dashoffset: 0.12;
+      }
+
+      to {
+        stroke-dashoffset: -1;
+      }
     }
+
     @keyframes mm-pl-node-on {
-      0% { opacity: 0; transform: translate(-50%, -50%) scale(0) rotate(-60deg); }
-      55% { opacity: 1; transform: translate(-50%, -50%) scale(1.45) rotate(8deg); }
-      100% { opacity: 0.95; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0) rotate(-60deg);
+      }
+
+      55% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.45) rotate(8deg);
+      }
+
+      100% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+      }
     }
+
     @keyframes mm-pl-node-pulse {
-      0%, 100% { opacity: 0.95; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
-      50% { opacity: 0.55; transform: translate(-50%, -50%) scale(0.7) rotate(25deg); }
+
+      0%,
+      100% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+      }
+
+      50% {
+        opacity: 0.55;
+        transform: translate(-50%, -50%) scale(0.7) rotate(25deg);
+      }
     }
+
     @keyframes mm-pl-glint {
-      0%, 30%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0) rotate(0deg); }
-      12% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(45deg); }
+
+      0%,
+      30%,
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0) rotate(0deg);
+      }
+
+      12% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(45deg);
+      }
     }
+
     @keyframes mm-pl-sheen {
-      0% { transform: translate3d(-60%, 0, 0) rotate(12deg); }
-      55%, 100% { transform: translate3d(340%, 0, 0) rotate(12deg); }
+      0% {
+        transform: translate3d(-60%, 0, 0) rotate(12deg);
+      }
+
+      55%,
+      100% {
+        transform: translate3d(340%, 0, 0) rotate(12deg);
+      }
     }
+
     @keyframes mm-pl-mist-in {
-      from { opacity: 0; }
-      to { opacity: var(--o); }
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: var(--o);
+      }
     }
+
     @keyframes mm-pl-mist {
-      from { transform: translate3d(0, 0, 0) scale(1); }
-      to { transform: translate3d(var(--dx), var(--dy), 0) scale(1.12); }
+      from {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+
+      to {
+        transform: translate3d(var(--dx), var(--dy), 0) scale(1.12);
+      }
     }
+
     @keyframes mm-pl-rays-in {
-      from { opacity: 0; }
-      to { opacity: 0.32; }
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 0.32;
+      }
     }
+
     @keyframes mm-pl-shoot {
-      0% { opacity: 0; transform: rotate(var(--a)) translate3d(-22vw, 0, 0) scaleX(0.3); }
-      15% { opacity: 1; }
-      70% { opacity: 1; transform: rotate(var(--a)) translate3d(10vw, 0, 0) scaleX(1); }
-      100% { opacity: 0; transform: rotate(var(--a)) translate3d(22vw, 0, 0) scaleX(0.6); }
+      0% {
+        opacity: 0;
+        transform: rotate(var(--a)) translate3d(-22vw, 0, 0) scaleX(0.3);
+      }
+
+      15% {
+        opacity: 1;
+      }
+
+      70% {
+        opacity: 1;
+        transform: rotate(var(--a)) translate3d(10vw, 0, 0) scaleX(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: rotate(var(--a)) translate3d(22vw, 0, 0) scaleX(0.6);
+      }
     }
+
     @keyframes mm-pl-zoom {
-      from { transform: scale(1.1); }
-      to { transform: scale(1); }
+      from {
+        transform: scale(1.1);
+      }
+
+      to {
+        transform: scale(1);
+      }
     }
+
     @keyframes mm-pl-rise {
-      from { opacity: 0; transform: translate3d(0, 0.35em, 0) scale(0.95); }
-      to { opacity: 1; transform: none; }
+      from {
+        opacity: 0;
+        transform: translate3d(0, 0.35em, 0) scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
     }
+
     @keyframes mm-pl-line {
-      to { transform: scaleX(1); }
+      to {
+        transform: scaleX(1);
+      }
     }
+
     @keyframes mm-pl-poet {
-      from { opacity: 0; transform: translate3d(0, 0.38em, 0) scale(0.95); }
-      to { opacity: 1; transform: none; }
+      from {
+        opacity: 0;
+        transform: translate3d(0, 0.38em, 0) scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
     }
+
     @keyframes mm-pl-twinkle {
-      0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(0deg); }
-      45% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(45deg); }
-      70% { opacity: 0.65; transform: translate(-50%, -50%) scale(0.72) rotate(70deg); }
+
+      0%,
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
+      }
+
+      45% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(45deg);
+      }
+
+      70% {
+        opacity: 0.65;
+        transform: translate(-50%, -50%) scale(0.72) rotate(70deg);
+      }
     }
+
     @keyframes mm-pl-fall {
-      0% { opacity: 0; transform: translate3d(0, -8vh, 0); }
-      10% { opacity: 0.95; }
-      85% { opacity: 0.95; }
-      100% { opacity: 0; transform: translate3d(var(--dx), 108vh, 0); }
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -8vh, 0);
+      }
+
+      10% {
+        opacity: 0.95;
+      }
+
+      85% {
+        opacity: 0.95;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--dx), 108vh, 0);
+      }
     }
+
     @keyframes mm-pl-flutter {
-      from { transform: rotate(-30deg) scaleX(1); }
-      to { transform: rotate(40deg) scaleX(0.45); }
+      from {
+        transform: rotate(-30deg) scaleX(1);
+      }
+
+      to {
+        transform: rotate(40deg) scaleX(0.45);
+      }
     }
 
     /* ---------- Exit (src/opening.js): everything fades softly into the page ---------- */
@@ -505,6 +739,7 @@
       opacity: 0;
       pointer-events: none;
     }
+
     /* the words leave first, so they never ghost over the hero */
     #mm-preloader.mm-preloader-done .mm-pl-words {
       opacity: 0;
@@ -526,32 +761,69 @@
         transform-origin: 70% 50%;
         translate: 0 -50%;
       }
+
       .mm-pl-art {
         -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent);
         mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent);
       }
-      .mm-pl-glow { height: min(40vh, 360px); }
-      .mm-pl-role { margin-top: 0.7em; }
+
+      .mm-pl-glow {
+        height: min(40vh, 360px);
+      }
+
+      .mm-pl-role {
+        margin-top: 0.7em;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .mm-pl-on .mm-pl-art { animation: mm-pl-fade 0.4s ease both; }
+      .mm-pl-on .mm-pl-art {
+        animation: mm-pl-fade 0.4s ease both;
+      }
+
       .mm-pl-petal,
       .mm-pl-shoot,
       .mm-pl-path,
       .mm-pl-sheen,
       .mm-pl-glint,
-      .mm-pl-rays { display: none; }
+      .mm-pl-rays {
+        display: none;
+      }
+
       #mm-preloader .mm-pl-galaxy img,
       #mm-preloader .mm-pl-galaxy::after,
-      #mm-preloader .mm-pl-mist { animation: none; }
-      .mm-pl-on .mm-pl-node { animation: mm-pl-fade 0.4s ease both; transform: translate(-50%, -50%); }
-      #mm-preloader .mm-pl-twinkle { animation: none; opacity: 0.85; transform: translate(-50%, -50%); }
+      #mm-preloader .mm-pl-mist {
+        animation: none;
+      }
+
+      .mm-pl-on .mm-pl-node {
+        animation: mm-pl-fade 0.4s ease both;
+        transform: translate(-50%, -50%);
+      }
+
+      #mm-preloader .mm-pl-twinkle {
+        animation: none;
+        opacity: 0.85;
+        transform: translate(-50%, -50%);
+      }
+
       .mm-pl-play .mm-pl-name span,
-      .mm-pl-play .mm-pl-role b span { animation: mm-pl-fade 0.4s ease both; }
-      .mm-pl-play .mm-pl-role i { animation: none; transform: none; }
-      #mm-preloader { transition-duration: 0.4s; }
-      #mm-preloader.mm-preloader-done .mm-pl-words { transform: none; }
+      .mm-pl-play .mm-pl-role b span {
+        animation: mm-pl-fade 0.4s ease both;
+      }
+
+      .mm-pl-play .mm-pl-role i {
+        animation: none;
+        transform: none;
+      }
+
+      #mm-preloader {
+        transition-duration: 0.4s;
+      }
+
+      #mm-preloader.mm-preloader-done .mm-pl-words {
+        transform: none;
+      }
     }
   </style>
 </head>
@@ -561,10 +833,12 @@
     <div class="mm-pl-scene">
       <img class="mm-pl-wash" src="/opening/nebula-wash.webp" alt="">
       <div class="mm-pl-art">
-        <img class="mm-pl-base" src="/opening/nebula.webp" srcset="/opening/nebula-sm.webp 800w, /opening/nebula.webp 1254w"
-          sizes="100vh" alt="" fetchpriority="high">
+        <img class="mm-pl-base" src="/opening/nebula.webp"
+          srcset="/opening/nebula-sm.webp 800w, /opening/nebula.webp 1254w" sizes="100vh" alt="" fetchpriority="high">
         <div class="mm-pl-galaxy"><img src="/opening/galaxy.webp" alt="" fetchpriority="high"></div>
-        <svg class="mm-pl-path" viewBox="0 0 1254 1254"><path pathLength="1" d="M78,326 L128,290 L166,222 L215,138 L297,99 L382,52" /></svg>
+        <svg class="mm-pl-path" viewBox="0 0 1254 1254">
+          <path pathLength="1" d="M78,326 L128,290 L166,222 L215,138 L297,99 L382,52" />
+        </svg>
         <i class="mm-pl-node" style="--x:6.22%;--y:26%;--s:4.6%;--o:0"></i>
         <i class="mm-pl-node" style="--x:10.21%;--y:23.13%;--s:3%;--o:1"></i>
         <i class="mm-pl-node" style="--x:13.24%;--y:17.7%;--s:4.2%;--o:2"></i>
@@ -588,9 +862,12 @@
         <i class="mm-pl-twinkle" style="--x:90.9%;--y:34.6%;--s:3.4%;--d:5"></i>
         <i class="mm-pl-twinkle" style="--x:82.1%;--y:62.6%;--s:2.6%;--d:0"></i>
       </div>
-      <span class="mm-pl-mist" style="--x:18%;--y:72%;--w:70vmax;--c:rgba(244,128,186,0.55);--o:0.55;--dx:8vw;--dy:-4vh;--dur:11s"></span>
-      <span class="mm-pl-mist" style="--x:86%;--y:24%;--w:62vmax;--c:rgba(82,148,238,0.52);--o:0.5;--dx:-7vw;--dy:5vh;--dur:13s"></span>
-      <span class="mm-pl-mist" style="--x:54%;--y:92%;--w:58vmax;--c:rgba(248,146,196,0.52);--o:0.5;--dx:-6vw;--dy:-6vh;--dur:9s"></span>
+      <span class="mm-pl-mist"
+        style="--x:18%;--y:72%;--w:70vmax;--c:rgba(244,128,186,0.55);--o:0.55;--dx:8vw;--dy:-4vh;--dur:11s"></span>
+      <span class="mm-pl-mist"
+        style="--x:86%;--y:24%;--w:62vmax;--c:rgba(82,148,238,0.52);--o:0.5;--dx:-7vw;--dy:5vh;--dur:13s"></span>
+      <span class="mm-pl-mist"
+        style="--x:54%;--y:92%;--w:58vmax;--c:rgba(248,146,196,0.52);--o:0.5;--dx:-6vw;--dy:-6vh;--dur:9s"></span>
       <div class="mm-pl-rays"></div>
       <div class="mm-pl-tint"></div>
       <div class="mm-pl-glow"></div>
@@ -659,9 +936,9 @@
 
       var fontsReady = document.fonts && document.fonts.load
         ? Promise.all([
-            document.fonts.load('700 1em "Cinzel Decorative"', 'Madhushree Das'),
-            document.fonts.load('700 1em "Cinzel Decorative"', 'POET')
-          ]).catch(function () {})
+          document.fonts.load('700 1em "Cinzel Decorative"', 'Madhushree Das'),
+          document.fonts.load('700 1em "Cinzel Decorative"', 'POET')
+        ]).catch(function () { })
         : Promise.resolve();
       // The sky, stars and petals start at once; the painting fades in as soon as it has loaded
       var painting = Promise.all(Array.prototype.map.call(preloader.querySelectorAll('.mm-pl-art img'), loaded)).then(function () {

@@ -17,7 +17,7 @@ function Credit({ credit }) {
       <span className="mm-gal-profile-role">{role}</span>
       <span className="mm-gal-profile-title">
         <span className="mm-gal-profile-name">{name}</span>
-        {place && <span className="mm-gal-profile-place">{place}</span>}
+        {place && <span className="mm-gal-profile-place">({place})</span>}
       </span>
       <span className="mm-gal-profile-links">
         <span className="mm-gal-profile-handle">

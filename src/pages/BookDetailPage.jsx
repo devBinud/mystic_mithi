@@ -226,7 +226,7 @@ export default function BookDetailPage() {
 
             {/* Synopsis */}
             <div style={{ marginBottom: '2.5rem' }}>
-              <h3 style={{ fontFamily: 'var(--font-name)', fontSize: '1.4rem', fontWeight: 400, color: 'var(--primary)', marginBottom: '0.85rem', textTransform: 'uppercase' }}>
+              <h3 className="mm-detail-heading">
                 Book Synopsis
               </h3>
               <p style={{ fontSize: '0.985rem', lineHeight: '1.8', color: 'var(--text-body)', whiteSpace: 'pre-line' }}>
@@ -236,7 +236,7 @@ export default function BookDetailPage() {
 
             {/* Book Specifications */}
             <div>
-              <h4 style={{ fontFamily: 'var(--font-name)', fontSize: '1.15rem', fontWeight: 400, color: 'var(--primary)', margin: '0 0 1rem 0', textTransform: 'uppercase' }}>
+              <h4 className="mm-detail-heading is-sub">
                 Publication Details
               </h4>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem', fontSize: '0.88rem' }}>
@@ -252,8 +252,8 @@ export default function BookDetailPage() {
                   .filter(([, value]) => value)
                   .map(([label, value]) => (
                     <div key={label}>
-                      <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: '0.75rem', textTransform: 'uppercase' }}>{label}</span>
-                      <strong style={{ color: 'var(--text-heading)' }}>{value}</strong>
+                      <span className="mm-detail-fact-label">{label}</span>
+                      <strong className="mm-detail-fact-value">{value}</strong>
                     </div>
                   ))}
               </div>
