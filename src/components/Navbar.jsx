@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
-import { FaXmark, FaInstagram, FaFacebookF, FaWhatsapp, FaEnvelope } from 'react-icons/fa6'
+import { FaXmark, FaInstagram, FaFacebookF, FaLinkedinIn, FaWhatsapp, FaEnvelope } from 'react-icons/fa6'
+import { SiSubstack } from 'react-icons/si'
 import YourQuoteIcon from './YourQuoteIcon'
 import { AUTHOR_LINKS } from '../data/portfolio'
 import { useCart } from '../cart/useCart'
@@ -116,7 +117,9 @@ export default function Navbar() {
           <div className="mm-topbar-social">
             <a href="https://wa.me/917002974378" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="Chat on WhatsApp" className="is-whatsapp"><FaWhatsapp size={13} /></a>
             <a href="https://www.instagram.com/mystic_mithi25" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" className="is-instagram"><FaInstagram size={13} /></a>
-            <a href="https://www.facebook.com/mysticmithi" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" className="is-facebook"><FaFacebookF size={11} /></a>
+            <a href={AUTHOR_LINKS.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" className="is-facebook"><FaFacebookF size={11} /></a>
+            <a href={AUTHOR_LINKS.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" className="is-linkedin"><FaLinkedinIn size={11} /></a>
+            <a href={AUTHOR_LINKS.substack} target="_blank" rel="noopener noreferrer" aria-label="Substack" title="Substack" className="is-substack"><SiSubstack size={11} /></a>
             <a href={AUTHOR_LINKS.yourquote} target="_blank" rel="noopener noreferrer" aria-label="YourQuote" title="YourQuote" className="is-yourquote"><YourQuoteIcon size={18} /></a>
             <a href="mailto:mystic.mithi25@gmail.com" aria-label="Email the Author" title="Email the Author" className="is-email"><FaEnvelope size={11} /></a>
           </div>

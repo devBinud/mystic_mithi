@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { FaWhatsapp, FaInstagram, FaFacebookF, FaEnvelope } from 'react-icons/fa6'
+import { FaWhatsapp, FaInstagram, FaFacebookF, FaLinkedinIn, FaEnvelope } from 'react-icons/fa6'
+import { SiSubstack } from 'react-icons/si'
 import YourQuoteIcon from './YourQuoteIcon'
 import { AUTHOR_LINKS } from '../data/portfolio'
 
@@ -13,16 +14,9 @@ export default function Footer() {
           <ul className="mm-footer-links">
             <li><Link to="/about">About</Link></li>
             <li><Link to="/books">Books</Link></li>
-            <li><Link to="/poems">Published Poems</Link></li>
-            <li><Link to="/interviews">Interviews</Link></li>
-            <li><Link to="/global-footprint">Global Footprint</Link></li>
-            <li><Link to="/awards">Awards</Link></li>
-            <li><Link to="/reviews">Reviews</Link></li>
-            <li><Link to="/gallery">Gallery</Link></li>
-            <li><Link to="/portfolio">Portfolio &amp; Print Designs</Link></li>
+            <li><Link to="/poems">Poems</Link></li>
             <li><Link to="/faq">FAQ</Link></li>
             <li><Link to="/contact">Contact</Link></li>
-            <li><Link to="/support">Support the Author</Link></li>
           </ul>
 
           <div className="mm-footer-social">
@@ -32,8 +26,14 @@ export default function Footer() {
             <a href="https://www.instagram.com/mystic_mithi25" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram" className="is-instagram">
               <FaInstagram size={20} />
             </a>
-            <a href="https://www.facebook.com/mysticmithi" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook" className="is-facebook">
+            <a href={AUTHOR_LINKS.facebook} target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook" className="is-facebook">
               <FaFacebookF size={18} />
+            </a>
+            <a href={AUTHOR_LINKS.linkedin} target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn" className="is-linkedin">
+              <FaLinkedinIn size={18} />
+            </a>
+            <a href={AUTHOR_LINKS.substack} target="_blank" rel="noopener noreferrer" title="Substack" aria-label="Substack" className="is-substack">
+              <SiSubstack size={16} />
             </a>
             <a href={AUTHOR_LINKS.yourquote} target="_blank" rel="noopener noreferrer" title="YourQuote" aria-label="YourQuote" className="is-yourquote">
               <YourQuoteIcon size={34} />

@@ -14420,13 +14420,13 @@ small {
 }
 
 .mm-footer .mm-footer-social a.is-yourquote .yq-logo {
-  width: 34px;
-  height: 34px;
+  width: 24px;
+  height: 24px;
 }
 
 .mm-topbar-social a.is-yourquote .yq-logo {
-  width: 18px;
-  height: 18px;
+  width: 14px;
+  height: 14px;
 }
 
 .mm-drawer-social a.is-yourquote,
@@ -14436,21 +14436,22 @@ small {
   padding: 0;
   overflow: hidden;
   border-radius: 50%;
-  background: transparent;
+  background: var(--brand-yourquote);
+  border: 1px solid rgba(247, 147, 30, 0.28);
 }
 
 .mm-drawer-social a.is-yourquote:hover,
 .mm-about-socials a.is-yourquote:hover {
-  background: transparent;
-  box-shadow: 0 0 0 3px rgba(247, 147, 30, 0.35);
+  background: var(--brand-yourquote-dark);
+  box-shadow: 0 0 0 3px rgba(247, 147, 30, 0.25);
 }
 
 .mm-drawer-social a.is-yourquote .yq-logo,
 .mm-about-socials a.is-yourquote .yq-logo,
 .mm-contact-icon.is-yourquote .yq-logo,
 .insp-letter-icon.is-yourquote .yq-logo {
-  width: 100%;
-  height: 100%;
+  width: 21px;
+  height: 21px;
 }
 
 /* The About socials sit inside .mm-about-portrait, whose photo rule
@@ -14470,7 +14471,10 @@ small {
 
 /* Footer: large rounded squares with a soft drop shadow */
 .mm-footer .mm-footer-social {
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 0.9rem;
+  max-width: 100%;
 }
 
 .mm-footer .mm-footer-social a {
@@ -14497,10 +14501,28 @@ small {
 }
 
 @media (max-width: 560px) {
+  .mm-footer .mm-footer-links {
+    gap: 0.55rem 1.35rem;
+  }
+
+  .mm-footer .mm-footer-social {
+    gap: 0.55rem;
+  }
+
   .mm-footer .mm-footer-social a {
-    width: 46px;
-    height: 46px;
-    border-radius: 14px;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+
+  .mm-footer .mm-footer-social a svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .mm-footer .mm-footer-social a.is-yourquote .yq-logo {
+    width: 20px;
+    height: 20px;
   }
 }
 
@@ -15502,24 +15524,21 @@ textarea,
   margin-left: -50vw;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 22% 38% at 18% 88%, rgba(255, 200, 120, 0.55), transparent 70%),
-    radial-gradient(ellipse 18% 42% at 52% 92%, rgba(255, 190, 105, 0.5), transparent 70%),
-    radial-gradient(ellipse 20% 36% at 84% 90%, rgba(255, 200, 120, 0.5), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 50% 0, rgba(190, 226, 245, 0.7), transparent 75%),
+    radial-gradient(ellipse 55% 65% at 18% 20%, rgba(196, 160, 220, 0.34), transparent 68%),
+    radial-gradient(ellipse 50% 60% at 82% 28%, rgba(218, 120, 185, 0.22), transparent 66%),
+    radial-gradient(ellipse 65% 55% at 50% 95%, rgba(253, 247, 229, 0.9), transparent 72%),
     linear-gradient(180deg,
-      #B9DFF2 0%,
-      #D8EEF6 26%,
-      #F3F3E2 46%,
-      #FFF0C4 64%,
-      #FFE1A3 84%,
+      #EFE3F7 0%,
+      #F6ECF5 45%,
+      #FBF3EB 78%,
       #FDF7E5 100%);
   -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
   mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
 }
 
-/* On the sky the small label takes the deeper sunset orange */
+/* Soft plum eyebrow label to match the lavender-rose wash */
 .mm-sky-page .mm-page-head .insp-eyebrow {
-  color: #A23F0C;
+  color: #5A1F63;
 }
 
 /* =====================================================================
@@ -15876,20 +15895,22 @@ textarea,
    matching the header font family, with its pink-gold-blue gradient */
 .mm-footer .mm-logo-script.mm-footer-logo {
   font-family: var(--font-script);
-  font-weight: 400;
-  font-synthesis: none;
-  font-size: clamp(2.45rem, 4.5vw, 3.1rem);
+  font-weight: 700;
+  font-synthesis: weight;
+  font-size: clamp(2.6rem, 4.8vw, 3.3rem);
   text-transform: none;
   line-height: 1.15;
   letter-spacing: 0.005em;
   padding: 0.05em 0.25em;
-  background: linear-gradient(90deg, #FFB3D6 0%, #FFD58F 50%, #B9E8FF 100%);
+  background: linear-gradient(90deg, #FFC2DF 0%, #FFE099 50%, #C2ECFF 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
   -webkit-text-stroke: 0;
-  filter: drop-shadow(0 0 0.4px rgba(255, 220, 235, 0.45)) drop-shadow(0 2px 6px rgba(38, 12, 42, 0.35));
+  filter:
+    drop-shadow(0 0 0.75px rgba(255, 230, 242, 0.85))
+    drop-shadow(0 2px 6px rgba(38, 12, 42, 0.42));
 }
 
 @media (max-width: 420px) {
@@ -16076,8 +16097,47 @@ textarea,
 }
 
 .mm-connect-card.is-gpay .mm-connect-code {
-  padding: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.75rem 0.65rem 0.7rem;
   background: #FFFFFF;
+}
+
+.mm-connect-card.is-gpay .mm-connect-code img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.mm-connect-qr-caption {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1558B0;
+}
+
+.mm-connect-note {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.45rem;
+  border-radius: 999px;
+  background: linear-gradient(100deg, #1A73E8 0%, #0D5BD9 100%);
+  box-shadow: 0 10px 22px -12px rgba(26, 115, 232, 0.75);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.2;
 }
 
 .mm-connect-card.is-gpay .mm-connect-btn {
@@ -16438,4 +16498,444 @@ textarea,
   .mm-support-hero-photo img {
     border-radius: 14px;
   }
+}
+
+.mm-footer .mm-footer-social a.is-substack,
+.mm-topbar .mm-topbar-social a.is-substack {
+  background: #FF6719;
+  color: #FFFFFF;
+}
+
+.mm-footer .mm-footer-social a.is-substack:hover,
+.mm-topbar .mm-topbar-social a.is-substack:hover {
+  background: #E05206;
+  color: #FFFFFF;
+}
+
+/* About, Contact & Home inquiry circular badges in original brand colors */
+.mm-about-socials a {
+  width: 42px;
+  height: 42px;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px -4px rgba(30, 10, 40, 0.35);
+}
+
+.mm-contact-icon,
+.insp-letter-icon {
+  width: 44px;
+  height: 44px;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px -4px rgba(30, 10, 40, 0.32);
+}
+
+.mm-about-socials a.is-instagram,
+.mm-contact-icon.is-instagram,
+.insp-letter-icon.is-instagram {
+  background: var(--brand-instagram);
+  color: #FFFFFF;
+}
+
+.mm-about-socials a.is-facebook,
+.mm-contact-icon.is-facebook,
+.insp-letter-icon.is-facebook {
+  background: var(--brand-facebook);
+  color: #FFFFFF;
+}
+
+.mm-about-socials a.is-substack,
+.mm-contact-icon.is-substack,
+.insp-letter-icon.is-substack {
+  background: #FF6719;
+  color: #FFFFFF;
+}
+
+.mm-about-socials a.is-whatsapp,
+.mm-contact-icon.is-whatsapp,
+.insp-letter-icon.is-whatsapp {
+  background: var(--brand-whatsapp);
+  color: #FFFFFF;
+}
+
+.mm-about-socials a.is-email,
+.mm-contact-icon.is-email,
+.insp-letter-icon.is-email {
+  background: var(--brand-email);
+  color: #FFFFFF;
+}
+
+.mm-about-socials a.is-instagram:hover {
+  background: var(--brand-instagram-dark);
+}
+
+.mm-about-socials a.is-facebook:hover {
+  background: var(--brand-facebook-dark);
+}
+
+.mm-about-socials a.is-substack:hover {
+  background: #E05206;
+}
+
+.mm-about-socials a.is-whatsapp:hover {
+  background: var(--brand-whatsapp-dark);
+}
+
+.mm-about-socials a.is-email:hover {
+  background: var(--brand-email-dark);
+}
+
+.mm-footer .mm-footer-social a.is-linkedin,
+.mm-topbar .mm-topbar-social a.is-linkedin,
+.mm-about-socials a.is-linkedin,
+.mm-contact-icon.is-linkedin,
+.insp-letter-icon.is-linkedin {
+  background: #0A66C2;
+  color: #FFFFFF;
+}
+
+.mm-footer .mm-footer-social a.is-linkedin:hover,
+.mm-topbar .mm-topbar-social a.is-linkedin:hover,
+.mm-about-socials a.is-linkedin:hover {
+  background: #004182;
+  color: #FFFFFF;
+}
+
+/* Remove box shadow on Contact "Send a note" and "Find her online" cards */
+.mm-checkout-card.mm-contact-form-card,
+.mm-checkout-card.mm-contact-links {
+  box-shadow: none;
+}
+
+/* Modern editorial About Intro band on Home page (.mm-hello) */
+.mm-hello,
+.mm-hero-name+.mm-hello {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(3.5rem, 7vw, 5.5rem) 1.5rem;
+  background:
+    radial-gradient(ellipse 65% 55% at 15% 15%, rgba(194, 14, 116, 0.28), transparent 65%),
+    radial-gradient(ellipse 55% 55% at 88% 85%, rgba(255, 216, 107, 0.14), transparent 62%),
+    linear-gradient(145deg, #3D174A 0%, #5A2166 52%, #471A54 100%);
+}
+
+.mm-hello-body {
+  position: relative;
+  max-width: 48rem;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.mm-hello-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 1.05rem;
+  margin-bottom: 1.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 229, 165, 0.32);
+  background: rgba(255, 229, 165, 0.08);
+  font-family: 'Plus Jakarta Sans', 'Lato', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #FFE5A5;
+}
+
+.mm-hello-body p.mm-hello-bio {
+  margin: 0;
+  max-width: 43rem;
+  font-family: 'Plus Jakarta Sans', 'Lato', sans-serif;
+  font-size: clamp(1.02rem, 1.85vw, 1.18rem);
+  font-weight: 400;
+  line-height: 1.85;
+  letter-spacing: 0.005em;
+  color: rgba(255, 250, 245, 0.9);
+}
+
+.mm-hello-body p.mm-hello-bio strong {
+  font-weight: 700;
+  color: #FFE5A5;
+}
+
+.mm-hello-body p.mm-hello-bio em {
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+.mm-hello-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 16rem;
+  margin: 2rem auto;
+}
+
+.mm-hello-divider::before,
+.mm-hello-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 229, 165, 0.5), transparent);
+}
+
+.mm-hello-divider span {
+  width: 6px;
+  height: 6px;
+  margin: 0 0.75rem;
+  transform: rotate(45deg);
+  background: #FFD86B;
+  box-shadow: 0 0 10px rgba(255, 216, 107, 0.55);
+}
+
+.mm-hello-body .mm-hello-statement {
+  position: relative;
+  margin: 2rem 0 0;
+  max-width: 44rem;
+  padding: 0 0.5rem;
+  border: none;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.12rem, 2.2vw, 1.38rem);
+  line-height: 1.72;
+  color: #FFF6E0;
+}
+
+.mm-hello-quote-mark {
+  display: block;
+  margin-bottom: -0.4rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 3rem;
+  line-height: 0.75;
+  color: #FFD86B;
+  opacity: 0.85;
+}
+
+.mm-hello-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 2.1rem;
+  padding: 0.85rem 1.9rem;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #FFE5A5 0%, #FFD066 100%);
+  color: #3E1236;
+  font-family: 'Plus Jakarta Sans', 'Lato', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 26px -10px rgba(255, 208, 102, 0.55);
+  transition: box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.mm-hello-link:hover {
+  color: #2B0A25;
+  transform: none;
+  filter: brightness(1.06);
+  box-shadow: 0 12px 28px -10px rgba(255, 208, 102, 0.72);
+}
+
+.mm-hello-link svg {
+  transition: transform 0.2s ease;
+}
+
+.mm-hello-link:hover svg {
+  transform: translateX(3px);
+}
+
+/* Published Poem card (/poems — e.g. "Mona Lisa"): matching royal plum gradient & editorial UI */
+.mm-poem {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: clamp(2.6rem, 5.5vw, 4rem) clamp(1.6rem, 4.5vw, 3.5rem);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse 65% 55% at 15% 15%, rgba(194, 14, 116, 0.28), transparent 65%),
+    radial-gradient(ellipse 55% 55% at 88% 85%, rgba(255, 216, 107, 0.14), transparent 62%),
+    linear-gradient(145deg, #3D174A 0%, #5A2166 52%, #471A54 100%);
+  box-shadow: 0 22px 50px -24px rgba(42, 14, 52, 0.45);
+}
+
+.mm-poem .mm-poem-meta {
+  display: block;
+  margin: 0 0 0.65rem;
+  font-family: 'Plus Jakarta Sans', 'Lato', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 229, 165, 0.9);
+}
+
+.mm-poem .mm-poem-title.mm-script {
+  margin: 0 0 1.4rem;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-synthesis: none;
+  font-size: clamp(3rem, 6vw, 4.2rem);
+  line-height: 1.1;
+  color: #FFE5A5;
+  -webkit-text-stroke: 0.015em currentColor;
+  text-shadow: 0 3px 14px rgba(24, 6, 32, 0.38);
+}
+
+.mm-poem .mm-poem-excerpt {
+  margin: 0;
+  max-width: 34rem;
+  padding: 0;
+  border: none;
+  background: none;
+  white-space: pre-line;
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.12rem, 2.2vw, 1.38rem);
+  line-height: 1.85;
+  color: #FFF6E0;
+}
+
+.mm-poem .mm-text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 2rem;
+  padding: 0.82rem 1.8rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FFE5A5 0%, #FFD066 100%);
+  color: #3E1236;
+  font-family: 'Plus Jakarta Sans', 'Lato', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 10px 26px -10px rgba(255, 208, 102, 0.55);
+  transition: box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.mm-poem .mm-text-link:hover {
+  color: #2B0A25;
+  filter: brightness(1.06);
+  box-shadow: 0 12px 28px -10px rgba(255, 208, 102, 0.72);
+}
+
+/* Unified modern pill buttons across the entire website */
+.insp-product-actions {
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.btn-insp-primary,
+.btn-insp-secondary,
+.insp-product-btn,
+.insp-product-btn-ghost,
+button.insp-product-btn,
+.insp-letter-submit,
+.mm-btn-outline,
+.mm-contact-wa a,
+.mm-cookie-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.82rem 1.65rem;
+  border-radius: 999px;
+  font-family: 'Plus Jakarta Sans', 'Lato', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  border: 1.5px solid transparent;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-insp-primary,
+.insp-product-btn,
+button.insp-product-btn,
+.insp-letter-submit,
+.mm-cookie-btn.mm-cookie-btn-solid {
+  background: linear-gradient(135deg, #D81B78 0%, #B20D69 100%);
+  color: #FFFFFF !important;
+  box-shadow: 0 8px 20px -8px rgba(194, 14, 116, 0.55);
+}
+
+.btn-insp-primary:hover,
+.insp-product-btn:hover,
+button.insp-product-btn:hover,
+.insp-letter-submit:hover,
+.mm-cookie-btn.mm-cookie-btn-solid:hover {
+  background: linear-gradient(135deg, #D81B78 0%, #B20D69 100%);
+  color: #FFFFFF !important;
+  transform: none;
+  filter: brightness(1.06);
+  box-shadow: 0 10px 24px -8px rgba(194, 14, 116, 0.72);
+}
+
+.btn-insp-secondary,
+.insp-product-btn-ghost,
+.mm-btn-outline,
+.mm-cookie-btn.mm-cookie-btn-ghost {
+  background: linear-gradient(135deg, #6B2A75 0%, #4A1B56 100%);
+  color: #FFFFFF !important;
+  box-shadow: 0 8px 20px -8px rgba(74, 27, 86, 0.48);
+}
+
+.btn-insp-secondary:hover,
+.insp-product-btn-ghost:hover,
+.mm-btn-outline:hover,
+.mm-cookie-btn.mm-cookie-btn-ghost:hover {
+  background: linear-gradient(135deg, #6B2A75 0%, #4A1B56 100%);
+  color: #FFFFFF !important;
+  transform: none;
+  filter: brightness(1.08);
+  box-shadow: 0 10px 24px -8px rgba(74, 27, 86, 0.65);
+}
+
+.mm-contact-wa a {
+  background: linear-gradient(135deg, #25D366 0%, #1DB954 100%);
+  color: #FFFFFF !important;
+  box-shadow: 0 8px 20px -8px rgba(31, 180, 87, 0.5);
+}
+
+.mm-contact-wa a:hover {
+  background: linear-gradient(135deg, #25D366 0%, #1DB954 100%);
+  color: #FFFFFF !important;
+  transform: none;
+  filter: brightness(1.05);
+  box-shadow: 0 10px 24px -8px rgba(31, 180, 87, 0.68);
+}
+
+.btn-insp-primary:focus-visible,
+.btn-insp-secondary:focus-visible,
+.insp-product-btn:focus-visible,
+.insp-product-btn-ghost:focus-visible,
+.insp-letter-submit:focus-visible,
+.mm-btn-outline:focus-visible,
+.mm-contact-wa a:focus-visible,
+.mm-cookie-btn:focus-visible {
+  outline: 3px solid rgba(194, 14, 116, 0.32);
+  outline-offset: 2px;
 }

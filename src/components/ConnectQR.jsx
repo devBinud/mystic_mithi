@@ -1,11 +1,8 @@
-import { FaGooglePay, FaInstagram, FaArrowUpRightFromSquare } from 'react-icons/fa6';
+import { FaGooglePay, FaInstagram, FaArrowUpRightFromSquare, FaMobileScreenButton } from 'react-icons/fa6';
 import gpayQr from '../assets/qr_codes/gpay-qr.jpg';
 import instagramQr from '../assets/qr_codes/instagram-qr.webp';
 
-// "Connect With Me": two QR cards, laid out like the author's "Order your copy" flyer.
-// Scan GPay to pay & order, or tap the button to confirm/order via WhatsApp on mobile.
-const WHATSAPP_ORDER_LINK =
-  'https://wa.me/917002974378?text=Hello%2C%20I%20would%20like%20to%20order%20a%20copy%20of%20your%20book.';
+// "Connect With Me": two QR cards — GPay (for scanning to pay) and Instagram (follow/connect).
 const INSTAGRAM_LINK = 'https://www.instagram.com/mystic_mithi25';
 
 const CARDS = [
@@ -17,10 +14,9 @@ const CARDS = [
     iconSize: 22,
     qr: gpayQr,
     qrAlt: 'Google Pay (GPay) QR code to order a book from Madhushree Das',
-    qrLinksToApp: false,
-    href: WHATSAPP_ORDER_LINK,
-    cta: 'Order via WhatsApp',
-    ctaShort: 'Order now'
+    qrCaption: 'ANY UPI APP',
+    href: null,
+    note: 'Pay Now'
   },
   {
     id: 'instagram',
@@ -30,7 +26,7 @@ const CARDS = [
     iconSize: 16,
     qr: instagramQr,
     qrAlt: 'Instagram QR code for @mystic_mithi25',
-    qrLinksToApp: true,
+    qrCaption: null,
     href: INSTAGRAM_LINK,
     cta: 'Open Instagram',
     ctaShort: 'Follow'
@@ -41,10 +37,10 @@ export default function ConnectQR() {
   return (
     <section className="mm-connect" aria-labelledby="mm-connect-title">
       <h2 id="mm-connect-title" className="mm-script mm-section-script">Connect With Me</h2>
-      <p className="mm-connect-lead">Scan with your phone camera, or tap a button below.</p>
+      <p className="mm-connect-lead">Scan with your phone camera, or tap Instagram below.</p>
 
       <div className="mm-connect-grid">
-        {CARDS.map(({ id, action, service, Icon, iconSize, qr, qrAlt, qrLinksToApp, href, cta, ctaShort }) => (
+        {CARDS.map(({ id, action, service, Icon, iconSize, qr, qrAlt, qrCaption, href, cta, ctaShort, note }) => (
           <article key={id} className={`mm-connect-card is-${id}`}>
             <h3 className="mm-connect-title">
               <span className="mm-connect-title-lead">Scan to</span> {action}
@@ -54,7 +50,7 @@ export default function ConnectQR() {
               {service}
             </span>
 
-            {qrLinksToApp ? (
+            {href ? (
               <a
                 href={href}
                 target="_blank"
@@ -67,14 +63,22 @@ export default function ConnectQR() {
             ) : (
               <div className="mm-connect-code">
                 <img src={qr} alt={qrAlt} width="1024" height="1024" loading="lazy" decoding="async" />
+                {qrCaption && <span className="mm-connect-qr-caption">{qrCaption}</span>}
               </div>
             )}
 
-            <a href={href} target="_blank" rel="noopener noreferrer" className="mm-connect-btn" aria-label={cta}>
-              <span className="mm-connect-cta-long">{cta}</span>
-              <span className="mm-connect-cta-short" aria-hidden="true">{ctaShort}</span>
-              <FaArrowUpRightFromSquare size={11} aria-hidden="true" />
-            </a>
+            {href ? (
+              <a href={href} target="_blank" rel="noopener noreferrer" className="mm-connect-btn" aria-label={cta}>
+                <span className="mm-connect-cta-long">{cta}</span>
+                <span className="mm-connect-cta-short" aria-hidden="true">{ctaShort}</span>
+                <FaArrowUpRightFromSquare size={11} aria-hidden="true" />
+              </a>
+            ) : (
+              <div className="mm-connect-note">
+                <FaMobileScreenButton size={12} aria-hidden="true" />
+                <span>{note}</span>
+              </div>
+            )}
           </article>
         ))}
       </div>

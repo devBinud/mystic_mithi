@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { FaWhatsapp, FaInstagram, FaFacebookF, FaEnvelope, FaPaperPlane, FaCheck } from 'react-icons/fa6';
+import { FaWhatsapp, FaInstagram, FaFacebookF, FaLinkedinIn, FaEnvelope, FaPaperPlane, FaCheck } from 'react-icons/fa6';
+import { SiSubstack } from 'react-icons/si';
 import authorPhoto from '../assets/contact-author.webp';
 import authorPhotoSm from '../assets/contact-author-sm.webp';
 import ConnectQR from '../components/ConnectQR';
@@ -128,28 +129,42 @@ export default function ContactPage() {
             <div className="mm-checkout-card mm-contact-links">
               <h2>Find her online</h2>
               <a href="https://www.instagram.com/mystic_mithi25" target="_blank" rel="noopener noreferrer">
-                <span className="mm-contact-icon"><FaInstagram size={17} /></span>
+                <span className="mm-contact-icon is-instagram"><FaInstagram size={21} /></span>
                 <span>
                   <strong>Instagram</strong>
                   <small>@mystic_mithi25 &middot; poetry and book excerpts</small>
                 </span>
               </a>
-              <a href="https://www.facebook.com/mysticmithi" target="_blank" rel="noopener noreferrer">
-                <span className="mm-contact-icon"><FaFacebookF size={15} /></span>
+              <a href={AUTHOR_LINKS.facebook} target="_blank" rel="noopener noreferrer">
+                <span className="mm-contact-icon is-facebook"><FaFacebookF size={20} /></span>
                 <span>
                   <strong>Facebook</strong>
                   <small>Connect with the reader community</small>
                 </span>
               </a>
+              <a href={AUTHOR_LINKS.linkedin} target="_blank" rel="noopener noreferrer">
+                <span className="mm-contact-icon is-linkedin"><FaLinkedinIn size={20} /></span>
+                <span>
+                  <strong>LinkedIn</strong>
+                  <small>Author profile &amp; literary updates</small>
+                </span>
+              </a>
+              <a href={AUTHOR_LINKS.substack} target="_blank" rel="noopener noreferrer">
+                <span className="mm-contact-icon is-substack"><SiSubstack size={18} /></span>
+                <span>
+                  <strong>Substack</strong>
+                  <small>@mysticmithi &middot; letters, poems &amp; essays</small>
+                </span>
+              </a>
               <a href={AUTHOR_LINKS.yourquote} target="_blank" rel="noopener noreferrer">
-                <span className="mm-contact-icon is-yourquote"><YourQuoteIcon size={40} /></span>
+                <span className="mm-contact-icon is-yourquote"><YourQuoteIcon size={20} /></span>
                 <span>
                   <strong>YourQuote</strong>
                   <small>Quotes and short poems</small>
                 </span>
               </a>
               <a href="mailto:mystic.mithi25@gmail.com">
-                <span className="mm-contact-icon"><FaEnvelope size={15} /></span>
+                <span className="mm-contact-icon is-email"><FaEnvelope size={20} /></span>
                 <span>
                   <strong>Email</strong>
                   <small>mystic.mithi25@gmail.com</small>

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import SupportBand from '../components/SupportBand';
-import { FaArrowRight, FaInstagram, FaWhatsapp, FaFacebookF, FaCheck, FaEarthAmericas } from 'react-icons/fa6';
+import { FaArrowRight, FaInstagram, FaWhatsapp, FaFacebookF, FaLinkedinIn, FaCheck, FaEarthAmericas } from 'react-icons/fa6';
+import { SiSubstack } from 'react-icons/si';
 import authorImg from '../assets/updated-author.jpg';
 import { getBooks } from '../admin/adminStore';
 import BookCard from '../components/BookCard';
@@ -41,10 +42,12 @@ const HIGHLIGHT_LIBRARIES = [
 ];
 
 const SOCIALS = [
-  { href: 'https://www.instagram.com/mystic_mithi25', label: 'Instagram', Icon: FaInstagram },
-  { href: 'https://www.facebook.com/mysticmithi', label: 'Facebook', Icon: FaFacebookF },
-  { href: AUTHOR_LINKS.yourquote, label: 'YourQuote', Icon: YourQuoteIcon, className: 'is-yourquote' },
-  { href: 'https://wa.me/917002974378', label: 'WhatsApp', Icon: FaWhatsapp }
+  { href: 'https://www.instagram.com/mystic_mithi25', label: 'Instagram', Icon: FaInstagram, className: 'is-instagram', size: 21 },
+  { href: AUTHOR_LINKS.facebook, label: 'Facebook', Icon: FaFacebookF, className: 'is-facebook', size: 20 },
+  { href: AUTHOR_LINKS.linkedin, label: 'LinkedIn', Icon: FaLinkedinIn, className: 'is-linkedin', size: 20 },
+  { href: AUTHOR_LINKS.substack, label: 'Substack', Icon: SiSubstack, className: 'is-substack', size: 18 },
+  { href: AUTHOR_LINKS.yourquote, label: 'YourQuote', Icon: YourQuoteIcon, className: 'is-yourquote', size: 20 },
+  { href: 'https://wa.me/917002974378', label: 'WhatsApp', Icon: FaWhatsapp, className: 'is-whatsapp', size: 22 }
 ];
 
 export default function AboutPage() {
@@ -70,9 +73,9 @@ export default function AboutPage() {
               <strong>{AUTHOR.name}</strong>
               <span>{AUTHOR.roles}</span>
               <div className="mm-about-socials">
-                {SOCIALS.map(({ href, label, Icon, className }) => (
+                {SOCIALS.map(({ href, label, Icon, className, size }) => (
                   <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className={className}>
-                    <Icon size={16} />
+                    <Icon size={size} />
                   </a>
                 ))}
               </div>

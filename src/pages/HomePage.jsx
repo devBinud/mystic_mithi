@@ -5,8 +5,10 @@ import {
   FaArrowRight,
   FaPaperPlane,
   FaEnvelope,
-  FaInstagram
+  FaInstagram,
+  FaLinkedinIn
 } from 'react-icons/fa6';
+import { SiSubstack } from 'react-icons/si';
 
 
 import heroPhoto from '../assets/mam-hero.webp';
@@ -205,18 +207,20 @@ export default function HomePage() {
       {/* 4. ABOUT INTRO */}
       <section className="mm-hello">
         <div className="mm-hello-body">
-          <p>
+          <p className="mm-hello-bio">
             I&rsquo;m <strong>Madhushree Das</strong>, known to my readers as <strong>Mystic Mithi</strong>, an Indian poet writing under the pen name <strong>_Inkling Ink</strong>. An engineer by
             degree, I found my true voice in poetry. My books, <em>When the Mystic Meets a Starfish</em> and
             <em> Caravan to the Cosmos</em>, are now held in libraries across {libraryFootprint.length} countries.
           </p>
-          <p className="mm-hello-statement">
-            &ldquo;Poetry allows us to witness both the silence within and the vastness beyond. I hope that my words become
-            companions to readers - offering comfort during uncertainty, courage during transformation, and wonder
-            throughout life&rsquo;s journey.&rdquo;
-          </p>
+          <blockquote className="mm-hello-statement">
+            <span className="mm-hello-quote-mark" aria-hidden="true">&ldquo;</span>
+            Poetry allows us to witness both the silence within and the vastness beyond. I hope that my words become
+            companions to readers &mdash; offering comfort during uncertainty, courage during transformation, and wonder
+            throughout life&rsquo;s journey.
+          </blockquote>
           <Link to="/about" className="mm-hello-link">
-            Read my story <FaArrowRight size={12} />
+            <span>Read my story</span>
+            <FaArrowRight size={12} />
           </Link>
         </div>
       </section>
@@ -485,7 +489,7 @@ export default function HomePage() {
               from Harvard and Oxford&rsquo;s Bodleian to the Bibliotheca Alexandrina, Singapore and Taiwan.
             </p>
             <Link to="/global-footprint" className="btn-insp-primary">
-              Explore the Global Journey <FaArrowRight size={12} />
+              Explore the Journey <FaArrowRight size={12} />
             </Link>
           </div>
           <FootprintGlobe markers={footprintMarkers} interactive={false} />
@@ -532,21 +536,35 @@ export default function HomePage() {
 
               <div className="insp-letter-contacts">
                 <a href="mailto:mystic.mithi25@gmail.com">
-                  <span className="insp-letter-icon"><FaEnvelope size={15} /></span>
+                  <span className="insp-letter-icon is-email"><FaEnvelope size={20} /></span>
                   <span>
                     <small>Email</small>
                     mystic.mithi25@gmail.com
                   </span>
                 </a>
                 <a href="https://www.instagram.com/mystic_mithi25" target="_blank" rel="noopener noreferrer">
-                  <span className="insp-letter-icon"><FaInstagram size={16} /></span>
+                  <span className="insp-letter-icon is-instagram"><FaInstagram size={21} /></span>
                   <span>
                     <small>Instagram</small>
                     @mystic_mithi25
                   </span>
                 </a>
+                <a href={AUTHOR_LINKS.linkedin} target="_blank" rel="noopener noreferrer">
+                  <span className="insp-letter-icon is-linkedin"><FaLinkedinIn size={20} /></span>
+                  <span>
+                    <small>LinkedIn</small>
+                    Madhushree Das
+                  </span>
+                </a>
+                <a href={AUTHOR_LINKS.substack} target="_blank" rel="noopener noreferrer">
+                  <span className="insp-letter-icon is-substack"><SiSubstack size={18} /></span>
+                  <span>
+                    <small>Substack</small>
+                    @mysticmithi
+                  </span>
+                </a>
                 <a href={AUTHOR_LINKS.yourquote} target="_blank" rel="noopener noreferrer">
-                  <span className="insp-letter-icon is-yourquote"><YourQuoteIcon size={42} /></span>
+                  <span className="insp-letter-icon is-yourquote"><YourQuoteIcon size={20} /></span>
                   <span>
                     <small>YourQuote</small>
                     Quotes and short poems

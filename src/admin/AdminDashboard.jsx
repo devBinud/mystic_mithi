@@ -45,7 +45,9 @@ export default function AdminDashboard({ section = 'dashboard' }) {
     email: 'mystic.mithi25@gmail.com',
     dispatchCity: 'Dibrugarh, Assam, India - 786001',
     instagramUrl: 'https://www.instagram.com/mystic_mithi25',
-    facebookUrl: 'https://www.facebook.com/mysticmithi',
+    facebookUrl: AUTHOR_LINKS.facebook,
+    linkedinUrl: AUTHOR_LINKS.linkedin,
+    substackUrl: AUTHOR_LINKS.substack,
     yourquoteUrl: AUTHOR_LINKS.yourquote
   });
 
@@ -676,6 +678,24 @@ export default function AdminDashboard({ section = 'dashboard' }) {
                       type="url"
                       value={authorSettings.facebookUrl}
                       onChange={(e) => setAuthorSettings({ ...authorSettings, facebookUrl: e.target.value })}
+                      className="insp-input"
+                    />
+                  </div>
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', marginBottom: '4px' }}>LinkedIn Profile URL</label>
+                    <input
+                      type="url"
+                      value={authorSettings.linkedinUrl}
+                      onChange={(e) => setAuthorSettings({ ...authorSettings, linkedinUrl: e.target.value })}
+                      className="insp-input"
+                    />
+                  </div>
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', marginBottom: '4px' }}>Substack Profile URL</label>
+                    <input
+                      type="url"
+                      value={authorSettings.substackUrl}
+                      onChange={(e) => setAuthorSettings({ ...authorSettings, substackUrl: e.target.value })}
                       className="insp-input"
                     />
                   </div>

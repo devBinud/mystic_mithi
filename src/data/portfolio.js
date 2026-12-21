@@ -8,6 +8,9 @@ export const AUTHOR_LINKS = {
   goodreads: 'https://www.goodreads.com/author/show/21206932.Madhushree_Das',
   amazon: 'https://www.amazon.in/~/e/B0B4PQKJBN',
   instagram: 'https://www.instagram.com/mystic_mithi25',
+  facebook: 'https://www.facebook.com/share/1Uh3ai7t9H/',
+  substack: 'https://substack.com/@mysticmithi?utm_source=share&utm_medium=android&r=1uzo9s',
+  linkedin: 'https://www.linkedin.com/in/mystic-mithi-37025a28b?utm_source=share_via&utm_content=profile&utm_medium=member_android',
   // TODO: swap for her own YourQuote profile link once the client sends it.
   yourquote: 'https://www.yourquote.in/'
 };
