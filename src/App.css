@@ -15755,122 +15755,40 @@ textarea,
   align-items: center;
 }
 
-.mm-hero-poster .mm-hero-name h1,
-.mm-hero-poster .mm-hero-name h1.mm-hero-wordmark {
-  display: inline-flex;
-  align-items: baseline;
-  justify-content: center;
-  white-space: nowrap;
-  font-family: 'Cinzel Decorative', 'Cormorant Garamond', Georgia, serif;
+.mm-hero-poster .mm-hero-name h1 {
+  font-family: 'Cinzel Decorative', Georgia, serif;
   font-weight: 700;
-  font-size: clamp(1.55rem, 6.2vw, 3.15rem) !important;
-  line-height: 1;
+  font-size: clamp(1.75rem, 6.2vw, 3.25rem) !important;
+  line-height: 1.08;
   letter-spacing: 0.01em;
   text-transform: none;
-  margin: 0 auto clamp(0.25rem, 1.1vw, 0.65rem);
+  margin: 0 auto 0.45rem;
   padding: 0 0.08em;
+  white-space: nowrap;
   color: #C20E74;
   background: none;
   -webkit-text-fill-color: #C20E74;
-  -webkit-text-stroke: 0;
-  filter: drop-shadow(0 2px 5px rgba(194, 14, 116, 0.16));
-}
-
-.mm-hero-wordmark .mm-wordmark-text,
-.mm-hero-wordmark .mm-wordmark-r {
-  display: inline-block;
-  line-height: 0.92;
-  font-weight: 700;
-  color: #C20E74;
-  background: none;
-  -webkit-text-fill-color: #C20E74;
-  -webkit-text-stroke: 0;
-}
-
-.mm-hero-wordmark .mm-wordmark-space {
-  display: inline-block;
-  width: 0.12em;
-}
-
-.mm-hero-wordmark .mm-swash-glyph {
-  display: inline-block;
-  position: relative;
-  flex-shrink: 0;
-  line-height: 0;
-}
-
-.mm-hero-wordmark .mm-swash-glyph svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-/* M: larger drop-swash initial cap, baseline aligned with small caps */
-.mm-hero-wordmark .mm-swash-m {
-  width: 1.28em;
-  height: 1.09em;
-  margin-right: -0.05em;
-  transform: translateY(0.18em);
-}
-
-/* R with extended underline flourish beneath "ee" */
-.mm-hero-wordmark .mm-wordmark-r {
-  position: relative;
-  z-index: 1;
-}
-
-.mm-hero-wordmark .mm-r-tail {
-  position: absolute;
-  left: 0.34em;
-  bottom: -0.06em;
-  width: 1.62em;
-  height: 0.28em;
-  pointer-events: none;
-}
-
-/* D: larger swash initial cap, baseline aligned */
-.mm-hero-wordmark .mm-swash-d {
-  width: 1.02em;
-  height: 1.02em;
-  margin-left: -0.04em;
-  margin-right: -0.02em;
-  transform: translateY(0.123em);
-}
-
-/* S: sweeping bottom spiral tail beneath S */
-.mm-hero-wordmark .mm-swash-s {
-  width: 0.75em;
-  height: 1.0em;
-  margin-left: -0.04em;
-  transform: translateY(0.265em);
+  -webkit-text-stroke: 0.015em currentColor;
+  filter: none;
 }
 
 .mm-hero-poster .mm-hero-name p {
   display: block;
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: 'Plus Jakarta Sans', 'Lato', sans-serif;
   font-weight: 800;
-  font-size: clamp(0.82rem, 3.15vw, 1.45rem) !important;
+  font-size: clamp(0.95rem, 3.2vw, 1.35rem) !important;
   letter-spacing: 0.03em;
-  line-height: 1.15;
-  text-transform: uppercase;
+  line-height: 1.25;
+  text-transform: none;
   white-space: nowrap;
   background: none;
   -webkit-background-clip: border-box;
   background-clip: border-box;
-  color: #125CB8;
-  -webkit-text-fill-color: #125CB8;
+  color: #5A1F63;
+  -webkit-text-fill-color: #5A1F63;
   -webkit-text-stroke: 0;
   filter: none;
-}
-
-.mm-hero-poster .mm-hero-name p span {
-  color: #125CB8;
-  -webkit-text-fill-color: #125CB8;
-  -webkit-text-stroke: 0;
-  margin: 0 0.2em;
-  font-weight: 900;
 }
 
 /* Navbar & mobile drawer brand signature: bold, thick & large Great Vibes */
@@ -16070,7 +15988,7 @@ textarea,
   font-family: var(--font-script);
   font-weight: 400;
   font-synthesis: none;
-  font-size: clamp(2.25rem, 3.8vw, 3.1rem);
+  font-size: clamp(2.95rem, 6.5vw, 4.4rem) !important;
   line-height: 1.15;
   letter-spacing: 0.005em;
   text-transform: none;
@@ -16293,15 +16211,9 @@ textarea,
 
 /* Portfolio & Print Designs section headings (Visiting Cards, Flyers, Collages):
    Lora serif font family matching "A reader's video review", bold Royal Plum
-   (#5E0B4E) to contrast with the #C20E74 page title, with no side lines */
+   (#5E0B4E) to contrast with the #C20E74 page title, with golden side lines */
 .mm-print-section .mm-divider {
-  justify-content: center;
-  margin-bottom: 2rem;
-}
-
-.mm-print-section .mm-divider::before,
-.mm-print-section .mm-divider::after {
-  display: none;
+  margin-bottom: 2.25rem;
 }
 
 .mm-print-section .mm-divider span {
@@ -16401,7 +16313,7 @@ textarea,
 .mm-feature-quote {
   background:
     linear-gradient(155deg, rgba(110, 44, 152, 0.32) 0%, rgba(92, 32, 132, 0.4) 100%),
-    url('./assets/interview-quote-bg.png') center / cover no-repeat;
+    url('./assets/interview-quote-bg.jpg') center / cover no-repeat;
   color: #FFFFFF;
 }
 
@@ -16416,8 +16328,11 @@ textarea,
 }
 
 .mm-feature-quote span {
-  color: rgba(255, 255, 255, 0.94);
-  text-shadow: 0 1px 6px rgba(48, 12, 72, 0.5);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  -webkit-text-stroke: 0.015em currentColor;
+  text-shadow: 0 1px 6px rgba(48, 12, 72, 0.55);
 }
 
 .mm-feature-kind {
@@ -16474,6 +16389,12 @@ textarea,
   color: #5A1F63;
 }
 
+/* Book detail page main heading ("Caravan to the Cosmos" / "When the Mystic Meets a Starfish") */
+.mm-book-page h1.mm-book-detail-title {
+  font-size: clamp(2.95rem, 6.5vw, 4.4rem) !important;
+  line-height: 1.15 !important;
+}
+
 /* Support hero portrait: square-cornered card frame matching Contact page */
 .mm-support-hero-frame {
   position: relative;
@@ -16486,9 +16407,9 @@ textarea,
 .mm-support-hero-frame::before {
   content: '';
   position: absolute;
-  inset: 1.5rem -1.25rem -1.25rem 1.5rem;
+  inset: -0.7rem;
   z-index: -1;
-  border-radius: 22px;
+  border-radius: 26px;
   background: linear-gradient(140deg, #C4A0DC 0%, #DA39B5 55%, #EF806F 100%);
   opacity: 0.55;
 }
