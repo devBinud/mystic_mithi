@@ -59,7 +59,7 @@
         radial-gradient(62% 58% at 88% 12%, rgba(22, 118, 222, 0.85) 0%, rgba(74, 134, 226, 0.42) 45%, rgba(160, 125, 218, 0) 78%),
         radial-gradient(55% 50% at 48% 52%, #FFEAF3 0%, #FBD2E6 48%, rgba(244, 152, 198, 0) 100%),
         linear-gradient(125deg, #F58EC1 0%, #F7A5CF 36%, #E39CD8 68%, #6D9EE6 100%);
-      transition: opacity calc(var(--t) * 1000ms) cubic-bezier(0.4, 0, 0.2, 1);
+      transition: opacity calc(var(--t) * 1200ms) cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     /* ---------- The scene ---------- */
@@ -300,7 +300,7 @@
       transform: scale(2.4);
     }
 
-    /* Petals: soft painterly flower petals floating organically in the nebula */
+    /* Petals: small, delicate, translucent flower petals drifting organically in the nebula */
     .mm-pl-petal {
       position: absolute;
       left: var(--x);
@@ -308,19 +308,19 @@
       opacity: 0;
       perspective: 400px;
       will-change: transform, opacity;
-      filter: drop-shadow(0 3px 6px rgba(150, 40, 105, 0.12));
+      filter: drop-shadow(0 2px 4px rgba(180, 70, 130, 0.14));
     }
 
     .mm-pl-petal.is-blue {
-      filter: drop-shadow(0 3px 6px rgba(30, 80, 165, 0.14));
+      filter: drop-shadow(0 2px 4px rgba(45, 110, 195, 0.14));
     }
 
     .mm-pl-petal svg {
       display: block;
-      width: calc(var(--s) * 2.25);
-      height: calc(var(--s) * 1.4);
+      width: calc(var(--s) * 1.55);
+      height: calc(var(--s) * 1.25);
       overflow: visible;
-      opacity: 0.92;
+      opacity: var(--po, 0.78);
       will-change: transform;
     }
 
@@ -332,7 +332,7 @@
       align-items: center;
       box-sizing: border-box;
       max-width: 100%;
-      padding: 0 6vw;
+      padding: 0 5vw;
       text-align: center;
       will-change: transform, opacity;
     }
@@ -343,55 +343,100 @@
       justify-content: center;
       align-items: baseline;
       margin: 0;
-      font-family: 'Cinzel Decorative', Georgia, serif;
-      font-weight: 700;
-      font-size: clamp(1.5rem, 6.8vw, 5.15rem);
-      line-height: 1.16;
-      letter-spacing: 0.015em;
+      padding: 0.22em 0.38em;
+      overflow: visible;
+      font-family: 'Great Vibes', cursive;
+      font-weight: 400;
+      font-size: clamp(2.85rem, 11.4vw, 6.4rem);
+      line-height: 1.18;
+      letter-spacing: 0.01em;
       white-space: nowrap;
-      color: #C20E74;
+      color: #C8157A;
+      /* Soft outer luminous halo so dual-chrome script pops crisply over the nebula */
+      filter:
+        drop-shadow(0 0 12px rgba(255, 255, 255, 0.92))
+        drop-shadow(0 0 3px rgba(255, 255, 255, 0.96))
+        drop-shadow(0 8px 20px rgba(168, 22, 128, 0.24));
       visibility: hidden;
     }
 
+    /* Dual-chrome magenta (Madhushree) to orchid-violet (Das) gradient with glitter shimmer */
     .mm-pl-name span {
       display: inline-block;
       opacity: 0;
-      color: #C20E74;
-      text-shadow:
-        0 0 0.38em rgba(255, 255, 255, 0.96),
-        0 0 0.1em rgba(255, 255, 255, 0.92),
-        0 8px 24px rgba(194, 14, 116, 0.18);
-      will-change: transform, opacity, clip-path;
+      /* Extra bleed around each cursive span so sweeping swirls (M, D, h, s) never clip */
+      padding: 0.18em 0.28em;
+      margin: -0.18em -0.28em;
+      color: #C8157A;
+      background: linear-gradient(
+        105deg,
+        var(--c1, #C81174) 0%,
+        var(--c2, #DC1D82) 42%,
+        #FFFFFF 50%,
+        var(--c1, #C81174) 58%,
+        var(--c2, #DC1D82) 100%
+      );
+      background-size: 260% 100%;
+      background-position: 100% 50%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: 0.018em var(--c1, #C81174);
+      will-change: transform, opacity, clip-path, background-position;
     }
 
     .mm-pl-name span.is-space {
       width: 0.28em;
+      padding: 0;
+      margin: 0;
+      -webkit-text-stroke: 0;
+    }
+
+    /* Tiny twinkling diamond glitters around the script name */
+    .mm-pl-spark {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--s);
+      height: var(--s);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0);
+      background: radial-gradient(circle, #FFFFFF 0 22%, #FFF3C4 50%, rgba(255, 220, 130, 0) 76%);
+      clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+      will-change: transform, opacity;
     }
 
     .mm-pl-role {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(0.65rem, 1.8vw, 1.25rem);
-      margin-top: 0.95em;
-      font-family: 'Plus Jakarta Sans', 'Lato', sans-serif;
+      gap: clamp(0.75rem, 2vw, 1.35rem);
+      margin-top: 0.35em;
+      font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
       font-weight: 700;
-      font-size: clamp(0.68rem, 0.56rem + 0.52vw, 0.96rem);
-      letter-spacing: 0.24em;
+      font-size: clamp(1rem, 0.85rem + 0.8vw, 1.55rem);
+      letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: #5A1F63;
+      color: #9C6F12;
+      filter:
+        drop-shadow(0 0 10px rgba(255, 255, 255, 0.96))
+        drop-shadow(0 0 2px rgba(255, 255, 255, 0.98));
       visibility: hidden;
     }
 
     .mm-pl-role b {
       display: inline-flex;
       align-items: center;
-      padding-left: 0.24em;
+      padding-left: 0.28em;
       font-weight: 700;
       white-space: nowrap;
-      text-shadow:
-        0 0 0.9em rgba(255, 255, 255, 0.98),
-        0 0 0.25em rgba(255, 255, 255, 0.95);
+      background: linear-gradient(180deg, #E8B84A 0%, #B88116 52%, #8A5D0A 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: 0.014em #B88116;
     }
 
     .mm-pl-role b span {
@@ -402,11 +447,11 @@
 
     .mm-pl-role i {
       display: block;
-      width: clamp(1.8rem, 6vw, 4.8rem);
-      height: 2px;
+      width: clamp(2.4rem, 7.5vw, 5.5rem);
+      height: 1.5px;
       transform: scaleX(0);
-      opacity: 0.9;
-      background: linear-gradient(90deg, rgba(217, 155, 30, 0), #D99B1E 70%, #F7CF68 100%);
+      opacity: 0.92;
+      background: linear-gradient(90deg, rgba(184, 129, 22, 0), #B88116 70%, #E8B84A 100%);
       will-change: transform;
     }
 
@@ -415,7 +460,7 @@
     }
 
     .mm-pl-role i:last-child {
-      background: linear-gradient(90deg, #F7CF68 0%, #D99B1E 30%, rgba(217, 155, 30, 0));
+      background: linear-gradient(90deg, #E8B84A 0%, #B88116 30%, rgba(184, 129, 22, 0));
       transform-origin: 0 50%;
     }
 
@@ -494,15 +539,21 @@
     }
 
     .mm-pl-play .mm-pl-name span {
-      animation: mm-pl-letter-connect calc(var(--t) * 560ms) cubic-bezier(0.22, 1, 0.36, 1) calc(var(--t) * (180ms + var(--i) * 48ms)) both;
+      animation:
+        mm-pl-letter-connect calc(var(--t) * 760ms) cubic-bezier(0.22, 1, 0.36, 1) calc(var(--t) * (200ms + var(--i) * 72ms)) both,
+        mm-pl-shimmer calc(var(--t) * 2600ms) ease-in-out calc(var(--t) * (1500ms + var(--i) * 45ms)) infinite;
+    }
+
+    .mm-pl-play .mm-pl-spark {
+      animation: mm-pl-sparkle calc(var(--t) * 2200ms) ease-in-out calc(var(--t) * var(--d)) infinite;
     }
 
     .mm-pl-play .mm-pl-role i {
-      animation: mm-pl-line calc(var(--t) * 820ms) cubic-bezier(0.16, 1, 0.3, 1) calc(var(--t) * 980ms) both;
+      animation: mm-pl-line calc(var(--t) * 950ms) cubic-bezier(0.16, 1, 0.3, 1) calc(var(--t) * 1550ms) both;
     }
 
     .mm-pl-play .mm-pl-role b span {
-      animation: mm-pl-fade calc(var(--t) * 750ms) cubic-bezier(0.22, 1, 0.36, 1) calc(var(--t) * 920ms) both;
+      animation: mm-pl-fade calc(var(--t) * 900ms) cubic-bezier(0.22, 1, 0.36, 1) calc(var(--t) * 1450ms) both;
     }
 
     @keyframes mm-pl-fade {
@@ -670,18 +721,50 @@
     @keyframes mm-pl-letter-connect {
       0% {
         opacity: 0;
-        transform: translate3d(-0.22em, 0, 0) scaleX(0.82);
-        clip-path: inset(-15% 100% -15% -15%);
+        transform: translate3d(-0.18em, 0, 0) scaleX(0.86);
+        clip-path: inset(-40% 120% -40% -40%);
       }
 
-      60% {
+      65% {
         opacity: 1;
       }
 
       100% {
         opacity: 1;
         transform: translate3d(0, 0, 0) scaleX(1);
-        clip-path: inset(-15% -15% -15% -15%);
+        clip-path: inset(-40% -40% -40% -40%);
+      }
+    }
+
+    @keyframes mm-pl-shimmer {
+      0% {
+        background-position: 100% 50%;
+      }
+
+      55% {
+        background-position: 0% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    @keyframes mm-pl-sparkle {
+      0%,
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0) rotate(0deg);
+      }
+
+      40% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(35deg);
+      }
+
+      65% {
+        opacity: 0.45;
+        transform: translate(-50%, -50%) scale(0.6) rotate(65deg);
       }
     }
 
@@ -744,15 +827,19 @@
 
     @keyframes mm-pl-flutter {
       0% {
-        transform: translate3d(-10px, 0, 0) rotateZ(-14deg) rotateX(18deg) rotateY(-14deg);
+        transform: translate3d(-14px, 0, 0) rotateZ(-26deg) rotateX(28deg) rotateY(-18deg);
       }
 
-      50% {
-        transform: translate3d(6px, 0, 0) rotateZ(8deg) rotateX(-10deg) rotateY(10deg);
+      35% {
+        transform: translate3d(6px, 0, 0) rotateZ(10deg) rotateX(-16deg) rotateY(12deg);
+      }
+
+      70% {
+        transform: translate3d(-4px, 0, 0) rotateZ(-8deg) rotateX(22deg) rotateY(-10deg);
       }
 
       100% {
-        transform: translate3d(14px, 0, 0) rotateZ(20deg) rotateX(22deg) rotateY(18deg);
+        transform: translate3d(18px, 0, 0) rotateZ(28deg) rotateX(-24deg) rotateY(22deg);
       }
     }
 
@@ -794,14 +881,14 @@
       }
 
       .mm-pl-role {
-        margin-top: 0.7em;
-        gap: 0.5rem;
-        font-size: clamp(0.56rem, 2.35vw, 0.85rem);
-        letter-spacing: 0.14em;
+        margin-top: 0.35em;
+        gap: 0.65rem;
+        font-size: clamp(0.92rem, 3.9vw, 1.28rem);
+        letter-spacing: 0.22em;
       }
 
       .mm-pl-role i {
-        width: clamp(0.9rem, 4vw, 2.2rem);
+        width: clamp(1.7rem, 8.5vw, 3.4rem);
       }
     }
 
@@ -913,100 +1000,69 @@
       <i class="mm-pl-twinkle" style="--x:42%;--y:76%;--s:24px;--d:4.6"></i>
       <i class="mm-pl-shoot" style="--x:14%;--y:16%;--a:24deg;--d:1100ms"></i>
       <i class="mm-pl-shoot" style="--x:78%;--y:8%;--a:148deg;--d:2700ms"></i>
-      <!-- Botanical petal/leaf SVG definitions with natural midrib and soft cupped sheen -->
+      <!-- Soft watercolor sakura/rose petal definitions (delicate, organic, natural curves) -->
       <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <defs>
-          <linearGradient id="mm-petal-pink-base" x1="8%" y1="15%" x2="92%" y2="85%">
-            <stop offset="0%" stop-color="#FFE6F3" />
-            <stop offset="28%" stop-color="#FF96CD" />
-            <stop offset="68%" stop-color="#ED2B8E" />
-            <stop offset="100%" stop-color="#BA0B66" />
-          </linearGradient>
-          <radialGradient id="mm-petal-pink-cup" cx="38%" cy="32%" r="60%">
-            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72" />
-            <stop offset="55%" stop-color="#FFC2E2" stop-opacity="0.22" />
-            <stop offset="100%" stop-color="#ED2B8E" stop-opacity="0" />
+          <radialGradient id="mm-petal-pink-base" cx="35%" cy="30%" r="75%">
+            <stop offset="0%" stop-color="#FFF2F8" stop-opacity="0.95" />
+            <stop offset="45%" stop-color="#F9A8D0" stop-opacity="0.9" />
+            <stop offset="100%" stop-color="#E24D96" stop-opacity="0.82" />
           </radialGradient>
-          <linearGradient id="mm-petal-blue-base" x1="8%" y1="15%" x2="92%" y2="85%">
-            <stop offset="0%" stop-color="#EAF8FF" />
-            <stop offset="30%" stop-color="#7BCBFF" />
-            <stop offset="70%" stop-color="#1E88F5" />
-            <stop offset="100%" stop-color="#0B50B8" />
-          </linearGradient>
-          <radialGradient id="mm-petal-blue-cup" cx="38%" cy="32%" r="60%">
-            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.75" />
-            <stop offset="55%" stop-color="#B8E7FF" stop-opacity="0.24" />
-            <stop offset="100%" stop-color="#1E88F5" stop-opacity="0" />
+          <radialGradient id="mm-petal-blue-base" cx="35%" cy="30%" r="75%">
+            <stop offset="0%" stop-color="#F2FBFF" stop-opacity="0.95" />
+            <stop offset="45%" stop-color="#9CD6FF" stop-opacity="0.9" />
+            <stop offset="100%" stop-color="#4A95EA" stop-opacity="0.8" />
           </radialGradient>
         </defs>
       </svg>
-      <span class="mm-pl-petal" style="--x:56%;--s:24px;--dx:-5vw;--dur:8.6s;--d:0s">
-        <svg viewBox="0 0 64 40" aria-hidden="true">
-          <path d="M4 21 C11 10, 28 4, 46 8 C54 10, 60 15, 62 19 C57 25, 45 35, 27 34 C15 33, 8 27, 4 21 Z" fill="url(#mm-petal-pink-base)" />
-          <path d="M8 20 C16 12, 31 8, 46 11 C52 12.5, 57 16, 59 19 C51 20, 39 17, 25 19 C17 20, 12 21, 8 20 Z" fill="url(#mm-petal-pink-cup)" />
-          <path d="M6 21 C20 19, 39 18, 60 19" fill="none" stroke="rgba(255,245,250,0.62)" stroke-width="1.2" stroke-linecap="round" />
-          <path d="M18 19 C22 15, 26 12.5, 31 11.5 M30 18.8 C34 15, 38 13, 43 12.2 M22 20.5 C26 24.5, 30 27.5, 36 29 M36 19.6 C40 23.5, 44 26, 49 26.8" fill="none" stroke="rgba(255,235,245,0.38)" stroke-width="0.8" stroke-linecap="round" />
+      <span class="mm-pl-petal" style="--x:54%;--s:10px;--po:0.78;--dx:-8vw;--dur:11.2s;--d:0s">
+        <svg viewBox="0 0 36 28" aria-hidden="true">
+          <path d="M4 16 C4 7, 13 2, 23 5 C29 7, 34 11, 31 16 C28 19, 25 18, 24 20 C21 25, 11 26, 6 21 C4 19, 4 17.5, 4 16 Z" fill="url(#mm-petal-pink-base)" />
         </svg>
       </span>
-      <span class="mm-pl-petal is-blue" style="--x:75%;--s:22px;--dx:-8vw;--dur:9.2s;--d:0.7s">
-        <svg viewBox="0 0 64 40" aria-hidden="true">
-          <path d="M4 21 C11 10, 28 4, 46 8 C54 10, 60 15, 62 19 C57 25, 45 35, 27 34 C15 33, 8 27, 4 21 Z" fill="url(#mm-petal-blue-base)" />
-          <path d="M8 20 C16 12, 31 8, 46 11 C52 12.5, 57 16, 59 19 C51 20, 39 17, 25 19 C17 20, 12 21, 8 20 Z" fill="url(#mm-petal-blue-cup)" />
-          <path d="M6 21 C20 19, 39 18, 60 19" fill="none" stroke="rgba(240,250,255,0.68)" stroke-width="1.2" stroke-linecap="round" />
-          <path d="M18 19 C22 15, 26 12.5, 31 11.5 M30 18.8 C34 15, 38 13, 43 12.2 M22 20.5 C26 24.5, 30 27.5, 36 29 M36 19.6 C40 23.5, 44 26, 49 26.8" fill="none" stroke="rgba(225,245,255,0.42)" stroke-width="0.8" stroke-linecap="round" />
+      <span class="mm-pl-petal is-blue" style="--x:74%;--s:9px;--po:0.72;--dx:-11vw;--dur:12.8s;--d:1.1s">
+        <svg viewBox="0 0 36 28" aria-hidden="true">
+          <path d="M4 16 C4 7, 13 2, 23 5 C29 7, 34 11, 31 16 C28 19, 25 18, 24 20 C21 25, 11 26, 6 21 C4 19, 4 17.5, 4 16 Z" fill="url(#mm-petal-blue-base)" />
         </svg>
       </span>
-      <span class="mm-pl-petal" style="--x:88%;--s:26px;--dx:-11vw;--dur:9.8s;--d:1.5s">
-        <svg viewBox="0 0 64 40" aria-hidden="true">
-          <path d="M4 21 C11 10, 28 4, 46 8 C54 10, 60 15, 62 19 C57 25, 45 35, 27 34 C15 33, 8 27, 4 21 Z" fill="url(#mm-petal-pink-base)" />
-          <path d="M8 20 C16 12, 31 8, 46 11 C52 12.5, 57 16, 59 19 C51 20, 39 17, 25 19 C17 20, 12 21, 8 20 Z" fill="url(#mm-petal-pink-cup)" />
-          <path d="M6 21 C20 19, 39 18, 60 19" fill="none" stroke="rgba(255,245,250,0.62)" stroke-width="1.2" stroke-linecap="round" />
-          <path d="M18 19 C22 15, 26 12.5, 31 11.5 M30 18.8 C34 15, 38 13, 43 12.2 M22 20.5 C26 24.5, 30 27.5, 36 29 M36 19.6 C40 23.5, 44 26, 49 26.8" fill="none" stroke="rgba(255,235,245,0.38)" stroke-width="0.8" stroke-linecap="round" />
+      <span class="mm-pl-petal" style="--x:86%;--s:11px;--po:0.82;--dx:-14vw;--dur:13.4s;--d:2.2s">
+        <svg viewBox="0 0 36 28" aria-hidden="true">
+          <path d="M5 14 C7 5, 18 2, 27 7 C32 10, 34 17, 28 21 C22 25, 12 24, 7 19 C5 17, 4.5 15.5, 5 14 Z" fill="url(#mm-petal-pink-base)" />
         </svg>
       </span>
-      <span class="mm-pl-petal" style="--x:66%;--s:21px;--dx:-4vw;--dur:7.9s;--d:2.4s">
-        <svg viewBox="0 0 64 40" aria-hidden="true">
-          <path d="M4 21 C11 10, 28 4, 46 8 C54 10, 60 15, 62 19 C57 25, 45 35, 27 34 C15 33, 8 27, 4 21 Z" fill="url(#mm-petal-pink-base)" />
-          <path d="M8 20 C16 12, 31 8, 46 11 C52 12.5, 57 16, 59 19 C51 20, 39 17, 25 19 C17 20, 12 21, 8 20 Z" fill="url(#mm-petal-pink-cup)" />
-          <path d="M6 21 C20 19, 39 18, 60 19" fill="none" stroke="rgba(255,245,250,0.62)" stroke-width="1.2" stroke-linecap="round" />
-          <path d="M18 19 C22 15, 26 12.5, 31 11.5 M30 18.8 C34 15, 38 13, 43 12.2 M22 20.5 C26 24.5, 30 27.5, 36 29 M36 19.6 C40 23.5, 44 26, 49 26.8" fill="none" stroke="rgba(255,235,245,0.38)" stroke-width="0.8" stroke-linecap="round" />
+      <span class="mm-pl-petal" style="--x:64%;--s:8.5px;--po:0.68;--dx:-6vw;--dur:10.4s;--d:3.1s">
+        <svg viewBox="0 0 36 28" aria-hidden="true">
+          <path d="M5 14 C7 5, 18 2, 27 7 C32 10, 34 17, 28 21 C22 25, 12 24, 7 19 C5 17, 4.5 15.5, 5 14 Z" fill="url(#mm-petal-pink-base)" />
         </svg>
       </span>
-      <span class="mm-pl-petal is-blue" style="--x:93%;--s:23px;--dx:-13vw;--dur:9.1s;--d:3.1s">
-        <svg viewBox="0 0 64 40" aria-hidden="true">
-          <path d="M4 21 C11 10, 28 4, 46 8 C54 10, 60 15, 62 19 C57 25, 45 35, 27 34 C15 33, 8 27, 4 21 Z" fill="url(#mm-petal-blue-base)" />
-          <path d="M8 20 C16 12, 31 8, 46 11 C52 12.5, 57 16, 59 19 C51 20, 39 17, 25 19 C17 20, 12 21, 8 20 Z" fill="url(#mm-petal-blue-cup)" />
-          <path d="M6 21 C20 19, 39 18, 60 19" fill="none" stroke="rgba(240,250,255,0.68)" stroke-width="1.2" stroke-linecap="round" />
-          <path d="M18 19 C22 15, 26 12.5, 31 11.5 M30 18.8 C34 15, 38 13, 43 12.2 M22 20.5 C26 24.5, 30 27.5, 36 29 M36 19.6 C40 23.5, 44 26, 49 26.8" fill="none" stroke="rgba(225,245,255,0.42)" stroke-width="0.8" stroke-linecap="round" />
+      <span class="mm-pl-petal is-blue" style="--x:92%;--s:9.5px;--po:0.74;--dx:-16vw;--dur:12.1s;--d:3.8s">
+        <svg viewBox="0 0 36 28" aria-hidden="true">
+          <path d="M4 16 C4 7, 13 2, 23 5 C29 7, 34 11, 31 16 C28 19, 25 18, 24 20 C21 25, 11 26, 6 21 C4 19, 4 17.5, 4 16 Z" fill="url(#mm-petal-blue-base)" />
         </svg>
       </span>
-      <span class="mm-pl-petal" style="--x:28%;--s:22px;--dx:5vw;--dur:10.1s;--d:1.1s">
-        <svg viewBox="0 0 64 40" aria-hidden="true">
-          <path d="M4 21 C11 10, 28 4, 46 8 C54 10, 60 15, 62 19 C57 25, 45 35, 27 34 C15 33, 8 27, 4 21 Z" fill="url(#mm-petal-pink-base)" />
-          <path d="M8 20 C16 12, 31 8, 46 11 C52 12.5, 57 16, 59 19 C51 20, 39 17, 25 19 C17 20, 12 21, 8 20 Z" fill="url(#mm-petal-pink-cup)" />
-          <path d="M6 21 C20 19, 39 18, 60 19" fill="none" stroke="rgba(255,245,250,0.62)" stroke-width="1.2" stroke-linecap="round" />
-          <path d="M18 19 C22 15, 26 12.5, 31 11.5 M30 18.8 C34 15, 38 13, 43 12.2 M22 20.5 C26 24.5, 30 27.5, 36 29 M36 19.6 C40 23.5, 44 26, 49 26.8" fill="none" stroke="rgba(255,235,245,0.38)" stroke-width="0.8" stroke-linecap="round" />
+      <span class="mm-pl-petal" style="--x:26%;--s:9px;--po:0.75;--dx:7vw;--dur:13.2s;--d:1.6s">
+        <svg viewBox="0 0 36 28" aria-hidden="true">
+          <path d="M5 14 C7 5, 18 2, 27 7 C32 10, 34 17, 28 21 C22 25, 12 24, 7 19 C5 17, 4.5 15.5, 5 14 Z" fill="url(#mm-petal-pink-base)" />
         </svg>
       </span>
-      <span class="mm-pl-petal is-blue" style="--x:18%;--s:23px;--dx:6vw;--dur:10.6s;--d:2.7s">
-        <svg viewBox="0 0 64 40" aria-hidden="true">
-          <path d="M4 21 C11 10, 28 4, 46 8 C54 10, 60 15, 62 19 C57 25, 45 35, 27 34 C15 33, 8 27, 4 21 Z" fill="url(#mm-petal-blue-base)" />
-          <path d="M8 20 C16 12, 31 8, 46 11 C52 12.5, 57 16, 59 19 C51 20, 39 17, 25 19 C17 20, 12 21, 8 20 Z" fill="url(#mm-petal-blue-cup)" />
-          <path d="M6 21 C20 19, 39 18, 60 19" fill="none" stroke="rgba(240,250,255,0.68)" stroke-width="1.2" stroke-linecap="round" />
-          <path d="M18 19 C22 15, 26 12.5, 31 11.5 M30 18.8 C34 15, 38 13, 43 12.2 M22 20.5 C26 24.5, 30 27.5, 36 29 M36 19.6 C40 23.5, 44 26, 49 26.8" fill="none" stroke="rgba(225,245,255,0.42)" stroke-width="0.8" stroke-linecap="round" />
+      <span class="mm-pl-petal is-blue" style="--x:16%;--s:10px;--po:0.65;--dx:9vw;--dur:14.2s;--d:2.9s">
+        <svg viewBox="0 0 36 28" aria-hidden="true">
+          <path d="M4 16 C4 7, 13 2, 23 5 C29 7, 34 11, 31 16 C28 19, 25 18, 24 20 C21 25, 11 26, 6 21 C4 19, 4 17.5, 4 16 Z" fill="url(#mm-petal-blue-base)" />
         </svg>
       </span>
-      <span class="mm-pl-petal" style="--x:40%;--s:21px;--dx:3vw;--dur:8.9s;--d:3.6s">
-        <svg viewBox="0 0 64 40" aria-hidden="true">
-          <path d="M4 21 C11 10, 28 4, 46 8 C54 10, 60 15, 62 19 C57 25, 45 35, 27 34 C15 33, 8 27, 4 21 Z" fill="url(#mm-petal-pink-base)" />
-          <path d="M8 20 C16 12, 31 8, 46 11 C52 12.5, 57 16, 59 19 C51 20, 39 17, 25 19 C17 20, 12 21, 8 20 Z" fill="url(#mm-petal-pink-cup)" />
-          <path d="M6 21 C20 19, 39 18, 60 19" fill="none" stroke="rgba(255,245,250,0.62)" stroke-width="1.2" stroke-linecap="round" />
-          <path d="M18 19 C22 15, 26 12.5, 31 11.5 M30 18.8 C34 15, 38 13, 43 12.2 M22 20.5 C26 24.5, 30 27.5, 36 29 M36 19.6 C40 23.5, 44 26, 49 26.8" fill="none" stroke="rgba(255,235,245,0.38)" stroke-width="0.8" stroke-linecap="round" />
+      <span class="mm-pl-petal" style="--x:40%;--s:8.5px;--po:0.7;--dx:4vw;--dur:11.8s;--d:4.2s">
+        <svg viewBox="0 0 36 28" aria-hidden="true">
+          <path d="M4 16 C4 7, 13 2, 23 5 C29 7, 34 11, 31 16 C28 19, 25 18, 24 20 C21 25, 11 26, 6 21 C4 19, 4 17.5, 4 16 Z" fill="url(#mm-petal-pink-base)" />
         </svg>
       </span>
     </div>
     <div class="mm-pl-words">
       <div class="mm-pl-name">Madhushree Das</div>
+      <i class="mm-pl-spark" style="--x:14%;--y:24%;--s:14px;--d:1400ms"></i>
+      <i class="mm-pl-spark" style="--x:44%;--y:16%;--s:11px;--d:1900ms"></i>
+      <i class="mm-pl-spark" style="--x:78%;--y:22%;--s:15px;--d:1650ms"></i>
+      <i class="mm-pl-spark" style="--x:90%;--y:48%;--s:12px;--d:2200ms"></i>
+      <i class="mm-pl-spark" style="--x:26%;--y:58%;--s:10px;--d:2450ms"></i>
       <div class="mm-pl-role"><i></i><b>Poet</b><i></i></div>
     </div>
   </div>
@@ -1018,14 +1074,16 @@
       var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       // The full opening belongs to the home page; other pages get a quicker version
       var timeScale = reduced ? 0.4 : location.pathname === '/' ? 1 : 0.55;
-      var SCENE_MS = reduced ? 850 : 3200 * timeScale;
+      var SCENE_MS = reduced ? 900 : 4800 * timeScale;
 
       var preloader = document.getElementById('mm-preloader');
       var nameEl = preloader.querySelector('.mm-pl-name');
       var roleEl = preloader.querySelector('.mm-pl-role b');
 
-      // Connected letter-by-letter reveal for the author name
-      var nameLetters = nameEl.textContent.split('').map(function (char, i) {
+      // Connected letter-by-letter reveal: uniform magenta on "Madhushree", orchid-violet on "Das"
+      var nameText = nameEl.textContent;
+      var spaceIndex = nameText.indexOf(' ');
+      var nameLetters = nameText.split('').map(function (char, i) {
         var span = document.createElement('span');
         if (char === ' ') {
           span.className = 'is-space';
@@ -1034,6 +1092,13 @@
           span.textContent = char;
         }
         span.style.setProperty('--i', i);
+        if (spaceIndex === -1 || i < spaceIndex) {
+          span.style.setProperty('--c1', '#D01176');
+          span.style.setProperty('--c2', '#DE1C84');
+        } else if (i > spaceIndex) {
+          span.style.setProperty('--c1', '#8B3FD9');
+          span.style.setProperty('--c2', '#6E3EE0');
+        }
         return span;
       });
       nameEl.replaceChildren.apply(nameEl, nameLetters);
@@ -1067,8 +1132,8 @@
 
       var fontsReady = document.fonts && document.fonts.load
         ? Promise.all([
-          document.fonts.load('700 1em "Cinzel Decorative"', 'Madhushree Das'),
-          document.fonts.load('700 1em "Plus Jakarta Sans"', 'POET')
+          document.fonts.load('400 1em "Great Vibes"', 'Madhushree Das'),
+          document.fonts.load('700 1em "Cormorant Garamond"', 'POET')
         ]).catch(function () { })
         : Promise.resolve();
       // The sky, stars and petals start at once; the painting fades in as soon as it has loaded

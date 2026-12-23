@@ -28,6 +28,7 @@ import AdminLogin from './admin/AdminLogin'
 import { startSmoothScroll, scrollToTop } from './smoothScroll'
 import './App.css'
 
+
 // Scroll to top helper on route change
 function ScrollToTop() {
   const { pathname } = useLocation();
