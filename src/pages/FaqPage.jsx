@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { FaPlus } from 'react-icons/fa6';
+import { Link } from 'react-router-dom';
+import { FaPlus, FaArrowRight } from 'react-icons/fa6';
 
 const faqs = [
   {
@@ -7,8 +8,8 @@ const faqs = [
     a: 'Yes, absolutely! Choose the “Signed Copy” option on the book’s page and your copy will be personally signed by Madhushree Das (Mystic Mithi), often with a unique hand-written inscription or bookmark from _Inkling Ink.'
   },
   {
-    q: 'How long does delivery take across India?',
-    a: 'Orders are processed and dispatched within 24-48 hours. Standard delivery takes 3 to 6 business days depending on your location, with real-time tracking provided via SMS and WhatsApp.'
+    q: 'What are the delivery charges, dispatch time, and tracking details?',
+    a: 'Domestic courier charges across India are ₹100 for 1 book and ₹160 for 2 or more books. Orders are dispatched within 24–48 business hours, standard delivery takes 3 to 6 business days (6 to 9 days for remote areas), and real-time tracking is shared via SMS, WhatsApp, or email.'
   },
   {
     q: 'Which book should I start with if I am new to Mystic Mithi’s poetry?',
@@ -68,6 +69,12 @@ export default function FaqPage() {
                 </div>
               );
             })}
+          </div>
+          <div className="mm-faq-policy-note">
+            <p>Looking for full details on courier charges, domestic &amp; international delivery, delays, or address changes?</p>
+            <Link to="/shipping-policy" className="btn-insp-secondary">
+              Read Shipping Policy <FaArrowRight size={12} />
+            </Link>
           </div>
         </div>
       </section>

@@ -207,20 +207,18 @@ export default function HomePage() {
       {/* 4. ABOUT INTRO */}
       <section className="mm-hello">
         <div className="mm-hello-body">
-          <p className="mm-hello-bio">
+          <p>
             I&rsquo;m <strong>Madhushree Das</strong>, known to my readers as <strong>Mystic Mithi</strong>, an Indian poet writing under the pen name <strong>_Inkling Ink</strong>. An engineer by
             degree, I found my true voice in poetry. My books, <em>When the Mystic Meets a Starfish</em> and
             <em> Caravan to the Cosmos</em>, are now held in libraries across {libraryFootprint.length} countries.
           </p>
-          <blockquote className="mm-hello-statement">
-            <span className="mm-hello-quote-mark" aria-hidden="true">&ldquo;</span>
-            Poetry allows us to witness both the silence within and the vastness beyond. I hope that my words become
-            companions to readers &mdash; offering comfort during uncertainty, courage during transformation, and wonder
-            throughout life&rsquo;s journey.
-          </blockquote>
+          <p className="mm-hello-statement">
+            &ldquo;Poetry allows us to witness both the silence within and the vastness beyond. I hope that my words become
+            companions to readers - offering comfort during uncertainty, courage during transformation, and wonder
+            throughout life&rsquo;s journey.&rdquo;
+          </p>
           <Link to="/about" className="mm-hello-link">
-            <span>Read my story</span>
-            <FaArrowRight size={12} />
+            Read my story <FaArrowRight size={12} />
           </Link>
         </div>
       </section>

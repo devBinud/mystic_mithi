@@ -237,7 +237,7 @@ export const bookPhotoGroups = [
       credits: [{
         role: 'Book Photographs by',
         name: 'Thomas Raethel',
-        place: 'Germany',
+        place: 'GERMANY',
         handle: '@_lenarto_',
         href: 'https://www.instagram.com/_lenarto_/'
       }]

@@ -10,6 +10,7 @@ import BookDetailPage from './pages/BookDetailPage'
 import CheckoutPage from './pages/CheckoutPage'
 import ContactPage from './pages/ContactPage'
 import FaqPage from './pages/FaqPage'
+import ShippingPolicyPage from './pages/ShippingPolicyPage'
 import BuyNowRedirect from './pages/BuyNowRedirect'
 import PoemsPage from './pages/PoemsPage'
 import InterviewsPage from './pages/InterviewsPage'
@@ -87,6 +88,7 @@ function App() {
           <Route path="/portfolio" element={<PrintDesignsPage />} />
           <Route path="/global-footprint" element={<GlobalFootprintPage />} />
           <Route path="/faq" element={<FaqPage />} />
+          <Route path="/shipping-policy" element={<ShippingPolicyPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/support" element={<SupportPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />

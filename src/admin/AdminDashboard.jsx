@@ -536,12 +536,12 @@ export default function AdminDashboard({ section = 'dashboard' }) {
                                 fontWeight: 700,
                                 background:
                                   order.status === 'Delivered' ? '#e6f7ec' :
-                                  order.status === 'Shipped' ? '#e0f2fe' :
-                                  order.status === 'Processing' ? '#fef3c7' : '#FFFFFF',
+                                    order.status === 'Shipped' ? '#e0f2fe' :
+                                      order.status === 'Processing' ? '#fef3c7' : '#FFFFFF',
                                 color:
                                   order.status === 'Delivered' ? '#166534' :
-                                  order.status === 'Shipped' ? '#0369a1' :
-                                  order.status === 'Processing' ? '#92400e' : 'var(--text-heading)',
+                                    order.status === 'Shipped' ? '#0369a1' :
+                                      order.status === 'Processing' ? '#92400e' : 'var(--text-heading)',
                                 cursor: 'pointer'
                               }}
                             >
