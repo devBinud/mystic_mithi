@@ -11058,7 +11058,7 @@ main,
   margin: 1.25rem auto 1.75rem;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+  font-size: clamp(1.3rem, 2.4vw, 0.75rem);
   line-height: 1.6;
   color: #FFFFFF;
 }
@@ -12635,8 +12635,8 @@ main,
 }
 
 .mm-support-icon.is-gold {
-  background: #F5E9DC;
-  color: #A8774B;
+  background: #FCE7F3;
+  color: #D81B78;
 }
 
 .mm-support-icon.is-plum {
@@ -14221,14 +14221,14 @@ small {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: baseline;
+  align-items: center;
   column-gap: 0.6rem;
   margin-top: 0.4rem;
 }
 
 .mm-gal-profile-name {
   font-family: var(--font-name);
-  font-size: clamp(1.6rem, 3.2vw, 2.1rem);
+  font-size: clamp(1.25rem, 2.3vw, 1.55rem);
   font-weight: 400;
   font-synthesis: none;
   -webkit-text-stroke: 0.02em currentColor;
@@ -14238,10 +14238,16 @@ small {
 }
 
 .mm-gal-profile-place {
-  font-family: var(--font-serif);
-  font-size: 1.1rem;
-  font-style: italic;
+  font-family: var(--font-name);
+  font-size: clamp(1.25rem, 2.3vw, 1.55rem);
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+  -webkit-text-stroke: 0.02em currentColor;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
   color: var(--text-heading);
+  transform: none;
 }
 
 .mm-gal-profile-links {
@@ -14272,17 +14278,21 @@ small {
 .mm-gal-profile-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.62rem 1.3rem;
+  justify-content: center;
+  gap: 0;
+  padding: 0.78rem 1.45rem;
   border-radius: 999px;
   background: linear-gradient(120deg, #C8379F 0%, #DC5A6A 100%);
   box-shadow: 0 10px 22px -12px rgba(200, 55, 159, 0.75);
-  font-family: var(--font-display);
-  font-size: 0.8rem;
+  font-family: 'Plus Jakarta Sans', 'Lato', sans-serif;
+  font-size: 0.78rem;
   font-style: normal;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-indent: 0.1em;
   text-transform: uppercase;
+  text-decoration: none;
   color: #FFFFFF;
   transition: background 0.2s ease, box-shadow 0.2s ease;
 }
@@ -14305,8 +14315,9 @@ small {
     font-size: 0.72rem !important;
   }
 
+  .mm-gal-profile-name,
   .mm-gal-profile-place {
-    font-size: 1rem !important;
+    font-size: 1.2rem !important;
   }
 
   .mm-gal-profile-handle {
@@ -15804,8 +15815,8 @@ textarea,
   background: none;
   -webkit-background-clip: border-box;
   background-clip: border-box;
-  color: #5A1F63;
-  -webkit-text-fill-color: #5A1F63;
+  color: #D2042D;
+  -webkit-text-fill-color: #D2042D;
   -webkit-text-stroke: 0;
   filter: none;
 }
@@ -15909,8 +15920,7 @@ textarea,
   -webkit-text-fill-color: transparent;
   -webkit-text-stroke: 0;
   filter:
-    drop-shadow(0 0 0.75px rgba(255, 230, 242, 0.85))
-    drop-shadow(0 2px 6px rgba(38, 12, 42, 0.42));
+    drop-shadow(0 0 0.75px rgba(255, 230, 242, 0.85)) drop-shadow(0 2px 6px rgba(38, 12, 42, 0.42));
 }
 
 @media (max-width: 420px) {
@@ -15986,7 +15996,7 @@ textarea,
 .mm-about-statement-name {
   display: inline-block;
   font-family: var(--font-script);
-  font-weight: 400;
+  font-weight: 700;
   font-synthesis: none;
   font-size: clamp(2.4rem, 4.5vw, 3.1rem);
   line-height: 1.15;
@@ -16163,6 +16173,7 @@ textarea,
 }
 
 @media (max-width: 560px) {
+
   .mm-connect-btn,
   .mm-connect-note {
     height: 2.35rem;
@@ -16649,6 +16660,7 @@ textarea,
 }
 
 @media (max-width: 900px) {
+
   .mm-hello,
   .mm-hero-name+.mm-hello {
     padding-top: 2rem;
@@ -16746,8 +16758,38 @@ textarea,
 
 /* Unified modern pill buttons across the entire website */
 .insp-product-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 0.7rem;
-  flex-wrap: wrap;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.insp-product-actions>* {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 560px) {
+  .insp-product-actions {
+    gap: 0.55rem;
+  }
+
+  .insp-product-actions .insp-product-btn,
+  .insp-product-actions .insp-product-btn-ghost,
+  .insp-product-actions button.insp-product-btn {
+    padding: 0.78rem 0.55rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 359px) {
+  .insp-product-actions {
+    grid-template-columns: 1fr;
+  }
 }
 
 .btn-insp-primary,
@@ -17131,35 +17173,35 @@ button.insp-product-btn:hover,
   -webkit-text-fill-color: currentColor !important;
 }
 
-.mobile-nav-drawer .drawer-links-list > a[href="/"] {
+.mobile-nav-drawer .drawer-links-list>a[href="/"] {
   color: #5A1F63;
 }
 
-.mobile-nav-drawer .drawer-links-list > a[href="/about"] {
+.mobile-nav-drawer .drawer-links-list>a[href="/about"] {
   color: #C20E74;
 }
 
-.mobile-nav-drawer .drawer-links-list > a[href="/books"] {
+.mobile-nav-drawer .drawer-links-list>a[href="/books"] {
   color: #1565A8;
 }
 
-.mobile-nav-drawer .drawer-links-list > a[href="/poems"] {
+.mobile-nav-drawer .drawer-links-list>a[href="/poems"] {
   color: #1A7F5A;
 }
 
-.mobile-nav-drawer .drawer-links-list > a[href="/portfolio"] {
+.mobile-nav-drawer .drawer-links-list>a[href="/portfolio"] {
   color: #B84A27;
 }
 
-.mobile-nav-drawer .drawer-links-list > a[href="/gallery"] {
+.mobile-nav-drawer .drawer-links-list>a[href="/gallery"] {
   color: #7E22CE;
 }
 
-.mobile-nav-drawer .drawer-links-list > a[href="/contact"] {
+.mobile-nav-drawer .drawer-links-list>a[href="/contact"] {
   color: #BE123C;
 }
 
-.mobile-nav-drawer .drawer-links-list > a[href="/support"] {
+.mobile-nav-drawer .drawer-links-list>a[href="/support"] {
   color: #9A5B13;
 }
 

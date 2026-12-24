@@ -270,5 +270,5 @@ export function getAppointments() { return []; }
 export function addAppointment(data) { return data; }
 export function updateAppointmentStatus() { return []; }
 export function deleteAppointment() { return []; }
-export function initAppointments() {}
+export function initAppointments() { }
 export function resetMockData() { return []; }

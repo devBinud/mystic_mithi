@@ -7,7 +7,6 @@ import {
   FaArrowRight,
   FaCheck,
   FaLock,
-  FaEnvelope,
   FaXmark,
   FaShieldHeart
 } from 'react-icons/fa6';
@@ -62,7 +61,6 @@ function SupportMe({ onUnavailable }) {
       <div className="insp-container mm-support-block-grid">
         <div className="mm-support-copy">
           <span className="mm-support-icon is-rose"><FaHandHoldingHeart size={26} /></span>
-          <span className="mm-support-step">01</span>
           <h2 className="mm-support-title">Support Me</h2>
           <p>
             If a poem has ever stayed with you, you can say thank you with a one-time contribution. Every gift goes
@@ -170,8 +168,7 @@ function Subscribe() {
     <section id="subscribe" className="mm-support-block mm-paper">
       <div className="insp-container mm-support-block-grid is-flipped">
         <div className="mm-support-copy">
-          <span className="mm-support-icon is-gold"><FaEnvelopeOpenText size={24} /></span>
-          <span className="mm-support-step">02</span>
+          <span className="mm-support-icon is-plum"><FaEnvelopeOpenText size={24} /></span>
           <h2 className="mm-support-title">Subscribe to Me</h2>
           <p>
             Join <em>Letters from Mithi</em>, a quiet note in your inbox with fresh poems, literary updates and first
@@ -226,7 +223,7 @@ function Subscribe() {
                 <p className="mm-support-error" role="alert">That did not go through. Please try again.</p>
               )}
               <button type="submit" className="btn-insp-primary mm-support-submit" disabled={status === 'sending'}>
-                {status === 'sending' ? 'Subscribing...' : 'Subscribe'} <FaEnvelope size={12} />
+                {status === 'sending' ? 'Subscribing...' : 'Subscribe'}
               </button>
               <p className="mm-support-fine">
                 {SUBSCRIBE_ENDPOINT
@@ -257,7 +254,6 @@ function Patron({ onUnavailable }) {
       <div className="insp-container">
         <div className="mm-support-patron-head">
           <span className="mm-support-icon is-plum"><FaFeatherPointed size={24} /></span>
-          <span className="mm-support-step">03</span>
           <h2 className="mm-support-title">Be My Patron</h2>
           <p>
             Patrons make the long, slow work of a poetry collection possible. Choose a monthly tier and walk with

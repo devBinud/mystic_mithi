@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FaExpand, FaInstagram, FaArrowUpRightFromSquare } from 'react-icons/fa6';
+import { FaExpand, FaInstagram } from 'react-icons/fa6';
 import Lightbox from './Lightbox';
 
 // Photo groups (see src/data/photos.js) as tiled sections that open full size in one shared viewer.
@@ -31,7 +31,7 @@ function Credit({ credit }) {
           className="mm-gal-profile-btn"
           aria-label={`View ${name}'s Instagram profile (opens in a new tab)`}
         >
-          View Profile <FaArrowUpRightFromSquare size={11} aria-hidden="true" />
+          View Profile
         </a>
       </span>
     </span>
