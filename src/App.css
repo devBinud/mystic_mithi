@@ -7857,53 +7857,66 @@ main,
   grid-template-columns: 56px minmax(0, 1fr);
   align-items: start;
   gap: 1.5rem;
-  padding: 2.25rem 2rem;
-  background: #FFFFFF;
-  border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(46, 34, 53, 0.06), 0 18px 40px -26px rgba(46, 34, 53, 0.35);
+  padding: 1.5rem 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .mm-award.has-image {
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   align-items: center;
   gap: 2.5rem;
-  padding: 1.5rem;
+  padding: 1rem 0;
+}
+
+.mm-award-media-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
 }
 
 .mm-award-media {
   position: relative;
   display: block;
+  width: 100%;
   padding: 0;
   border: 0;
   border-radius: 4px;
   overflow: hidden;
   background: none;
-  cursor: zoom-in;
 }
 
 .mm-award-media img {
   display: block;
   width: 100%;
   height: auto;
-  transition: transform 0.6s ease;
 }
 
-.mm-award-media:hover img {
-  transform: scale(1.03);
-}
-
-.mm-award-zoom {
-  position: absolute;
-  right: 0.75rem;
-  bottom: 0.75rem;
+.mm-award-view-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: rgba(46, 34, 53, 0.75);
+  padding: 0.55rem 1.35rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #E11D84 0%, #C20E74 100%);
   color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', var(--font-sans, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.mm-award-view-btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
 }
 
 .mm-award-icon {
@@ -9969,11 +9982,12 @@ main,
 }
 
 .mm-award {
-  padding: 2.25rem 2rem;
+  padding: 1.5rem 0;
   text-align: center;
-  background: #FFFFFF;
-  border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(46, 34, 53, 0.06), 0 18px 40px -26px rgba(46, 34, 53, 0.35);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .mm-award-icon {
@@ -15260,8 +15274,6 @@ body,
 
 /* Cards, panels and chips */
 .mm-press-item,
-.mm-award,
-.mm-award.has-image,
 .mm-catalogue-item,
 .mm-feature,
 .mm-poem,
@@ -16886,81 +16898,64 @@ button.insp-product-btn:hover,
   outline-offset: 2px;
 }
 
-/* Portfolio Collages: full-bleed bg_collage.jpg backdrop on desktop/laptop/large screens,
-   2+1 centered layout with botanical floral sprigs on mobile */
+/* Portfolio Collages: 3 cards on desktop, 4 cards (2x2) on mobile, clean borderless cards */
 .mm-print-collages {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: clamp(1.2rem, 2.6vw, 2.8rem);
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  min-height: clamp(380px, 44vw, 600px);
-  padding: clamp(3.2rem, 5.5vw, 5.2rem) clamp(5rem, 11vw, 13rem) clamp(3.4rem, 5.6vw, 5.4rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.35rem, 2.6vw, 2.4rem);
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0;
+  background: none;
   border-radius: 0;
-  overflow: hidden;
-  background-color: #FDF7E5;
-  background-image: var(--collage-bg);
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
   box-shadow: none;
 }
 
 .mm-print-collage-card {
-  position: relative;
-  z-index: 1;
-  flex: 1 1 0;
-  max-width: clamp(220px, 21vw, 290px);
-  border: 2.5px solid #D9BE87;
-  border-radius: 14px;
-  background: #FFFBF0;
+  width: 100%;
+  max-width: none;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
   padding: 0;
   overflow: hidden;
-  box-shadow: 0 2px 6px rgba(90, 31, 99, 0.08), 0 18px 34px -20px rgba(74, 26, 80, 0.38);
-  transition: box-shadow 0.22s ease, border-color 0.22s ease;
+  aspect-ratio: 2 / 3;
+  box-shadow: 0 14px 28px -18px rgba(74, 26, 80, 0.36);
+  transition: box-shadow 0.22s ease;
+}
+
+.mm-print-collage-card:nth-child(4) {
+  display: none;
+}
+
+.mm-print-collage-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .mm-print-collage-card:hover {
-  border-color: #C9A052;
-  box-shadow: 0 6px 14px rgba(90, 31, 99, 0.12), 0 22px 40px -20px rgba(74, 26, 80, 0.48);
+  box-shadow: 0 20px 36px -16px rgba(74, 26, 80, 0.46);
 }
 
 @media (max-width: 760px) {
   .mm-print-collages {
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.15rem 0.9rem;
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
-    margin-right: calc(50% - 50vw);
-    min-height: 0;
-    padding: clamp(6rem, 27vw, 7.8rem) 1.25rem clamp(2.6rem, 11vw, 3.6rem);
-    border-radius: 0;
-    overflow: hidden;
-    box-shadow: none;
-    background-color: #FAF0E6;
-    background-image: var(--collage-bg-top), var(--collage-bg-bottom);
-    background-position: top left, bottom right;
-    background-size: 98% auto, 78% auto;
-    background-repeat: no-repeat, no-repeat;
+    gap: 1rem 0.9rem;
+    max-width: none;
+    padding: 0;
   }
 
   .mm-print-collage-card {
-    width: 100%;
-    max-width: none;
-    border-width: 2px;
-    border-radius: 12px;
-    box-shadow: 0 3px 10px rgba(90, 31, 99, 0.1), 0 14px 26px -16px rgba(74, 26, 80, 0.34);
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 12px 24px -16px rgba(74, 26, 80, 0.34);
   }
 
-  .mm-print-collage-card.is-featured {
-    grid-column: 1 / 2;
-    justify-self: start;
-    width: 100%;
-    max-width: none;
+  .mm-print-collage-card:nth-child(4) {
+    display: block;
   }
 }
 

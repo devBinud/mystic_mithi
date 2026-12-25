@@ -3,6 +3,7 @@
 import starfishImg from '../assets/photos/starfish-front.webp';
 import caravanImg from '../assets/photos/caravan-front.webp';
 import poetryContestCertificate from '../assets/international_poem_certificate.jpeg';
+import libraryOfCongressCertificate from '../assets/libraryOf_congress.jpeg';
 
 export const AUTHOR_LINKS = {
   goodreads: 'https://www.goodreads.com/author/show/21206932.Madhushree_Das',
@@ -85,6 +86,16 @@ export const awards = [
     note: 'Awarded for a creative piece of distinction, selected for publication on the IITT event social media platform.',
     image: poetryContestCertificate,
     imageAlt: 'International Poetry Writing Contest certificate awarded to Madhushree Das by IITT Group Events, 30 June 2020'
+  },
+  {
+    id: 'library-of-congress-2023',
+    year: '2023',
+    date: '28 August 2023',
+    title: 'Certificate of International Literary Recognition',
+    presenter: 'Library of Congress',
+    note: 'Selected for addition to the General Collections of the Library of Congress, Washington, D.C. (LCCN 2022482313 for When the Mystic Meets a Starfish and LCCN 2022482401 for Caravan to the Cosmos).',
+    image: libraryOfCongressCertificate,
+    imageAlt: 'Library of Congress letter acknowledging the addition of Caravan to the Cosmos (LCCN 2022482401) and When the Mystic Meets a Starfish (LCCN 2022482313) to its General Collections, 28 August 2023'
   }
 ];
 

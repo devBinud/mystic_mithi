@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FaAward, FaMagnifyingGlassPlus } from 'react-icons/fa6';
+import { FaAward } from 'react-icons/fa6';
 import PageHeader, { EmptyNote } from '../components/PageHeader';
 import Lightbox from '../components/Lightbox';
 import { awards } from '../data/portfolio';
@@ -25,15 +25,18 @@ export default function AwardsPage() {
             {awards.map((award) => (
               <article key={award.id} className={`mm-award ${award.image ? 'has-image' : ''}`}>
                 {award.image ? (
-                  <button
-                    type="button"
-                    className="mm-award-media"
-                    onClick={() => setOpen(certificates.findIndex((c) => c.src === award.image))}
-                    aria-label={`View certificate: ${award.title}`}
-                  >
-                    <img src={award.image} alt={award.imageAlt || award.title} loading="lazy" />
-                    <span className="mm-award-zoom"><FaMagnifyingGlassPlus size={15} /></span>
-                  </button>
+                  <div className="mm-award-media-wrap">
+                    <div className="mm-award-media">
+                      <img src={award.image} alt={award.imageAlt || award.title} loading="lazy" />
+                    </div>
+                    <button
+                      type="button"
+                      className="mm-award-view-btn"
+                      onClick={() => setOpen(certificates.findIndex((c) => c.src === award.image))}
+                    >
+                      View full image
+                    </button>
+                  </div>
                 ) : (
                   <span className="mm-award-icon"><FaAward size={22} /></span>
                 )}

@@ -126,6 +126,8 @@ const P = {
 
 // Flyers: poem collages and book promotions. Files live in src/assets/flyers/ as
 // "flyer-<n>.webp" (1600px) and "flyer-<n>-sm.webp" (720px); the .jpg/.png originals are not served.
+import collageAddition from '../assets/collage_addition.jpg';
+
 const flyerFiles = import.meta.glob('../assets/flyers/*.webp', { eager: true, import: 'default' });
 const flyer = (n, [width, height], alt) => ({
   id: `flyer-${n}`,
@@ -146,7 +148,15 @@ export const COLLAGES = [
   // Poem collages, shown under their own "Collages" heading on /portfolio.
   flyer(1, [480, 720], 'Poem collage: Sunshine in a Rainbow, Sinned with Words and Light in the Darkness, set beside illustrations of a rainbow, two lovers and a rose'),
   flyer(2, [480, 720], `Poem collage: lines from ${CARAVAN} and Trail of Thames, with the book cover, a red rose and a water lily`),
-  flyer(3, [480, 720], 'Poem collage: Story, Incarnation and Riviera to the Rhine, with bluebells, a cross against the sun and the Rhine')
+  flyer(3, [480, 720], 'Poem collage: Story, Incarnation and Riviera to the Rhine, with bluebells, a cross against the sun and the Rhine'),
+  {
+    id: 'collage-4',
+    src: collageAddition,
+    thumb: collageAddition,
+    width: 1846,
+    height: 2461,
+    alt: 'Poem collage by Madhushree Das (Mystic Mithi)'
+  }
 ];
 
 // The original watercolours behind the two covers. Files live in src/assets/book_cover_art/ as
@@ -207,11 +217,9 @@ export const galleryGroups = [
     id: 'books',
     label: 'Book Photos',
     photos: [
-      P.together, P.starfishTulips, P.caravanTulips, P.starfishYellow,
-      P.caravanAllium, P.caravanForgetMeNots, P.starfishPiano, P.caravanPiano,
-      P.starfishRose, P.caravanRose, P.starfishRailing, P.starfishLake,
-      P.februaryLove, P.lastKiss, P.outOfMany, P.perennialFlowers,
-      P.lightInDarkness, P.lost, tileCrop(P.findMeAName, '0% 50%'), tileCrop(P.afterlife, '0% 50%')
+      P.together, P.starfishTulips, P.starfishPiano, P.caravanPiano,
+      P.februaryLove, P.perennialFlowers,
+      P.lightInDarkness, P.lost, tileCrop(P.findMeAName, '0% 50%')
     ]
   }
 ];

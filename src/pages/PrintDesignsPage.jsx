@@ -7,9 +7,6 @@ import { FLYERS, COLLAGES } from '../data/photos';
 import cardProfile from '../assets/visiting_card/vcard1.jpg';
 import cardMysticMithi from '../assets/visiting_card/vcard2.jpg';
 import cardLiterary from '../assets/visiting_card/vcard3.jpg';
-import bgCollage from '../assets/bg_collage.jpg';
-import collageBgTopMobile from '../assets/collage_bg_top_for_mobileView.jpeg';
-import collageBgBottomMobile from '../assets/collage_bg_bottom_for_mobileView.jpeg';
 
 // The client's own card files, served exactly as supplied: no conversion, no overlay.
 // Two of them are CMYK with an embedded profile, which browsers colour-manage correctly;
@@ -94,19 +91,12 @@ export default function PrintDesignsPage() {
 
         <section className="mm-print-section mm-print-collages-section" aria-label="Collages">
           <div className="mm-divider"><span>Collages</span></div>
-          <div
-            className="mm-print-collages"
-            style={{
-              '--collage-bg': `url(${bgCollage})`,
-              '--collage-bg-top': `url(${collageBgTopMobile})`,
-              '--collage-bg-bottom': `url(${collageBgBottomMobile})`
-            }}
-          >
+          <div className="mm-print-collages">
             {COLLAGES.map((item, i) => (
               <button
                 key={item.id}
                 type="button"
-                className={`mm-print-flyer mm-print-collage-card${i === 2 ? ' is-featured' : ''}`}
+                className="mm-print-flyer mm-print-collage-card"
                 style={{ '--ar': item.width / item.height }}
                 onClick={() => setOpenIndex(FLYERS.length + i)}
                 aria-label={`View larger: ${item.alt}`}
