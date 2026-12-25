@@ -14228,25 +14228,25 @@ small {
 
 .mm-gal-profile-name {
   font-family: var(--font-name);
-  font-size: clamp(1.25rem, 2.3vw, 1.55rem);
+  font-size: clamp(1.38rem, 2.6vw, 1.72rem);
   font-weight: 400;
   font-synthesis: none;
   -webkit-text-stroke: 0.02em currentColor;
   line-height: 1.15;
   letter-spacing: 0.03em;
-  color: var(--primary);
+  color: #6D2885;
 }
 
 .mm-gal-profile-place {
   font-family: var(--font-name);
-  font-size: clamp(1.25rem, 2.3vw, 1.55rem);
+  font-size: clamp(1.38rem, 2.6vw, 1.72rem);
   font-weight: 400;
   font-style: normal;
   font-synthesis: none;
   -webkit-text-stroke: 0.02em currentColor;
   letter-spacing: 0.03em;
   line-height: 1.15;
-  color: var(--text-heading);
+  color: #D81B78;
   transform: none;
 }
 
@@ -14317,7 +14317,7 @@ small {
 
   .mm-gal-profile-name,
   .mm-gal-profile-place {
-    font-size: 1.2rem !important;
+    font-size: 1.32rem !important;
   }
 
   .mm-gal-profile-handle {
@@ -15795,9 +15795,9 @@ textarea,
   margin: 0 auto 0.45rem;
   padding: 0 0.08em;
   white-space: nowrap;
-  color: #C20E74;
+  color: #E60026;
   background: none;
-  -webkit-text-fill-color: #C20E74;
+  -webkit-text-fill-color: #E60026;
   -webkit-text-stroke: 0.015em currentColor;
   filter: none;
 }
@@ -15815,8 +15815,8 @@ textarea,
   background: none;
   -webkit-background-clip: border-box;
   background-clip: border-box;
-  color: #D2042D;
-  -webkit-text-fill-color: #D2042D;
+  color: #5A1F63;
+  -webkit-text-fill-color: #5A1F63;
   -webkit-text-stroke: 0;
   filter: none;
 }
@@ -16291,17 +16291,17 @@ textarea,
   font-family: var(--font-script);
   font-weight: 400;
   font-synthesis: none;
-  font-size: clamp(2.65rem, 4.6vw, 3.15rem);
-  line-height: 1.12;
-  color: #FFD86B;
-  -webkit-text-stroke: 0.015em currentColor;
-  text-shadow: 0 2px 10px rgba(34, 8, 42, 0.35);
+  font-size: clamp(2.95rem, 11vw, 3.9rem) !important;
+  line-height: 1.18;
+  color: #FFE047;
+  -webkit-text-stroke: 0.028em #F5B818;
+  text-shadow: 0 2px 12px rgba(24, 6, 32, 0.45);
 }
 
 .insp-letter-field>span {
-  color: #FFE5A5;
-  font-size: 0.9rem;
-  font-weight: 700;
+  color: #FFDC64;
+  font-size: 0.94rem;
+  font-weight: 800;
 }
 
 .insp-letter-note {
@@ -16419,8 +16419,9 @@ textarea,
    scrim so white quote lettering stays crisp) and green eyebrow label */
 .mm-feature-quote {
   background:
-    linear-gradient(155deg, rgba(110, 44, 152, 0.32) 0%, rgba(92, 32, 132, 0.4) 100%),
-    url('./assets/interview-quote-bg.jpg') center / cover no-repeat;
+    radial-gradient(ellipse 65% 55% at 15% 15%, rgba(255, 132, 198, 0.34), transparent 65%),
+    radial-gradient(ellipse 55% 55% at 88% 85%, rgba(255, 216, 150, 0.18), transparent 62%),
+    linear-gradient(140deg, #E11D84 0%, #C20E74 52%, #A60D63 100%);
   color: #FFFFFF;
 }
 
@@ -16671,9 +16672,9 @@ textarea,
 /* "The poet in numbers" band: deep royal plum gradient with magenta & champagne-gold glows */
 .mm-stats {
   background:
-    radial-gradient(ellipse 65% 55% at 15% 15%, rgba(194, 14, 116, 0.28), transparent 65%),
-    radial-gradient(ellipse 55% 55% at 88% 85%, rgba(255, 216, 107, 0.14), transparent 62%),
-    linear-gradient(145deg, #3D174A 0%, #5A2166 52%, #471A54 100%);
+    radial-gradient(ellipse 65% 55% at 15% 15%, rgba(255, 132, 198, 0.34), transparent 65%),
+    radial-gradient(ellipse 55% 55% at 88% 85%, rgba(255, 216, 150, 0.18), transparent 62%),
+    linear-gradient(140deg, #E11D84 0%, #C20E74 52%, #A60D63 100%);
 }
 
 /* Published Poem card (/poems — e.g. "Mona Lisa"): matching "Subscribe to Me" gradient */
@@ -17224,4 +17225,250 @@ button.insp-product-btn:hover,
 .mobile-nav-drawer .drawer-link.active,
 .mobile-nav-drawer .mm-drawer-group .drawer-link.active {
   color: #D81B78;
+}
+
+/* Books page: Excerpt & Sample Poems stylish editorial section */
+.mm-samples-section {
+  margin-top: clamp(3.5rem, 6vw, 5.2rem);
+}
+
+.mm-samples-head {
+  text-align: center;
+  margin-bottom: clamp(2rem, 3.6vw, 3rem);
+}
+
+.mm-samples-title {
+  width: fit-content;
+  margin: 0 auto;
+  padding: 0.14em 0.18em 0.18em;
+  line-height: 1.25;
+  background: linear-gradient(90deg, var(--starfish-ocean-deep) 0%, #3F6FB0 26%, var(--caravan-violet) 52%, #93477F 76%, var(--caravan-ember) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0.022em rgba(90, 74, 148, 0.22);
+}
+
+.mm-samples-rule {
+  width: 72px;
+  height: 2px;
+  margin: 0.9rem auto 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #D9AE62 25%, #D9AE62 75%, transparent);
+}
+
+.mm-samples-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.3rem);
+}
+
+.mm-sample-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(2.4rem, 4.2vw, 3.2rem) clamp(1.8rem, 3.4vw, 2.8rem) clamp(2.1rem, 3.6vw, 2.6rem);
+  /* Bound book page silhouette: crisp spine on left, rounded outer edge on right */
+  border-radius: 4px 16px 16px 4px;
+  border: none;
+  overflow: hidden;
+  color: #FFFFFF;
+  /* Layered realistic fanned paper edges + soft studio drop shadow */
+  box-shadow:
+    3px 2px 0 #EFE5D3,
+    4px 3px 0 rgba(122, 92, 58, 0.2),
+    7px 5px 0 #F8F1E4,
+    8px 6px 0 rgba(122, 92, 58, 0.16),
+    0 22px 42px -18px rgba(45, 16, 58, 0.44);
+  transition: box-shadow 0.24s ease;
+}
+
+.mm-sample-card:hover {
+  box-shadow:
+    3px 2px 0 #EFE5D3,
+    4px 3px 0 rgba(122, 92, 58, 0.24),
+    7px 5px 0 #F8F1E4,
+    8px 6px 0 rgba(122, 92, 58, 0.2),
+    0 28px 50px -18px rgba(45, 16, 58, 0.54);
+}
+
+/* Realistic book spine crease on the left edge */
+.mm-sample-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 24px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.28) 0%,
+    rgba(0, 0, 0, 0.12) 22%,
+    rgba(255, 255, 255, 0.18) 38%,
+    rgba(0, 0, 0, 0.08) 54%,
+    transparent 100%
+  );
+  z-index: 2;
+}
+
+/* Fine-press gilded inner page border */
+.mm-sample-card::after {
+  content: '';
+  position: absolute;
+  inset: 12px 12px 12px 22px;
+  border: 1px solid rgba(255, 229, 165, 0.34);
+  border-radius: 2px 10px 10px 2px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.mm-sample-card > * {
+  position: relative;
+  z-index: 3;
+}
+
+/* Card 1: Excerpt — When the Mystic Meets a Starfish (Ocean Teal) */
+.mm-sample-card.is-excerpt.is-starfish {
+  background:
+    radial-gradient(ellipse 68% 60% at 15% 15%, rgba(114, 210, 224, 0.28), transparent 68%),
+    radial-gradient(ellipse 60% 58% at 88% 85%, rgba(255, 220, 148, 0.18), transparent 64%),
+    linear-gradient(145deg, #0D5573 0%, #11768D 55%, #0A4D68 100%);
+}
+
+/* Card 2: Excerpt — Caravan to the Cosmos (Deep Royal Plum) */
+.mm-sample-card.is-excerpt.is-caravan {
+  background:
+    radial-gradient(ellipse 68% 60% at 15% 15%, rgba(235, 110, 185, 0.28), transparent 68%),
+    radial-gradient(ellipse 60% 58% at 88% 85%, rgba(255, 218, 138, 0.18), transparent 64%),
+    linear-gradient(145deg, #3D174A 0%, #6A2170 55%, #8F1F6B 100%);
+}
+
+/* Card 3: Sample Poem — Seasons (Vibrant Magenta Pink) */
+.mm-sample-card.is-poem.is-seasons {
+  background:
+    radial-gradient(ellipse 68% 60% at 18% 14%, rgba(255, 148, 206, 0.36), transparent 66%),
+    radial-gradient(ellipse 60% 58% at 88% 86%, rgba(255, 220, 148, 0.2), transparent 64%),
+    linear-gradient(142deg, #E11D84 0%, #C20E74 52%, #9A0B5B 100%);
+}
+
+/* Card 4: Sample Poem — Story (Deep Emerald Soul — echoing the poem itself) */
+.mm-sample-card.is-poem.is-story {
+  background:
+    radial-gradient(ellipse 68% 60% at 18% 16%, rgba(86, 204, 178, 0.24), transparent 66%),
+    radial-gradient(ellipse 58% 55% at 88% 86%, rgba(235, 94, 118, 0.2), transparent 64%),
+    linear-gradient(145deg, #0A4A44 0%, #11695B 54%, #0B3F46 100%);
+}
+
+.mm-sample-kicker {
+  font-family: 'Plus Jakarta Sans', 'Lato', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #FFE5A5;
+}
+
+.mm-sample-from {
+  margin-top: 0.5rem;
+  font-family: 'Plus Jakarta Sans', 'Lato', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.mm-sample-book {
+  margin: 0.45rem 0 0;
+  font-family: var(--font-script);
+  font-size: clamp(1.9rem, 3.2vw, 2.35rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: #FFFFFF;
+}
+
+.mm-sample-book.is-caps {
+  margin-top: 0.35rem;
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.8vw, 1.12rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.35;
+  color: #FFFFFF;
+}
+
+.mm-sample-quote-mark {
+  display: block;
+  margin: 0.35rem 0 -0.85rem;
+  font-family: var(--font-serif);
+  font-size: 4rem;
+  line-height: 1;
+  color: rgba(255, 229, 165, 0.88);
+}
+
+.mm-sample-divider {
+  width: 54px;
+  height: 1.5px;
+  margin: 1rem auto 1.25rem;
+  background: linear-gradient(90deg, transparent, rgba(255, 229, 165, 0.85) 30%, rgba(255, 229, 165, 0.85) 70%, transparent);
+}
+
+.mm-sample-verse {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.12rem, 1.8vw, 1.28rem);
+  line-height: 1.78;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.96);
+  text-shadow: 0 2px 10px rgba(10, 14, 28, 0.28);
+}
+
+.mm-stanza-break {
+  display: block;
+  height: 0.9rem;
+}
+
+.mm-sample-footer {
+  margin-top: 1.85rem;
+  padding-top: 1rem;
+  width: 100%;
+  font-family: 'Plus Jakarta Sans', 'Lato', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-top: 1px solid rgba(255, 229, 165, 0.32);
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.mm-sample-footer span {
+  color: #FFE5A5;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  margin-right: 0.25rem;
+}
+
+@media (max-width: 780px) {
+  .mm-samples-grid {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+  }
+}
+
+/* Contact page: larger, bolder "Send a note" and "Find her online" headings */
+.mm-contact-form-card h2,
+.mm-contact-links h2 {
+  font-size: clamp(1.18rem, 2.2vw, 1.4rem);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #C20E74;
 }

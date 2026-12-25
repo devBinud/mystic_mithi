@@ -19,21 +19,27 @@ function Credit({ credit }) {
         <span className="mm-gal-profile-name">{name}</span>
         {place && <span className="mm-gal-profile-place">({place})</span>}
       </span>
-      <span className="mm-gal-profile-links">
-        <span className="mm-gal-profile-handle">
-          <FaInstagram size={17} aria-hidden="true" />
-          {handle}
+      {(handle || href) && (
+        <span className="mm-gal-profile-links">
+          {handle && (
+            <span className="mm-gal-profile-handle">
+              <FaInstagram size={17} aria-hidden="true" />
+              {handle}
+            </span>
+          )}
+          {href && (
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mm-gal-profile-btn"
+              aria-label={`View ${name}'s Instagram profile (opens in a new tab)`}
+            >
+              View Profile
+            </a>
+          )}
         </span>
-        <a
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mm-gal-profile-btn"
-          aria-label={`View ${name}'s Instagram profile (opens in a new tab)`}
-        >
-          View Profile
-        </a>
-      </span>
+      )}
     </span>
   );
 }

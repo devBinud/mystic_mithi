@@ -63,6 +63,92 @@ export default function BooksPage() {
           ))}
         </div>
 
+        {/* Excerpt & Sample Poems */}
+        <section className="mm-samples-section" aria-labelledby="mm-samples-heading">
+          <div className="mm-samples-head">
+            <h2 id="mm-samples-heading" className="mm-script mm-section-script mm-samples-title">
+              Excerpt &amp; Sample Poems
+            </h2>
+            <div className="mm-samples-rule" aria-hidden="true" />
+          </div>
+
+          <div className="mm-samples-grid">
+            {/* Excerpt 1: When the Mystic Meets a Starfish */}
+            <article className="mm-sample-card is-excerpt is-starfish">
+              <span className="mm-sample-kicker">Excerpt From The Book</span>
+              <h3 className="mm-sample-book">When the Mystic Meets a Starfish</h3>
+              <span className="mm-sample-quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote className="mm-sample-verse">
+                And I am,<br />
+                I am a deaf man.<br />
+                We embraced in such a symphony,<br />
+                That&rsquo;s all the galaxies in the universe,<br />
+                Aligned with celestial euphony.
+              </blockquote>
+              <footer className="mm-sample-footer">
+                <span>Book Title:</span> When the Mystic Meets a Starfish
+              </footer>
+            </article>
+
+            {/* Excerpt 2: Caravan to the Cosmos */}
+            <article className="mm-sample-card is-excerpt is-caravan">
+              <span className="mm-sample-kicker">Excerpt From The Book</span>
+              <h3 className="mm-sample-book">Caravan to the Cosmos</h3>
+              <span className="mm-sample-quote-mark" aria-hidden="true">&ldquo;</span>
+              <blockquote className="mm-sample-verse">
+                When we collide<br />
+                in a current of<br />
+                the colossal tide,<br />
+                Even the cosmos divide<br />
+                Far an empyrean abide.
+              </blockquote>
+              <footer className="mm-sample-footer">
+                <span>Book Title:</span> Caravan to the Cosmos
+              </footer>
+            </article>
+
+            {/* Sample Poem 1: Seasons */}
+            <article className="mm-sample-card is-poem is-seasons">
+              <span className="mm-sample-kicker">SAMPLE POEM &ndash; SEASONS</span>
+              <span className="mm-sample-from">FROM THE BOOK</span>
+              <h3 className="mm-sample-book is-caps">WHEN THE MYSTIC MEETS A STARFISH</h3>
+              <div className="mm-sample-divider" aria-hidden="true" />
+              <blockquote className="mm-sample-verse">
+                While I fade ;<br />
+                you dazzle .<br />
+                <span className="mm-stanza-break" />
+                All the while,<br />
+                we were<br />
+                beautiful seasons.
+              </blockquote>
+              <footer className="mm-sample-footer">
+                <span>Author:</span> Madhushree Das
+              </footer>
+            </article>
+
+            {/* Sample Poem 2: Story */}
+            <article className="mm-sample-card is-poem is-story">
+              <span className="mm-sample-kicker">SAMPLE POEM &ndash; STORY</span>
+              <span className="mm-sample-from">FROM THE BOOK</span>
+              <h3 className="mm-sample-book is-caps">CARAVAN TO THE COSMOS</h3>
+              <div className="mm-sample-divider" aria-hidden="true" />
+              <blockquote className="mm-sample-verse">
+                She was poetry<br />
+                And<br />
+                He was prose.<br />
+                A never-setting sun,<br />
+                A never-ending moon.<br />
+                A scarlet heart<br />
+                In an<br />
+                Emerald soul.
+              </blockquote>
+              <footer className="mm-sample-footer">
+                <span>Author:</span> Madhushree Das
+              </footer>
+            </article>
+          </div>
+        </section>
+
         {/* Book Cover Art & Book Photography: the cover paintings, then the book photographs, each with its credit */}
         <div className="mm-books-photos">
           <PhotoSections groups={bookPhotoGroups} />

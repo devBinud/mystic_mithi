@@ -225,7 +225,11 @@ export const bookPhotoGroups = [
     label: 'Book Cover Art & Book Photography',
     coverArt: {
       photos: COVER_ART,
-      credits: ['Cover Art by Sandy Tuzinski (USA)']
+      credits: [{
+        role: 'Book Cover Art by',
+        name: 'Sandy Tuzinski',
+        place: 'USA'
+      }]
     },
     photos: []
   },
