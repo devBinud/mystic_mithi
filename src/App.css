@@ -17472,3 +17472,41 @@ button.insp-product-btn:hover,
   letter-spacing: 0.14em;
   color: #C20E74;
 }
+
+/* Home "From Her Pages" excerpts: tighter uniform spacing & brick-orange author's note */
+.insp-excerpts-panel {
+  gap: clamp(1.15rem, 2.5vw, 2.5rem);
+}
+
+.insp-excerpts-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.insp-excerpt {
+  margin: 0 0 1.15rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid rgba(184, 74, 39, 0.16);
+}
+
+.insp-excerpt:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.insp-excerpt blockquote {
+  margin: 0 0 0.45rem;
+  line-height: 1.55;
+}
+
+.insp-excerpt figcaption {
+  line-height: 1.45;
+  margin: 0;
+}
+
+.mm-excerpt-piece {
+  color: #B84A27;
+  font-weight: 700;
+}

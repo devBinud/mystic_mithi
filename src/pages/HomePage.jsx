@@ -427,7 +427,7 @@ export default function HomePage() {
                 <figure key={ex.text} className="insp-excerpt">
                   <blockquote>‘{ex.text}’</blockquote>
                   <figcaption>
-                    <em>{ex.book}</em>{ex.piece && `, ${ex.piece}`}
+                    <em>{ex.book}</em>{ex.piece && <span className="mm-excerpt-piece">, {ex.piece}</span>}
                   </figcaption>
                 </figure>
               ))}
@@ -437,7 +437,7 @@ export default function HomePage() {
                 <figure key={ex.text} className="insp-excerpt">
                   <blockquote>‘{ex.text}’</blockquote>
                   <figcaption>
-                    <em>{ex.book}</em>{ex.piece && `, ${ex.piece}`}
+                    <em>{ex.book}</em>{ex.piece && <span className="mm-excerpt-piece">, {ex.piece}</span>}
                   </figcaption>
                 </figure>
               ))}
