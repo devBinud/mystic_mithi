@@ -17299,14 +17299,12 @@ button.insp-product-btn:hover,
   left: 0;
   width: 24px;
   pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    rgba(0, 0, 0, 0.28) 0%,
-    rgba(0, 0, 0, 0.12) 22%,
-    rgba(255, 255, 255, 0.18) 38%,
-    rgba(0, 0, 0, 0.08) 54%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      rgba(0, 0, 0, 0.28) 0%,
+      rgba(0, 0, 0, 0.12) 22%,
+      rgba(255, 255, 255, 0.18) 38%,
+      rgba(0, 0, 0, 0.08) 54%,
+      transparent 100%);
   z-index: 2;
 }
 
@@ -17321,7 +17319,7 @@ button.insp-product-btn:hover,
   z-index: 1;
 }
 
-.mm-sample-card > * {
+.mm-sample-card>* {
   position: relative;
   z-index: 3;
 }
@@ -17364,7 +17362,23 @@ button.insp-product-btn:hover,
   font-weight: 800;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #FFE5A5;
+  color: #FFE0EF;
+}
+
+.mm-sample-card.is-starfish .mm-sample-kicker {
+  color: #A8F0F5;
+}
+
+.mm-sample-card.is-caravan .mm-sample-kicker {
+  color: #F4C2E8;
+}
+
+.mm-sample-card.is-seasons .mm-sample-kicker {
+  color: #FFE0EF;
+}
+
+.mm-sample-card.is-story .mm-sample-kicker {
+  color: #A9F0DC;
 }
 
 .mm-sample-from {
@@ -17387,13 +17401,16 @@ button.insp-product-btn:hover,
 }
 
 .mm-sample-book.is-caps {
-  margin-top: 0.35rem;
+  margin-top: 0.45rem;
   font-family: var(--font-display);
-  font-size: clamp(0.95rem, 1.8vw, 1.12rem);
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  line-height: 1.35;
-  color: #FFFFFF;
+  font-size: clamp(1.24rem, 2.35vw, 1.5rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.28;
+  color: #FFE28A;
+  -webkit-text-stroke: 0;
+  text-shadow: 0 2px 10px rgba(10, 14, 28, 0.28);
+  text-wrap: balance;
 }
 
 .mm-sample-quote-mark {
@@ -17437,19 +17454,27 @@ button.insp-product-btn:hover,
   padding-top: 1rem;
   width: 100%;
   font-family: 'Plus Jakarta Sans', 'Lato', sans-serif;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   border-top: 1px solid rgba(255, 229, 165, 0.32);
-  color: rgba(255, 255, 255, 0.94);
+  color: #FFE28A;
 }
 
 .mm-sample-footer span {
-  color: #FFE5A5;
+  color: rgba(255, 226, 138, 0.78);
   text-transform: uppercase;
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   margin-right: 0.25rem;
+}
+
+.mm-sample-card.is-excerpt .mm-sample-footer {
+  color: #FFE28A;
+  font-weight: 700;
+  font-size: 0.86rem;
+  -webkit-text-stroke: 0;
+  text-shadow: 0 1px 8px rgba(10, 14, 28, 0.22);
 }
 
 @media (max-width: 780px) {

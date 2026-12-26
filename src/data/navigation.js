@@ -14,7 +14,7 @@ export const NAV_RIGHT = [
     items: [
       { to: '/interviews', label: 'Interviews & Features' },
       { to: '/global-footprint', label: 'Global Literary Footprint' },
-      { to: '/awards', label: 'Awards & Certificates' },
+      { to: '/awards', label: 'Recognition & Appreciation' },
       { to: '/reviews', label: 'Reviews & Testimonials' }
     ]
   },

@@ -14,7 +14,7 @@ export default function AwardsPage() {
   return (
     <div className="insp-page-wrapper mm-section-page">
       <div className="insp-container">
-        <PageHeader eyebrow="HONOURS" title="Poetry Awards & Certificates.">
+        <PageHeader eyebrow="HONOURS" title="LITERARY ACCOMPLISHMENTS & ACKNOWLEDGEMENTS">
           Honours and recognition received for her poetry.
         </PageHeader>
 
