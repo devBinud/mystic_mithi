@@ -13884,14 +13884,22 @@ small {
 /* Press: magenta to coral */
 .mm-press-feature {
   background: linear-gradient(135deg, #A6409E 0%, #C8379F 55%, #DC5A6A 100%);
+  color: #FFF3D6;
 }
 
 .mm-press-feature .mm-press-kind {
-  color: rgba(255, 255, 255, 0.9);
+  color: #FFF3D6;
+  text-shadow: 0 1px 8px rgba(64, 18, 56, 0.25);
+}
+
+.mm-press-feature blockquote {
+  color: #FFF3D6;
+  text-shadow: 0 2px 12px rgba(64, 18, 56, 0.28);
 }
 
 .mm-press-feature .mm-text-link {
-  color: var(--pal-butter);
+  color: #FFF3D6;
+  text-shadow: 0 1px 8px rgba(64, 18, 56, 0.25);
 }
 
 /* Global footprint: a violet night sky, so the globe still glows */
@@ -16430,25 +16438,25 @@ textarea,
 /* Interviews page: matching Press card magenta-to-coral gradient */
 .mm-feature-quote {
   background: linear-gradient(135deg, #A6409E 0%, #C8379F 55%, #DC5A6A 100%);
-  color: #FFFFFF;
+  color: #FFF3D6;
 }
 
 .mm-feature-quote::before {
   color: #FFE082;
-  text-shadow: none;
+  text-shadow: 0 2px 10px rgba(64, 18, 56, 0.28);
 }
 
 .mm-feature-quote blockquote {
-  color: #FFFFFF;
-  text-shadow: none;
+  color: #FFF3D6;
+  text-shadow: 0 2px 12px rgba(64, 18, 56, 0.3);
 }
 
 .mm-feature-quote span {
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--pal-butter, #FFE5A5);
+  color: #FFF3D6;
   -webkit-text-stroke: 0;
-  text-shadow: none;
+  text-shadow: 0 1px 8px rgba(64, 18, 56, 0.28);
 }
 
 .mm-feature-kind {
@@ -17377,7 +17385,8 @@ button.insp-product-btn:hover,
 .mm-sample-card.is-seasons .mm-sample-kicker {
   font-size: 0.88rem;
   font-weight: 800;
-  color: #D99B66;
+  color: #FFE3B8;
+  text-shadow: 0 1px 6px rgba(72, 10, 42, 0.38);
 }
 
 .mm-sample-card.is-story .mm-sample-kicker {
@@ -17447,8 +17456,24 @@ button.insp-product-btn:hover,
   display: flex;
   flex-direction: column;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.96);
+  color: #FFF3D6;
   text-shadow: 0 2px 10px rgba(10, 14, 28, 0.28);
+}
+
+.mm-sample-card.is-starfish .mm-sample-verse {
+  color: #FFF3D6;
+}
+
+.mm-sample-card.is-caravan .mm-sample-verse {
+  color: #FFD6E5;
+}
+
+.mm-sample-card.is-seasons .mm-sample-verse {
+  color: #FFF3D6;
+}
+
+.mm-sample-card.is-story .mm-sample-verse {
+  color: #FFF7A8;
 }
 
 .mm-stanza-break {
@@ -17493,7 +17518,8 @@ button.insp-product-btn:hover,
 }
 
 .mm-sample-card.is-seasons .mm-sample-footer {
-  color: #D99B66;
+  color: #FFE3B8;
+  text-shadow: 0 1px 6px rgba(72, 10, 42, 0.32);
 }
 
 .mm-sample-card.is-story .mm-sample-footer {
@@ -17552,7 +17578,7 @@ button.insp-product-btn:hover,
 .mm-excerpt-piece {
   color: #B84A27;
   font-weight: 700;
-} 
+}
 
 /* Awards page: keep long heading "LITERARY ACCOMPLISHMENTS & ACKNOWLEDGEMENTS" cleanly inside mobile screens without breaking words */
 .mm-awards-page .mm-page-head .insp-section-title {
@@ -17581,4 +17607,53 @@ button.insp-product-btn:hover,
     line-height: 1.32;
     padding-inline: 0.1rem;
   }
+}
+
+/* Contact page: light cream text with soft shadow on WhatsApp card & submit button */
+.mm-contact-wa h3,
+.mm-contact-wa p {
+  color: #FFF3D6;
+  text-shadow: 0 2px 10px rgba(48, 12, 68, 0.28);
+}
+
+.mm-contact-wa a,
+.mm-contact-submit {
+  color: #FFF3D6;
+  text-shadow: 0 1px 6px rgba(48, 12, 68, 0.22);
+}
+
+/* Home page intro bio band: light cream text with soft shadow */
+.mm-hello p,
+.mm-hello strong,
+.mm-hello em,
+.mm-hello-link {
+  color: #FFF3D6;
+  text-shadow: 0 1px 8px rgba(48, 12, 68, 0.26);
+}
+
+/* Home page stats band ("The Poet in Numbers"): light cream text with soft shadow */
+.mm-stats,
+.mm-stats * {
+  color: #FFF3D6;
+  text-shadow: 0 1px 8px rgba(64, 10, 42, 0.28);
+}
+
+/* Top announcement bar: light cream text with soft shadow */
+.mm-topbar,
+.mm-topbar-track span {
+  color: #FFF3D6;
+  text-shadow: 0 1px 6px rgba(36, 10, 56, 0.25);
+}
+
+/* About page "Poetry for All" statement: light cream quote & bold thick gold signature */
+.mm-about-statement blockquote {
+  color: #FFF3D6;
+  text-shadow: 0 2px 10px rgba(48, 12, 68, 0.28);
+}
+
+.mm-about-statement-name {
+  font-weight: 700;
+  font-synthesis: weight;
+  -webkit-text-stroke: 0.026em rgba(255, 224, 228, 0.55);
+  filter: drop-shadow(0 2px 10px rgba(48, 12, 68, 0.34));
 }
