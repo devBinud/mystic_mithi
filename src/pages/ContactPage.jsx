@@ -46,7 +46,7 @@ export default function ContactPage() {
           </figure>
           <div className="mm-contact-intro">
             <span className="insp-eyebrow">GET IN TOUCH</span>
-            <h1 className="insp-section-title">Let&rsquo;s Connect.</h1>
+            <h1 className="insp-section-title">Let&rsquo;s Connect</h1>
             <p className="insp-section-subtitle">
               Have a question about an order, want to invite Madhushree Das for a literary reading, or simply wish to share
               how a poem moved you? Send a note directly.

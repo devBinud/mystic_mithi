@@ -6,7 +6,7 @@ export default function InterviewsPage() {
   return (
     <div className="insp-page-wrapper mm-section-page">
       <div className="insp-container">
-        <PageHeader eyebrow="IN CONVERSATION" title="Interviews & Features.">
+        <PageHeader eyebrow="IN CONVERSATION" title="Interviews & Features">
           Conversations with literary platforms about poetry, mysticism and the writing life.
         </PageHeader>
 

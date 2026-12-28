@@ -41,7 +41,7 @@ export default function PrintDesignsPage() {
   return (
     <div className="insp-page-wrapper mm-section-page mm-sky-page">
       <div className="insp-container">
-        <PageHeader eyebrow="CARDS, FLYERS & COLLAGES" title="Portfolio & Print Designs.">
+        <PageHeader eyebrow="CARDS, FLYERS & COLLAGES" title="Portfolio & Print Designs">
           Visiting cards, flyers and poem collages made for her books and poems.
         </PageHeader>
 

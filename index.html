@@ -422,7 +422,9 @@
       filter:
         drop-shadow(0 0 10px rgba(255, 255, 255, 0.96))
         drop-shadow(0 0 2px rgba(255, 255, 255, 0.98));
+      opacity: 0;
       visibility: hidden;
+      will-change: opacity;
     }
 
     .mm-pl-role b {
@@ -441,8 +443,7 @@
 
     .mm-pl-role b span {
       display: inline-block;
-      opacity: 0;
-      will-change: opacity;
+      opacity: 1;
     }
 
     .mm-pl-role i {
@@ -548,12 +549,16 @@
       animation: mm-pl-sparkle calc(var(--t) * 2200ms) ease-in-out calc(var(--t) * var(--d)) infinite;
     }
 
+    .mm-pl-play .mm-pl-role {
+      animation: mm-pl-fade calc(var(--t) * 850ms) cubic-bezier(0.22, 1, 0.36, 1) calc(var(--t) * 2050ms) both;
+    }
+
     .mm-pl-play .mm-pl-role i {
-      animation: mm-pl-line calc(var(--t) * 950ms) cubic-bezier(0.16, 1, 0.3, 1) calc(var(--t) * 1550ms) both;
+      animation: mm-pl-line calc(var(--t) * 900ms) cubic-bezier(0.16, 1, 0.3, 1) calc(var(--t) * 2150ms) both;
     }
 
     .mm-pl-play .mm-pl-role b span {
-      animation: mm-pl-fade calc(var(--t) * 900ms) cubic-bezier(0.22, 1, 0.36, 1) calc(var(--t) * 1450ms) both;
+      animation: none;
     }
 
     @keyframes mm-pl-fade {
@@ -923,12 +928,20 @@
         transform: translate(-50%, -50%);
       }
 
-      .mm-pl-play .mm-pl-name span,
-      .mm-pl-play .mm-pl-role b span {
+      .mm-pl-play .mm-pl-name span {
         animation: mm-pl-fade 0.4s ease both;
         filter: none;
         transform: none;
         clip-path: none;
+      }
+
+      .mm-pl-play .mm-pl-role {
+        animation: mm-pl-fade 0.4s ease 0.45s both;
+      }
+
+      .mm-pl-play .mm-pl-role b span {
+        animation: none;
+        opacity: 1;
       }
 
       .mm-pl-play .mm-pl-role i {

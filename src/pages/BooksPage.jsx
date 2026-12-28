@@ -22,7 +22,7 @@ export default function BooksPage() {
         <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
           <span className="insp-eyebrow">PUBLISHED WORKS & MASTERPIECES</span>
           <h1 className="insp-section-title" style={{ fontSize: 'clamp(2.2rem, 4vw, 3.2rem)' }}>
-            EXPLORE THE BOOKS.
+            EXPLORE THE BOOKS
           </h1>
           <p className="insp-section-subtitle" style={{ margin: '0 auto', maxWidth: '650px' }}>
             Immerse yourself in soul-stirring poetry, philosophical narratives, and reflective prose written by Madhushree Das (Mystic Mithi), published under her pen name _Inkling Ink. Order your paperback or hardcover copy directly.
@@ -76,7 +76,7 @@ export default function BooksPage() {
             {/* Excerpt 1: When the Mystic Meets a Starfish */}
             <article className="mm-sample-card is-excerpt is-starfish">
               <span className="mm-sample-kicker">Excerpt From The Book</span>
-              <h3 className="mm-sample-book is-caps">WHEN THE MYSTIC MEETS A STARFISH</h3>
+              <h3 className="mm-sample-book">When the Mystic Meets a Starfish</h3>
               <span className="mm-sample-quote-mark" aria-hidden="true">&ldquo;</span>
               <blockquote className="mm-sample-verse">
                 And I am,<br />
@@ -93,7 +93,7 @@ export default function BooksPage() {
             {/* Excerpt 2: Caravan to the Cosmos */}
             <article className="mm-sample-card is-excerpt is-caravan">
               <span className="mm-sample-kicker">Excerpt From The Book</span>
-              <h3 className="mm-sample-book is-caps">CARAVAN TO THE COSMOS</h3>
+              <h3 className="mm-sample-book">Caravan to the Cosmos</h3>
               <span className="mm-sample-quote-mark" aria-hidden="true">&ldquo;</span>
               <blockquote className="mm-sample-verse">
                 When we collide<br />

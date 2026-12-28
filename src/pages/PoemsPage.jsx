@@ -12,7 +12,7 @@ export default function PoemsPage() {
   return (
     <div className="insp-page-wrapper mm-section-page mm-sky-page">
       <div className="insp-container">
-        <PageHeader eyebrow="IN PRINT" title="Published Poems.">
+        <PageHeader eyebrow="IN PRINT" title="Published Poems">
           Individual poems by Madhushree Das (Mystic Mithi) that have found a home in literary magazines and journals.
         </PageHeader>
 

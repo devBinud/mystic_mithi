@@ -12,7 +12,7 @@ export default function AwardsPage() {
   const [open, setOpen] = useState(-1);
 
   return (
-    <div className="insp-page-wrapper mm-section-page">
+    <div className="insp-page-wrapper mm-section-page mm-awards-page">
       <div className="insp-container">
         <PageHeader eyebrow="HONOURS" title="LITERARY ACCOMPLISHMENTS & ACKNOWLEDGEMENTS">
           Honours and recognition received for her poetry.

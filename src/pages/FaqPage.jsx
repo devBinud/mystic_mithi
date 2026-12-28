@@ -38,7 +38,7 @@ export default function FaqPage() {
         <div className="insp-container">
           <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
             <span className="insp-eyebrow">COMMON INQUIRIES</span>
-            <h1 className="insp-section-title">FREQUENTLY ASKED QUESTIONS.</h1>
+            <h1 className="insp-section-title">FREQUENTLY ASKED QUESTIONS</h1>
             <p className="insp-section-subtitle" style={{ margin: '0 auto' }}>
               Everything you need to know about purchasing books, delivery, and author copies.
             </p>

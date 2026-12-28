@@ -58,7 +58,7 @@ export default function AboutPage() {
         {/* Header */}
         <header className="mm-page-head">
           <span className="insp-eyebrow">{AUTHOR.roles.toUpperCase()}</span>
-          <h1 className="insp-section-title">{AUTHOR.name}.</h1>
+          <h1 className="insp-section-title">{AUTHOR.name}</h1>
           <p className="insp-section-subtitle">
             Indian poet known to her readers as {AUTHOR.poeticName}, writing under the pen name {AUTHOR.penName}.
           </p>

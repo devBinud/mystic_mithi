@@ -13,7 +13,7 @@ export default function GalleryPage() {
   return (
     <div className="insp-page-wrapper mm-section-page mm-sky-page">
       <div className="insp-container">
-        <PageHeader eyebrow="THROUGH THE LENS" title="Gallery.">
+        <PageHeader eyebrow="THROUGH THE LENS" title="Gallery">
           A glimpse into my journey with words.
         </PageHeader>
 

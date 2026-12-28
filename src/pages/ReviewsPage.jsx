@@ -4,11 +4,12 @@ import PageHeader from '../components/PageHeader';
 import VideoTestimonial from '../components/VideoTestimonial';
 import { reviews, AUTHOR_LINKS } from '../data/portfolio';
 
+
 export default function ReviewsPage() {
   return (
     <div className="insp-page-wrapper mm-section-page">
       <div className="insp-container">
-        <PageHeader eyebrow="READER EXPERIENCES" title="Reviews & Testimonials.">
+        <PageHeader eyebrow="READER EXPERIENCES" title="Reviews & Testimonials">
           Words from readers who found solace, beauty and quiet healing in her pages.
         </PageHeader>
 

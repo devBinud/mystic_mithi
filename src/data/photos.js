@@ -1,4 +1,12 @@
 import newGalleryAddition from '../assets/newgalleryaddition.jpg';
+import newGal1 from '../assets/newgalleryimage/1.jpg';
+import newGal2 from '../assets/newgalleryimage/2.jpg';
+import newGal3 from '../assets/newgalleryimage/3.png';
+import newGal4 from '../assets/newgalleryimage/4.png';
+import newGal5 from '../assets/newgalleryimage/5.jpg';
+import newGal6 from '../assets/newgalleryimage/6.jpg';
+import newGal7 from '../assets/newgalleryimage/7.jpg';
+import newGal8 from '../assets/newgalleryimage/8.jpg';
 
 // Photography of the author and her books. Files live in src/assets/photos/:
 // "<name>-sm.webp" (720px) is used in grids, "<name>.webp" (1600px) opens full size.
@@ -121,7 +129,81 @@ const P = {
   findMeAName: photo('page-find-me-a-name', 'The poem Find Me a Name, across an open book with a sprig of lilac', 'Find Me a Name'),
   afterlife: photo('page-afterlife', 'The poem Life and the Afterlife, across an open book framed by leaves', 'Life and the Afterlife'),
   lightInDarkness: photo('page-light-in-darkness', 'The poem Light in the Darkness, seen through rose stems and thorns', 'Light in the Darkness', '50% 15%'),
-  lost: photo('page-lost', 'The poem Lost, on a page held among bluebells and magnolia petals', 'Lost')
+  lost: photo('page-lost', 'The poem Lost, on a page held among bluebells and magnolia petals', 'Lost'),
+
+  // New gallery additions (typewriter & autumn flatlays)
+  newGal1: {
+    id: 'new-gallery-1',
+    src: newGal1,
+    thumb: newGal1,
+    width: 4,
+    height: 3,
+    alt: `The poem Last Kiss beside a vintage typewriter and ${CARAVAN}`,
+    caption: 'Last Kiss'
+  },
+  newGal2: {
+    id: 'new-gallery-2',
+    src: newGal2,
+    thumb: newGal2,
+    width: 4,
+    height: 3,
+    alt: 'The poem Collide resting in a vintage typewriter in dappled sunlight',
+    caption: 'Collide'
+  },
+  newGal3: {
+    id: 'new-gallery-3',
+    src: newGal3,
+    thumb: newGal3,
+    width: 1,
+    height: 1,
+    alt: `${CARAVAN} arranged on an ornate plate with autumn leaves and flowers`,
+    caption: CARAVAN
+  },
+  newGal4: {
+    id: 'new-gallery-4',
+    src: newGal4,
+    thumb: newGal4,
+    width: 3,
+    height: 4,
+    alt: `${STARFISH} arranged on an ornate plate with autumn leaves and seed pods`,
+    caption: STARFISH
+  },
+  newGal5: {
+    id: 'new-gallery-5',
+    src: newGal5,
+    thumb: newGal5,
+    width: 3,
+    height: 4,
+    alt: `The poem Collide in a vintage typewriter beside ${CARAVAN}`,
+    caption: 'Collide'
+  },
+  newGal6: {
+    id: 'new-gallery-6',
+    src: newGal6,
+    thumb: newGal6,
+    width: 3,
+    height: 4,
+    alt: `${STARFISH} and ${CARAVAN} on a wooden table with a vintage typewriter and tea`,
+    caption: 'Both collections with typewriter'
+  },
+  newGal7: {
+    id: 'new-gallery-7',
+    src: newGal7,
+    thumb: newGal7,
+    width: 3,
+    height: 4,
+    alt: `${CARAVAN} beside a quill pen, inkwell, sheet music and vintage typewriter`,
+    caption: CARAVAN
+  },
+  newGal8: {
+    id: 'new-gallery-8',
+    src: newGal8,
+    thumb: newGal8,
+    width: 3,
+    height: 4,
+    alt: `${CARAVAN} and ${STARFISH} leaning against a vintage typewriter displaying Silence of Stars`,
+    caption: 'Silence of Stars'
+  }
 };
 
 // Flyers: poem collages and book promotions. Files live in src/assets/flyers/ as
@@ -219,7 +301,9 @@ export const galleryGroups = [
     photos: [
       P.together, P.starfishTulips, P.starfishPiano, P.caravanPiano,
       P.februaryLove, P.perennialFlowers,
-      P.lightInDarkness, P.lost, tileCrop(P.findMeAName, '0% 50%')
+      P.lightInDarkness, P.lost, tileCrop(P.findMeAName, '0% 50%'),
+      P.newGal1, P.newGal2, P.newGal3, P.newGal4,
+      P.newGal5, P.newGal6, P.newGal7, P.newGal8
     ]
   }
 ];
