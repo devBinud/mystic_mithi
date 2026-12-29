@@ -7,6 +7,9 @@ import newGal5 from '../assets/newgalleryimage/5.jpg';
 import newGal6 from '../assets/newgalleryimage/6.jpg';
 import newGal7 from '../assets/newgalleryimage/7.jpg';
 import newGal8 from '../assets/newgalleryimage/8.jpg';
+import newGalG1 from '../assets/newgalleryimage/g1.jpg';
+import newGalG2 from '../assets/newgalleryimage/g2.jpg';
+import newGalG3 from '../assets/newgalleryimage/g3.jpg';
 
 // Photography of the author and her books. Files live in src/assets/photos/:
 // "<name>-sm.webp" (720px) is used in grids, "<name>.webp" (1600px) opens full size.
@@ -203,6 +206,33 @@ const P = {
     height: 4,
     alt: `${CARAVAN} and ${STARFISH} leaning against a vintage typewriter displaying Silence of Stars`,
     caption: 'Silence of Stars'
+  },
+  newGalG1: {
+    id: 'new-gallery-g1',
+    src: newGalG1,
+    thumb: newGalG1,
+    width: 3,
+    height: 4,
+    alt: `${CARAVAN} and ${STARFISH} resting on sunlit grass beside purple crocus flowers and a honeybee`,
+    caption: 'Both collections in the grass'
+  },
+  newGalG2: {
+    id: 'new-gallery-g2',
+    src: newGalG2,
+    thumb: newGalG2,
+    width: 3,
+    height: 4,
+    alt: `${CARAVAN} nestled among yellow, orange, white and red spring tulips`,
+    caption: CARAVAN
+  },
+  newGalG3: {
+    id: 'new-gallery-g3',
+    src: newGalG3,
+    thumb: newGalG3,
+    width: 3,
+    height: 4,
+    alt: `${STARFISH} framed by bright yellow fringed tulips and green leaves`,
+    caption: STARFISH
   }
 };
 
@@ -303,7 +333,8 @@ export const galleryGroups = [
       P.februaryLove, P.perennialFlowers,
       P.lightInDarkness, P.lost, tileCrop(P.findMeAName, '0% 50%'),
       P.newGal1, P.newGal2, P.newGal3, P.newGal4,
-      P.newGal5, P.newGal6, P.newGal7, P.newGal8
+      P.newGal5, P.newGal6, P.newGal7, P.newGal8,
+      P.newGalG1, P.newGalG2, P.newGalG3
     ]
   }
 ];
