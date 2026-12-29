@@ -17713,17 +17713,30 @@ button.insp-product-btn:hover,
 }
 
 .mobile-nav-drawer .mm-drawer-sublinks {
+  position: relative;
   display: flex !important;
   flex-direction: column;
-  gap: 0;
+  gap: 0.1rem;
   margin-left: 0.45rem;
-  padding-left: 1.95rem;
+  padding-left: 1.5rem;
   border-left: none !important;
+}
+
+/* Single rounded vertical purple-to-magenta-to-pink gradient bar */
+.mobile-nav-drawer .mm-drawer-sublinks::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  width: 3.5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #7A1A7E 0%, #C21872 52%, #EE4C8C 100%);
 }
 
 .mobile-nav-drawer .mm-drawer-sublinks .drawer-link {
   position: relative;
-  padding: 0.46rem 0;
+  padding: 0.44rem 0;
   font-family: var(--font-serif);
   font-size: 1.06rem;
   font-weight: 700;
@@ -17732,37 +17745,10 @@ button.insp-product-btn:hover,
   border-bottom: none !important;
 }
 
-/* Continuous vertical pink connector trunk */
-.mobile-nav-drawer .mm-drawer-sublinks .drawer-link::before {
-  content: '';
-  position: absolute;
-  left: -1.75rem;
-  top: -1px;
-  bottom: -1px;
-  width: 2px;
-  background: #EDA2C4;
-}
-
-.mobile-nav-drawer .mm-drawer-sublinks .drawer-link:first-child::before {
-  top: 50%;
-}
-
-.mobile-nav-drawer .mm-drawer-sublinks .drawer-link:last-child::before {
-  bottom: 50%;
-}
-
-/* Horizontal pink branch ending in a soft dot */
+.mobile-nav-drawer .mm-drawer-sublinks .drawer-link::before,
 .mobile-nav-drawer .mm-drawer-sublinks .drawer-link::after {
-  content: '';
-  position: absolute;
-  left: -1.75rem;
-  top: 50%;
-  width: 19px;
-  height: 9px;
-  transform: translateY(-50%);
-  background:
-    linear-gradient(#EDA2C4, #EDA2C4) 0 50% / 13px 2px no-repeat,
-    radial-gradient(circle 4px at 14.5px 4.5px, #F2A7C9 96%, transparent 100%) no-repeat;
+  content: none !important;
+  display: none !important;
 }
 
 .mobile-nav-drawer .drawer-links-list>a[href="/about"] {
