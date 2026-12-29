@@ -17328,36 +17328,32 @@ button.insp-product-btn:hover,
   z-index: 3;
 }
 
-/* Card 1: Excerpt — When the Mystic Meets a Starfish (Ocean Teal) */
+/* Card 1: Excerpt — When the Mystic Meets a Starfish (Burnt Caramel – Peach – Dusty Rose) */
 .mm-sample-card.is-excerpt.is-starfish {
   background:
-    radial-gradient(ellipse 68% 60% at 15% 15%, rgba(114, 210, 224, 0.28), transparent 68%),
-    radial-gradient(ellipse 60% 58% at 88% 85%, rgba(255, 220, 148, 0.18), transparent 64%),
-    linear-gradient(145deg, #0D5573 0%, #11768D 55%, #0A4D68 100%);
+    linear-gradient(180deg, rgba(42, 16, 8, 0.28) 0%, rgba(42, 16, 8, 0.36) 100%),
+    linear-gradient(120deg, #924312, #C97730, #FCB88D, #F08B9B, #DE6B90);
 }
 
-/* Card 2: Excerpt — Caravan to the Cosmos (Deep Royal Plum) */
+/* Card 2: Excerpt — Caravan to the Cosmos (Lavender Purple – Soft Pink – Icy Blue) */
 .mm-sample-card.is-excerpt.is-caravan {
   background:
-    radial-gradient(ellipse 68% 60% at 15% 15%, rgba(235, 110, 185, 0.28), transparent 68%),
-    radial-gradient(ellipse 60% 58% at 88% 85%, rgba(255, 218, 138, 0.18), transparent 64%),
-    linear-gradient(145deg, #3D174A 0%, #6A2170 55%, #8F1F6B 100%);
+    linear-gradient(180deg, rgba(36, 16, 68, 0.3) 0%, rgba(36, 16, 68, 0.38) 100%),
+    linear-gradient(120deg, #8157CC, #A874E5, #E7A0F3, #D1B8FC, #8FBEF9);
 }
 
-/* Card 3: Sample Poem — Seasons (Vibrant Magenta Pink) */
+/* Card 3: Sample Poem — Seasons (Dusty Magenta – Soft Rose – Champagne Peach) */
 .mm-sample-card.is-poem.is-seasons {
   background:
-    radial-gradient(ellipse 68% 60% at 18% 14%, rgba(255, 148, 206, 0.36), transparent 66%),
-    radial-gradient(ellipse 60% 58% at 88% 86%, rgba(255, 220, 148, 0.2), transparent 64%),
-    linear-gradient(142deg, #E11D84 0%, #C20E74 52%, #9A0B5B 100%);
+    linear-gradient(180deg, rgba(58, 12, 42, 0.28) 0%, rgba(58, 12, 42, 0.36) 100%),
+    linear-gradient(120deg, #A83B83, #D66BA5, #E99AB0, #F4B6A0, #FFD49A);
 }
 
-/* Card 4: Sample Poem — Story (Deep Emerald Soul — echoing the poem itself) */
+/* Card 4: Sample Poem — Story (Deep Teal – Seafoam Mint – Champagne Peach) */
 .mm-sample-card.is-poem.is-story {
   background:
-    radial-gradient(ellipse 68% 60% at 18% 16%, rgba(86, 204, 178, 0.24), transparent 66%),
-    radial-gradient(ellipse 58% 55% at 88% 86%, rgba(235, 94, 118, 0.2), transparent 64%),
-    linear-gradient(145deg, #0A4A44 0%, #11695B 54%, #0B3F46 100%);
+    linear-gradient(180deg, rgba(4, 38, 46, 0.28) 0%, rgba(4, 38, 46, 0.36) 100%),
+    linear-gradient(135deg, #047384, #2EA0A0, #7EBCAA, #99CDB2, #FDDDA8);
 }
 
 .mm-sample-kicker {
@@ -17375,24 +17371,46 @@ button.insp-product-btn:hover,
 }
 
 .mm-sample-card.is-starfish .mm-sample-kicker {
-  color: #D99B66;
+  color: #FFC0CB;
+  text-shadow: 0 2px 10px rgba(32, 12, 8, 0.58), 0 1px 2px rgba(32, 12, 8, 0.45);
+}
+
+.mm-sample-card.is-starfish .mm-sample-book {
+  font-size: clamp(2.8rem, 7.5vw, 3.55rem) !important;
+  color: #FFE066;
+  -webkit-text-stroke: 0.015em #F5BE32;
+  text-shadow: 0 2px 12px rgba(32, 12, 8, 0.56), 0 1px 3px rgba(32, 12, 8, 0.42);
 }
 
 .mm-sample-card.is-caravan .mm-sample-kicker {
-  color: #D99B66;
+  color: #B8F5FF;
+  text-shadow: 0 2px 10px rgba(30, 12, 56, 0.58), 0 1px 2px rgba(30, 12, 56, 0.45);
+}
+
+.mm-sample-card.is-caravan .mm-sample-book {
+  font-size: clamp(2.8rem, 7.5vw, 3.55rem) !important;
+  color: #FFE066;
+  -webkit-text-stroke: 0.015em #F5BE32;
+  text-shadow: 0 2px 12px rgba(30, 12, 56, 0.56), 0 1px 3px rgba(30, 12, 56, 0.42);
 }
 
 .mm-sample-card.is-seasons .mm-sample-kicker {
   font-size: 0.88rem;
   font-weight: 800;
-  color: #FFE3B8;
-  text-shadow: 0 1px 6px rgba(72, 10, 42, 0.38);
+  color: #B8F0FF;
+  text-shadow: 0 2px 10px rgba(52, 10, 36, 0.58), 0 1px 2px rgba(52, 10, 36, 0.45);
 }
 
 .mm-sample-card.is-story .mm-sample-kicker {
   font-size: 0.9rem;
   font-weight: 800;
-  color: #D99B66;
+  color: #FFC0CB;
+  text-shadow: 0 2px 10px rgba(4, 34, 42, 0.58), 0 1px 2px rgba(4, 34, 42, 0.45);
+}
+
+.mm-sample-card.is-story .mm-sample-book.is-caps {
+  color: #FFD166;
+  text-shadow: 0 2px 12px rgba(4, 34, 42, 0.56), 0 1px 3px rgba(4, 34, 42, 0.42);
 }
 
 .mm-sample-from {
@@ -17408,7 +17426,7 @@ button.insp-product-btn:hover,
 .mm-sample-book {
   margin: 0.5rem 0 0;
   font-family: var(--font-script);
-  font-size: clamp(2.35rem, 4.1vw, 2.95rem);
+  font-size: clamp(2.45rem, 6.2vw, 3.1rem) !important;
   font-weight: 400;
   line-height: 1.18;
   color: #FFE28A;
@@ -17462,18 +17480,22 @@ button.insp-product-btn:hover,
 
 .mm-sample-card.is-starfish .mm-sample-verse {
   color: #FFF3D6;
+  text-shadow: 0 2px 10px rgba(32, 12, 8, 0.54), 0 1px 2px rgba(32, 12, 8, 0.44);
 }
 
 .mm-sample-card.is-caravan .mm-sample-verse {
   color: #FFD6E5;
+  text-shadow: 0 2px 10px rgba(30, 12, 56, 0.54), 0 1px 2px rgba(30, 12, 56, 0.44);
 }
 
 .mm-sample-card.is-seasons .mm-sample-verse {
-  color: #FFF3D6;
+  color: #FFD6E5;
+  text-shadow: 0 2px 10px rgba(52, 10, 36, 0.54), 0 1px 2px rgba(52, 10, 36, 0.44);
 }
 
 .mm-sample-card.is-story .mm-sample-verse {
   color: #FFF7A8;
+  text-shadow: 0 2px 10px rgba(4, 34, 42, 0.54), 0 1px 2px rgba(4, 34, 42, 0.44);
 }
 
 .mm-stanza-break {
@@ -17510,20 +17532,25 @@ button.insp-product-btn:hover,
 }
 
 .mm-sample-card.is-starfish .mm-sample-footer {
-  color: #D99B66;
+  color: #FFC0CB;
+  text-shadow: 0 2px 10px rgba(32, 12, 8, 0.58), 0 1px 2px rgba(32, 12, 8, 0.45);
 }
 
 .mm-sample-card.is-caravan .mm-sample-footer {
-  color: #D99B66;
+  color: #B8F5FF;
+  font-size: 0.86rem;
+  font-weight: 800;
+  text-shadow: 0 2px 10px rgba(30, 12, 56, 0.58), 0 1px 2px rgba(30, 12, 56, 0.45);
 }
 
 .mm-sample-card.is-seasons .mm-sample-footer {
-  color: #FFE3B8;
-  text-shadow: 0 1px 6px rgba(72, 10, 42, 0.32);
+  color: #B8F0FF;
+  text-shadow: 0 2px 10px rgba(52, 10, 36, 0.58), 0 1px 2px rgba(52, 10, 36, 0.45);
 }
 
 .mm-sample-card.is-story .mm-sample-footer {
-  color: #D99B66;
+  color: #FFF066;
+  text-shadow: 0 2px 10px rgba(4, 34, 42, 0.58), 0 1px 2px rgba(4, 34, 42, 0.45);
 }
 
 @media (max-width: 780px) {
@@ -17645,17 +17672,41 @@ button.insp-product-btn:hover,
   text-shadow: 0 1px 6px rgba(36, 10, 56, 0.25);
 }
 
-/* About page "Poetry for All" statement: light cream quote & bold thick gold signature */
+/* About page "Poetry for All" statement: rich purple-magenta with gold & crisp cream */
+.mm-about-statement {
+  padding: 3rem 0;
+  background:
+    radial-gradient(ellipse 65% 80% at 88% 45%, rgba(224, 62, 168, 0.38) 0%, transparent 65%),
+    linear-gradient(125deg, #6E1C9E 0%, #9E2BA3 48%, #C93099 100%);
+}
+
+@media (max-width: 900px) {
+  .mm-about-statement {
+    padding: 2.5rem 0;
+  }
+}
+
+.mm-about-statement .insp-eyebrow {
+  font-size: clamp(1.25rem, 2.8vw, 1.75rem);
+  color: #F7D774;
+  text-shadow: 0 2px 6px rgba(48, 8, 62, 0.5);
+}
+
 .mm-about-statement blockquote {
-  color: #FFF3D6;
-  text-shadow: 0 2px 10px rgba(48, 12, 68, 0.28);
+  color: #fff0e5;
+  text-shadow: 0 2px 10px rgba(48, 8, 62, 0.38);
 }
 
 .mm-about-statement-name {
   font-weight: 700;
   font-synthesis: weight;
-  -webkit-text-stroke: 0.026em rgba(255, 224, 228, 0.55);
-  filter: drop-shadow(0 2px 10px rgba(48, 12, 68, 0.34));
+  background: linear-gradient(180deg, #FFE89E 0%, #F4C95D 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0;
+  filter: drop-shadow(0 3px 8px rgba(48, 8, 62, 0.52));
 }
 
 /* Mobile navigation drawer: dreamy cream-to-blush gradient with botanical corner flower */
@@ -17710,6 +17761,19 @@ button.insp-product-btn:hover,
   color: #5E0F54 !important;
   border-bottom: none !important;
   margin-bottom: 0.35rem;
+  font-family: var(--font-name);
+  font-size: 1.3rem;
+  font-weight: 400 !important;
+  font-synthesis: none !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  -webkit-text-stroke: 0.045em currentColor !important;
+}
+
+.mobile-nav-drawer .mm-drawer-group-label span {
+  font-weight: 400 !important;
+  font-synthesis: none !important;
+  -webkit-text-stroke: 0.045em currentColor !important;
 }
 
 .mobile-nav-drawer .mm-drawer-sublinks {
