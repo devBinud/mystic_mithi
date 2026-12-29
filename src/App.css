@@ -17657,3 +17657,173 @@ button.insp-product-btn:hover,
   -webkit-text-stroke: 0.026em rgba(255, 224, 228, 0.55);
   filter: drop-shadow(0 2px 10px rgba(48, 12, 68, 0.34));
 }
+
+/* Mobile navigation drawer: dreamy cream-to-blush gradient with botanical corner flower */
+.mobile-nav-drawer {
+  position: fixed;
+  background:
+    radial-gradient(ellipse 95% 65% at 92% 96%, rgba(244, 166, 222, 0.82) 0%, rgba(251, 206, 236, 0.48) 48%, transparent 78%),
+    linear-gradient(180deg, #FFFDF5 0%, #FFF7FA 46%, #FCE3F3 80%, #F7C6E8 100%) !important;
+  overflow: hidden;
+}
+
+.mobile-nav-drawer .drawer-header,
+.mobile-nav-drawer .drawer-body,
+.mobile-nav-drawer .drawer-links-list,
+.mobile-nav-drawer .brand-wrapper {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.mobile-nav-drawer .drawer-header,
+.mobile-nav-drawer .drawer-body {
+  position: relative;
+  z-index: 2;
+}
+
+.mobile-nav-drawer .drawer-header {
+  border-bottom: none !important;
+  box-shadow: none !important;
+  padding-bottom: 0.5rem;
+}
+
+.mobile-nav-drawer .drawer-close-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #F9DAF0 !important;
+  color: #C20E74 !important;
+  border: none !important;
+  box-shadow: 0 2px 10px rgba(194, 14, 116, 0.12);
+}
+
+.mobile-nav-drawer .drawer-close-btn:hover {
+  background: #F5C7E8 !important;
+  color: #9E095C !important;
+}
+
+.mobile-nav-drawer .drawer-body {
+  padding-bottom: 5.5rem;
+}
+
+.mobile-nav-drawer .mm-drawer-group-label {
+  color: #5E0F54 !important;
+  border-bottom: none !important;
+  margin-bottom: 0.35rem;
+}
+
+.mobile-nav-drawer .mm-drawer-sublinks {
+  display: flex !important;
+  flex-direction: column;
+  gap: 0;
+  margin-left: 0.45rem;
+  padding-left: 1.95rem;
+  border-left: none !important;
+}
+
+.mobile-nav-drawer .mm-drawer-sublinks .drawer-link {
+  position: relative;
+  padding: 0.46rem 0;
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  border-bottom: none !important;
+}
+
+/* Continuous vertical pink connector trunk */
+.mobile-nav-drawer .mm-drawer-sublinks .drawer-link::before {
+  content: '';
+  position: absolute;
+  left: -1.75rem;
+  top: -1px;
+  bottom: -1px;
+  width: 2px;
+  background: #EDA2C4;
+}
+
+.mobile-nav-drawer .mm-drawer-sublinks .drawer-link:first-child::before {
+  top: 50%;
+}
+
+.mobile-nav-drawer .mm-drawer-sublinks .drawer-link:last-child::before {
+  bottom: 50%;
+}
+
+/* Horizontal pink branch ending in a soft dot */
+.mobile-nav-drawer .mm-drawer-sublinks .drawer-link::after {
+  content: '';
+  position: absolute;
+  left: -1.75rem;
+  top: 50%;
+  width: 19px;
+  height: 9px;
+  transform: translateY(-50%);
+  background:
+    linear-gradient(#EDA2C4, #EDA2C4) 0 50% / 13px 2px no-repeat,
+    radial-gradient(circle 4px at 14.5px 4.5px, #F2A7C9 96%, transparent 100%) no-repeat;
+}
+
+.mobile-nav-drawer .drawer-links-list>a[href="/about"] {
+  color: #C20E74 !important;
+}
+
+.mobile-nav-drawer .drawer-links-list>a[href="/books"] {
+  color: #1140A8 !important;
+}
+
+.mobile-nav-drawer .drawer-links-list>a[href="/poems"] {
+  color: #0E6B38 !important;
+}
+
+.mobile-nav-drawer .drawer-links-list>a[href="/portfolio"] {
+  color: #C02626 !important;
+}
+
+.mobile-nav-drawer .mm-drawer-group a[href="/interviews"] {
+  color: #0E5B7D !important;
+}
+
+.mobile-nav-drawer .mm-drawer-group a[href="/global-footprint"] {
+  color: #1140A8 !important;
+}
+
+.mobile-nav-drawer .mm-drawer-group a[href="/awards"] {
+  color: #B01258 !important;
+}
+
+.mobile-nav-drawer .mm-drawer-group a[href="/reviews"] {
+  color: #0E6B38 !important;
+}
+
+.mobile-nav-drawer .drawer-links-list>a[href="/gallery"] {
+  color: #6B00A8 !important;
+}
+
+.mobile-nav-drawer .drawer-links-list>a[href="/contact"] {
+  color: #A8005B !important;
+}
+
+.mobile-nav-drawer .drawer-links-list>a[href="/support"] {
+  color: #9E5C00 !important;
+}
+
+.mobile-nav-drawer .mm-drawer-corner {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  width: clamp(245px, 74vw, 330px);
+  max-width: none !important;
+  height: auto !important;
+  object-fit: contain;
+  object-position: right bottom;
+  pointer-events: none;
+  user-select: none;
+  mix-blend-mode: multiply;
+  filter: brightness(1.03) contrast(1.03);
+}

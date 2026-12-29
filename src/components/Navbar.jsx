@@ -7,6 +7,7 @@ import { AUTHOR_LINKS } from '../data/portfolio'
 import { useCart } from '../cart/useCart'
 import { FiMenu, FiShoppingBag, FiChevronDown } from 'react-icons/fi'
 import { NAV_LEFT, NAV_RIGHT } from '../data/navigation'
+import mobileViewCorner from '../assets/mobile_view_corner.jpg'
 
 const linkClass = (base) => ({ isActive }) => (isActive ? `${base} active` : base);
 
@@ -185,11 +186,13 @@ export default function Navbar() {
               item.items ? (
                 <div key={item.label} className="mm-drawer-group">
                   <span className="mm-drawer-group-label"><span>{item.label}</span></span>
-                  {item.items.map((sub) => (
-                    <NavLink key={sub.to} to={sub.to} className={linkClass('drawer-link')}>
-                      {sub.label}
-                    </NavLink>
-                  ))}
+                  <div className="mm-drawer-sublinks">
+                    {item.items.map((sub) => (
+                      <NavLink key={sub.to} to={sub.to} className={linkClass('drawer-link')}>
+                        {sub.label}
+                      </NavLink>
+                    ))}
+                  </div>
                 </div>
               ) : (
                 <NavLink key={item.to} to={item.to} className={linkClass('drawer-link')} end={item.end}>
@@ -199,6 +202,13 @@ export default function Navbar() {
             )}
           </nav>
         </div>
+
+        <img
+          src={mobileViewCorner}
+          alt=""
+          aria-hidden="true"
+          className="mm-drawer-corner"
+        />
       </aside>
     </header>
   )
